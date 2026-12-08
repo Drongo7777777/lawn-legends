@@ -86,9 +86,12 @@ p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:13px}
 #who-n.need{border-color:var(--y);animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .fix{display:grid;grid-template-columns:56px 1fr;gap:6px 10px;align-items:center;background:#fff;color:#17201a;border-radius:14px;padding:12px;margin-top:10px}.fix svg{width:56px;height:42px}.fix small{display:block;color:#56645a;font-size:12px}.fix .btn{grid-column:1/-1;display:grid;justify-items:center;line-height:1.15}.fix .btn small{color:inherit;opacity:.8;font-weight:600}
 .more{margin-top:12px}.more summary{cursor:pointer;font-weight:700;color:var(--mut);padding:6px 0}
+.achbox{display:grid;gap:6px;background:rgba(255,194,26,.14);border:1px solid rgba(255,194,26,.5);border-radius:14px;padding:10px 12px;margin:12px 0}.achbox div{display:grid}.achbox span{font-size:13px;color:var(--mut)}
+.ach{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.ach small{display:block;color:var(--mut);font-size:12px}.ach.no{opacity:.55}
 .barbox{display:grid;gap:4px;background:rgba(224,167,42,.12);border:1px solid rgba(224,167,42,.4);border-radius:14px;padding:10px 12px;margin:12px 0}.barbox .row{margin-top:4px}
 .rq{font-size:12px;font-weight:700;background:rgba(223,230,228,.1);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .rq.hot{background:rgba(255,194,26,.18);color:var(--y)}
+.rq.rain{background:rgba(120,170,230,.22);color:#cfe6ff}
 .tier{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
 .tier .lk{color:var(--mut)}
 .item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;color:#17201a;border-radius:14px;padding:10px;margin-top:8px}
@@ -138,7 +141,8 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
 #hud .icon{pointer-events:auto;background:var(--panel);border-radius:999px;min-width:44px;padding:0 12px;font-weight:900;border:1px solid var(--line)}
 #req{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 52px);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 280px)}
 #req .rq{background:var(--panel);border:1px solid var(--line)}
-#req .rq.ok{color:#8fe39a}
+#req .rq.ok{color:#8fe39a}#req .rq.ok::before{content:'✓ '}
+#req .rq.miss{background:rgba(255,194,26,.9);color:#1b1404}
 .meters{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);display:grid;gap:6px}
 .m{background:var(--panel);border-radius:12px;padding:5px 10px;font-size:12px;font-weight:700;border:1px solid var(--line)}
 .m label{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
@@ -322,6 +326,10 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
     <ul class="steps">
       <li><b>Hydration</b>: thirst makes steering wobble. Tap <b>Drink</b>: water, cola (speed), iced tea (steady hands)</li>
       <li><b>Camera</b>: switch between seat, chase and top view</li>
+      <li><b>Missed spots</b>: after 80% the lawn shows yellow markers (and rings on the map) over the patches you skipped</li>
+      <li><b>Client mood</b>: the face over the client's head. Stripes cheer them up, flattened flowers and gnomes don't. A delighted client tips extra</li>
+      <li><b>Rain</b>: jobs marked "Rain likely" pay 15% more, but wet grass is slower and wears the belt faster</li>
+      <li><b>Milestones</b> in Profile pay cash bonuses</li>
       <li><b>Geese</b> run from a loud mower. You can't hurt them</li>
       <li>Between jobs the phone has <b>Jobs</b>, <b>Parts Shop</b>, <b>Garage</b> (mowers, paint) and <b>Profile</b></li>
     </ul>
@@ -434,7 +442,7 @@ const TIERS=[{t:'yard',rep:0,n:'Neighbors'},{t:'farm',rep:6,n:'Farm fields'},{t:
 
 // ---------- save ----------
 const ls={get(k,d){try{const v=localStorage.getItem('lawnleg-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lawnleg-'+k,JSON.stringify(v))}catch(e){}}};
-const fresh=()=>({v:3,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:42,sharp:58,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,offers:null,offDay:0,earned:0});
+const fresh=()=>({v:3,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:42,sharp:58,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,ach:{},cleanRun:0,offers:null,offDay:0,earned:0});
 // Player profiles: each tester has a name and a separate career on this device.
 let PLAYERS=ls.get('players',null),CUR=ls.get('cur',null);
 if(!PLAYERS){PLAYERS=[];const old=ls.get('career',null);if(old&&old.v===3){PLAYERS.push({id:'p1',name:'Player 1'});ls.set('career:p1',old);CUR='p1';}ls.set('players',PLAYERS);ls.set('cur',CUR);}
@@ -443,7 +451,7 @@ function curPlayer(){return PLAYERS.find(p=>p.id===CUR)||null;}
 const coName=()=>{const p=curPlayer();return p?p.name+'’s Lawn Co.':'Your Lawn Co.';};
 function addPlayer(name){name=cleanName(name);if(!name)return null;let p=PLAYERS.find(q=>q.name.toLowerCase()===name.toLowerCase());
  if(!p){p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),name};PLAYERS.push(p);ls.set('players',PLAYERS);}return p;}
-function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};}return v;}
+function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};if(!v.ach)v.ach={};if(!v.cleanRun)v.cleanRun=0;}return v;}
 let SV=loadCareer();
 const save=()=>{if(CUR)ls.set('career:'+CUR,SV);};
 function cond(id){if(!SV.cond[id])SV.cond[id]={belt:100,sharp:100,hours:0};const c=SV.cond[id],m=MW_[id];if(!c.beltPn)c.beltPn=m.belt[0];if(!c.bladePn)c.bladePn=m.blades[0];return c;}
@@ -461,6 +469,7 @@ const pick=(a,r)=>a[Math.floor(r()*a.length)];
 function makeJob(theme,r,mode){const T=THEMES[theme],w=Math.round(T.w[0]+(T.w[1]-T.w[0])*r()),h=Math.round(T.h[0]+(T.h[1]-T.h[0])*r());
  const j={theme,w,h,height:pick(T.hts,r),client:pick(T.clients,r),quote:pick(T.quotes,r),pay:Math.round((T.pay[0]+(T.pay[1]-T.pay[0])*r())/5)*5,seed:Math.floor(r()*1e9),minQ:T.q,stripes:T.stripes,label:T.label,bag:!!T.bag,logo:!!T.logo,rival:false};
  j.rival=!mode&&theme!=='stadium'&&r()<.3;
+ if(!mode&&r()<[.3,.12,.25][sIx()]){j.rain=true;j.pay=Math.round(j.pay*1.15/5)*5;}
  if(mode===true)Object.assign(j,{w:18,h:14,height:3,client:'You',quote:'Your own front yard. Practice here before the neighbors see you.',pay:40,label:'Your yard',tut:true});
  if(mode==='practice')Object.assign(j,{w:18,h:14,height:3,client:'You',quote:'Practice on your own lawn. No pay, no pressure, no wear on the mower.',pay:0,label:'Your yard',practice:true,seed:424242,rival:false});
  j.time=Math.round(j.w*j.h/(2*.72*3.9)*1.75+45+(theme==='stadium'?90:0));return j;}
@@ -576,7 +585,7 @@ const cClip=new THREE.Color('#8fd14f'),cClip2=new THREE.Color('#c9b55a'),cSpark=
 // ---------- world ----------
 const zeroM=new THREE.Matrix4().makeScale(0,0,0);
 let edge=new Uint8Array(1),edgeTotal=0,leaves=null,leafCell=null,leafTotal=0,leafLeft=0,logoMask=null,bin=null,van=null,vanDriver=null,vanA,vanB,vanC,footFig=null;
-let geese=[],gooseHonk=0,fadeTrees=[],world=null,J=null,x0,z0,nx,nz,C=.35,st,hs,tufts,tx,tz,tr,inst,total,gcv,gx,gtex,obs=[],flag=null,fountain=null,clientFig=null;
+let missSpots=[],missMarks=[],missT=0,rainPts=null,rainAudio=null,geese=[],gooseHonk=0,fadeTrees=[],world=null,J=null,x0,z0,nx,nz,C=.35,st,hs,tufts,tx,tz,tr,inst,total,gcv,gx,gtex,obs=[],flag=null,fountain=null,clientFig=null;
 const PPM=12,cLight=new THREE.Color('#b4e872'),cDark=new THREE.Color('#7cbc48'),cRag=new THREE.Color('#c4ad4e');
 function disposeWorld(){if(!world)return;world.traverse(o=>{if(o.geometry&&o.geometry!==tuftGeo)o.geometry.dispose();if(o.material&&o.material!==tuftMat){if(o.material.map)o.material.map.dispose();o.material.dispose();}});S.remove(world);}
 function tree(x,z,s,pine){const before=world.children.length;mk(new THREE.CylinderGeometry(.12*s,.18*s,1.3*s,6),ph('#6b4a2f'),x,.65*s,z);
@@ -659,9 +668,9 @@ function genObs(theme,w,h,r){const o=[],free=(x,z,rr)=>Math.abs(x)<w/2-1.3&&Math
  if(theme==='golf'){place('green',1,2.9);place('bunker',2,()=>1.6+r()*.6);place('tree',n(1,2),.8);}
  return o;}
 function loadWorld(job,home){
- disposeWorld();fadeTrees=[];world=new THREE.Group();S.add(world);J=job;rnd=mkRng(job.seed);obs=[];flag=null;fountain=null;geese=[];gooseHonk=0;
+ disposeWorld();fadeTrees=[];world=new THREE.Group();S.add(world);J=job;rnd=mkRng(job.seed);obs=[];flag=null;fountain=null;geese=[];gooseHonk=0;missSpots=[];missMarks=[];
  const T=THEMES[job.theme],{w,h}=job;x0=-w/2;z0=-h/2;
- S.background.set(T.sky);S.fog.color.set(T.sky);sun.position.set(T.sun[0],T.sun[1],T.sun[2]);sun.color.set(T.sun[3]);sun.intensity=T.sun[4];hemi.intensity=T.hemi;hemi.color.set(job.theme==='golf'?'#ffe7c4':'#eef8ff');
+ S.background.set(T.sky);S.fog.color.set(T.sky);S.fog.far=110;stopWeather();sun.position.set(T.sun[0],T.sun[1],T.sun[2]);sun.color.set(T.sun[3]);sun.intensity=T.sun[4];hemi.intensity=T.hemi;hemi.color.set(job.theme==='golf'?'#ffe7c4':'#eef8ff');
  const rough={yard:'#4c8634',farm:'#6c903e',park:'#4a8836',estate:'#4f8e38',golf:'#437c2f',stadium:'#3f7a2d'}[job.theme];
  const g=mk(new THREE.PlaneGeometry(260,260),lam(rough),0,0,0,null,false);g.rotation.x=-Math.PI/2;g.receiveShadow=true;
  for(let k=0;k<14;k++){const a=k/14*Math.PI*2,rr=85+rnd()*20,hl=mk(new THREE.SphereGeometry(18+rnd()*14,10,6),lam(k%2?'#5b9142':'#4f8738'),Math.cos(a)*rr,-6,Math.sin(a)*rr,null,false);hl.scale.y=.45;}
@@ -743,6 +752,8 @@ function loadWorld(job,home){
   vanDriver=spawnModel('parts-runner',world,x0+w+1.2,0,z0+h+3.3,Math.PI);vanDriver.visible=false;
   footFig=person(BRAND,'#c2b08a',BRAND,'#8d5a3b');const sh=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.4,6),ph('#e5482d'));sh.position.set(.25,.75,.35);sh.rotation.x=.9;footFig.add(sh);footFig.visible=false;world.add(footFig);
   spawnGeese(job);
+  for(let i=0;i<6;i++){const g=new THREE.Group(),y=new THREE.MeshBasicMaterial({color:'#ffc21a'});const cone=mk(new THREE.ConeGeometry(.28,.6,12),y,0,1.6,0,g,false);cone.rotation.x=Math.PI;
+   const ring=mk(new THREE.TorusGeometry(.75,.06,6,28),new THREE.MeshBasicMaterial({color:'#ffc21a',transparent:true,opacity:.85}),0,.12,0,g,false);ring.rotation.x=Math.PI/2;g.visible=false;world.add(g);missMarks.push(g);}
   const picks=seasonPicks(job.season),bp=[picks[0],P[AM().belt[0]]];
   photoBoard(x0-7.5,z0+h*.45,Math.PI/2,BANNER_AT[job.theme]);billboard(x0+w+7.5,z0+h*.45,-Math.PI/2,bp[1]||picks[0]);
  if(['farm','park','golf'].includes(job.theme))fenceBanner(0,z0-3.4,0,job.theme==='park'?'tea':'legends',6.4,3.42,.3);
@@ -772,11 +783,11 @@ const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 function openPhone(t){if(t)tab=t;state='phone';if(!J||!J.home){loadWorld(HOME,true);}buildMower(AM(),paintOf(SV.active));parkMower();
  if(!SV.offers||SV.offDay!==SV.day)genOffers();renderPhone();show('s-phone');}
 function parkMower(){mower.position.set(0,.08,z0+J.h+6);mower.rotation.y=.6;mower.userData.driver.visible=true;}
-const jobTags=j=>`<span class="rq hot">Height ${j.logo?'crown 1.5" · field '+j.height.toFixed(1)+'"':j.height.toFixed(1)+'"'}</span>${j.minQ?`<span class="rq hot">Quality ${j.minQ}%+</span>`:''}${j.stripes?`<span class="rq hot">${j.stripes}+ clean stripes</span>`:''}${j.bag?'<span class="rq hot">Bag the clippings</span>':''}${j.logo?'<span class="rq hot">Mow the crown</span>':''}${j.rival?'<span class="rq rival">Turf Kings also bidding: 4★ or they take the client</span>':''}<span class="rq">No damage</span>`;
+const jobTags=j=>`<span class="rq hot">Height ${j.logo?'crown 1.5" · field '+j.height.toFixed(1)+'"':j.height.toFixed(1)+'"'}</span>${j.minQ?`<span class="rq hot">Quality ${j.minQ}%+</span>`:''}${j.stripes?`<span class="rq hot">${j.stripes}+ clean stripes</span>`:''}${j.bag?'<span class="rq hot">Bag the clippings</span>':''}${j.logo?'<span class="rq hot">Mow the crown</span>':''}${j.rival?'<span class="rq rival">Turf Kings also bidding: 4★ or they take the client</span>':''}${j.rain?'<span class="rq rain">Rain likely · +15% pay</span>':''}<span class="rq">No damage</span>`;
 const jobCard=(j,attr,btn)=>`<div class="job${j.weekly?' weekly':''}"><div class="jh"><h3>${j.client}</h3><span class="pay">${j.pay?money(j.pay):'Free'}</span></div>
   <div class="small mut">${j.label} · ${j.w*j.h} m² · ${fmt(j.time)} on the clock</div><q>“${j.quote}”</q><div class="reqs">${jobTags(j)}</div>
   <div class="row"><button class="btn sm" ${attr}>${btn}</button></div></div>`;
-function renderPhone(){const ti=tierIx(),nt=TIERS[ti+1],se=SEASONS[sIx()];
+function renderPhone(){checkAch();save();const ti=tierIx(),nt=TIERS[ti+1],se=SEASONS[sIx()];
  $('#ph-cash').textContent=money(SV.cash);$('#ph-co').textContent=curPlayer()?coName():'Lawn Co.';
  $('#ph-sub').innerHTML=`Day ${SV.day} · ${se.n} · ${TIERS[ti].n} · Rep ${SV.rep}${nt?` <div class="bar"><i class="y" style="width:${Math.min(100,(SV.rep-TIERS[ti].rep)/(nt.rep-TIERS[ti].rep)*100)}%"></i></div> next: ${nt.n} at ${nt.rep}`:' · top tier'}`;
  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
@@ -810,6 +821,7 @@ function renderPhone(){const ti=tierIx(),nt=TIERS[ti+1],se=SEASONS[sIx()];
   <div class="stat"><span>Day</span><b>${SV.day} (${se.n})</b></div><div class="stat"><span>Jobs done</span><b>${SV.jobs}</b></div>
   <div class="stat"><span>Average rating</span><b>${SV.jobs?(SV.stars/SV.jobs).toFixed(1):'–'} ★</b></div><div class="stat"><span>Total earned</span><b>${money(SV.earned)}</b></div>
   <div class="stat"><span>Right diagnoses</span><b>${SV.diag||0}</b></div></div>
+  <h3 style="margin-top:14px">Milestones ${Object.keys(SV.ach).length}/${ACH.length}</h3>${ACH.map(a=>`<div class="ach${SV.ach[a[0]]?'':' no'}"><span>${SV.ach[a[0]]?'🏆':'·'}</span><span><b>${a[1]}</b><small>${a[2]}</small></span><span>${money(a[3])}</span></div>`).join('')}
   <h3 style="margin-top:14px">Weekly challenge: your best runs</h3>${w&&w.runs.length?w.runs.map((r,i)=>`<div class="tier"><span>${i+1}</span><span>${r.stars}★ · ${r.d}</span><span>${r.score}</span></div>`).join(''):'<p class="small mut">No runs this week yet.</p>'}
   <p class="small mut">Online leaderboards are coming in a future update.</p>
   <h3 style="margin-top:14px">Reputation</h3>${TIERS.map((t,i)=>`<div class="tier"><span>${i<=ti?'✓':'·'}</span><span>${t.n}</span><span class="${i<=ti?'':'lk'}">${t.rep} rep</span></div>`).join('')}
@@ -843,13 +855,13 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
 // ---------- job ----------
 function startJob(job){audioInit();job.season=sIx();loadWorld(job,false);const m=AM(),c=cond(m.id);buildMower(m,paintOf(m.id));cutN=0;cleanN=0;
  G={job,time:job.time,belt:c.belt,sharp:c.sharp,fuel:100,blades:false,snap:c.belt<=0,engine:false,crank:0,v:0,h:Math.PI,x:x0+1.6,z:z0+job.h-1.6,hgt:3,dmg:0,used:[],q:[],warnB:false,warnD:false,tick:0,streak:0,stripes:0,shake:0,spent:0,startHours:c.hours,thirst:job.season===1?25:15,sip:0,rush:0,calm:0,
-  foot:false,fx:0,fz:0,fh:0,bag:0,dull:35,van:null,diag:{},dg:0,vib:false,tr:{...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid}};$('#drinkbar').hidden=true;
+  foot:false,fx:0,fz:0,fh:0,bag:0,dull:35,van:null,diag:{},dg:0,vib:false,roll:0,wet:0,wetSeen:false,rainAt:job.time*(.15+Math.random()*.3),rainLen:job.time*(.35+Math.random()*.2),mood:job.client==='You'?75:70,moodB:-1,moodSpr:null,tr:{...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid}};$('#drinkbar').hidden=true;
  mower.position.set(G.x,0,G.z);mower.rotation.y=G.h;mower.updateMatrixWorld();placeCam(true);
  $('#h-client').textContent=job.client;
- $('#req').innerHTML=`<span class="rq" id="rq-h">Height ${job.logo?'crown 1.5" · field '+job.height.toFixed(1)+'"':job.height.toFixed(1)+'"'}</span>${job.minQ?`<span class="rq">Quality ${job.minQ}%+</span>`:''}${job.stripes?`<span class="rq" id="rq-s">Stripes 0/${job.stripes}</span>`:''}${job.bag?`<span class="rq" id="rq-b">Bag clippings</span>`:''}${edgeTotal?`<span class="rq" id="rq-e">Edges 0%</span>`:''}${leafTotal?`<span class="rq" id="rq-l">Leaves ${leafTotal}</span>`:''}`;
+ $('#req').innerHTML=`<span class="rq" id="rq-h">Height ${job.logo?'crown 1.5" · field '+job.height.toFixed(1)+'"':job.height.toFixed(1)+'"'}</span>${job.minQ?`<span class="rq" id="rq-q">Quality ${job.minQ}%+</span>`:''}${job.stripes?`<span class="rq" id="rq-s">Stripes 0/${job.stripes}</span>`:''}${job.bag?`<span class="rq" id="rq-b">Bag clippings</span>`:''}${edgeTotal?`<span class="rq" id="rq-e">Edges 0%</span>`:''}${leafTotal?`<span class="rq" id="rq-l">Leaves ${leafTotal}</span>`:''}`;
  $('#h-want').textContent=job.logo?'crown 1.5 · field '+job.height.toFixed(1):'wants '+job.height.toFixed(1)+'"';
  $('#mg').hidden=!SV.bagger;
- state='play';show(null);hud(0);mini();setView(view);
+ state='play';show(null);moodHit(0);hud(0);mini();setView(view);
  if(clientFig){G.intro=4.5;$('#bb-n').textContent=job.client+(job.rival?' · Marcus from Turf Kings is watching':'');$('#bb-q').textContent='“'+job.quote+'”'+(job.rival?' Marcus: “Bet you can’t get four stars.”':'');$('#bubble').hidden=false;}
  toast(job.tut?'Tutorial: tap KEY (or press K) to start the engine':job.logo?'Big one: mow the crown at 1.5", the rest at 3". Follow the chalk lines.':'Tap KEY to start the engine. Client wants '+job.height.toFixed(1)+'".');}
 function cycleView(){setView(view==='fp'?'tp':view==='tp'?'top':'fp');toast({fp:'Seat view',tp:'Chase view',top:'Top view'}[view]);}
@@ -910,10 +922,25 @@ function fbUrl(){let w='Title screen';try{const j=G&&G.job;w=SV?`${curPlayer()?c
  const dev=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':/Chrome/.test(navigator.userAgent)?'Desktop (Chrome)':'Desktop (Safari / other)';
  return REPO+'/issues/new?template=bug.yml&level='+encodeURIComponent(w)+'&device='+encodeURIComponent(dev);}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.fb');if(a)a.href=fbUrl();},true);
+// Milestones: one-time goals with a cash reward
+const ACH=[['first','First paycheck','Get paid for your first job',25,(v,r)=>r&&r.pass&&!r.practice],
+ ['five','Five-star lawn','Get 5★ on a job',50,(v,r)=>r&&r.s===5&&!r.practice],
+ ['ten','Regular','Finish 10 jobs',100,(v)=>v.jobs>=10],
+ ['quarter','Local legend','Finish 25 jobs',250,(v)=>v.jobs>=25],
+ ['stripes','Stripe artist','10 clean stripes in one job',75,(v,r)=>r&&r.stripes>=10],
+ ['clean','Careful driver','5 jobs in a row with no damage',100,(v)=>v.cleanRun>=5],
+ ['mech','Mechanic','5 right diagnoses in the shed',75,(v)=>(v.diag||0)>=5],
+ ['rain','Rain or shine','Finish a job in the rain',50,(v,r)=>r&&r.rain&&r.pass],
+ ['charm','Charmer','Leave a client delighted (mood 90+)',50,(v,r)=>r&&r.pass&&r.mood>=90&&!r.practice],
+ ['fleet','Fleet owner','Own 3 mowers',150,(v)=>v.owned.length>=3],
+ ['bank','Rainy-day fund','Have $2,000 in the bank',100,(v)=>v.cash>=2000],
+ ['stadium','Big game','Finish the stadium job',300,(v,r)=>r&&r.pass&&r.theme==='stadium']];
+function checkAch(r){const got=[];for(const a of ACH)if(!SV.ach[a[0]]&&a[4](SV,r)){SV.ach[a[0]]=SV.day;SV.cash+=a[3];got.push(a);}
+ if(got.length&&r===undefined)toast('Milestone: '+got.map(a=>a[1]).join(', ')+' (+'+money(got.reduce((t,a)=>t+a[3],0))+')','good');return got;}
 function barBlock(job,abandon){if(abandon||!ADULT_DRINKS)return '';const have=BAR.filter(d=>SV.bar[d.id]>0);if(!have.length||SV.barDay===SV.day)return '';
  const who=job.tut||job.practice||job.weekly?'the neighbors':job.client;
  return `<div id="r-bar" class="barbox"><b>After work</b><span class="small mut">Shift's over, the mower is parked. Open one with ${who}?</span><div class="row">${have.map(d=>`<button class="btn ghost sm" data-bar="${d.id}">${d.name} ×${SV.bar[d.id]}</button>`).join('')}</div></div>`;}
-function finish(abandon){if(state!=='play'&&state!=='pause')return;state='result';const job=G.job,m=AM(),c=cond(m.id);
+function finish(abandon){if(state!=='play'&&state!=='pause')return;state='result';stopWeather();const job=G.job,m=AM(),c=cond(m.id);
  if(!job.practice&&!job.weekly){c.belt=G.belt;c.sharp=G.sharp;c.hours=G.startHours+(job.time-G.time)/60*.6+.5;}
  const cov=total?cutN/total*100:0,q=cutN?cleanN/cutN*100:0;let hOk=0,eCut=0;for(let j=0;j<st.length;j++){if((st[j]===1||st[j]===2)&&Math.abs(hs[j]/2-reqH(j))<=.26)hOk++;if(edge[j]&&st[j]&&st[j]!==255)eCut++;}
  const hAcc=job.logo?hOk/total*100:(cutN?hOk/cutN*100:0),eAcc=edgeTotal?eCut/edgeTotal*100:100,lLeft=leafTotal?leafLeft/leafTotal*100:0,pass=!abandon&&cov>=90;
@@ -921,13 +948,15 @@ function finish(abandon){if(state!=='play'&&state!=='pause')return;state='result
  if(job.stripes&&G.stripes<job.stripes)s=Math.max(1,s-1);if(job.minQ&&q<job.minQ)s=Math.min(s,2);if(job.bag&&!SV.bagger)s=Math.max(1,s-1);if(leafTotal&&lLeft>25)s=Math.max(1,s-1);if(edgeTotal&&eAcc<60)s=Math.max(1,s-1);
  if(!pass)s=Math.min(s,1);if(abandon)s=0;
  const pay=pass&&job.pay?Math.round(job.pay*(.5+.1*s)):0,tip=pass&&s===5&&job.pay?Math.round(job.pay*.2):0,fuel=Math.round((100-G.fuel)*.12),dgPay=G.dg*15;
- let rep=job.practice||job.weekly?0:abandon?-2:pass?(job.tut?Math.max(1,s-2):s-2):-2,rivalMsg='';
+ const moodTip=pass&&job.pay&&G.mood>=85?Math.round(job.pay*.1):0;
+ let rep=job.practice||job.weekly?0:abandon?-2:pass?(job.tut?Math.max(1,s-2):s-2):-2,rivalMsg='';if(!job.practice&&!job.weekly&&!abandon&&G.mood<25)rep-=1;
  if(job.rival&&!abandon){if(s>=4){rep+=1;rivalMsg='You beat Turf Kings. The client stays with you.';}else{rep-=1;rivalMsg='The client switched to Turf Kings.';}}
  let wkMsg='';if(job.weekly){const score=Math.round(cov*10+q*5+s*200+G.stripes*50+Math.max(0,G.time)*3-G.dmg*150);if(!SV.weekly||SV.weekly.week!==job.weekly)SV.weekly={week:job.weekly,best:0,runs:[]};
   SV.weekly.runs.push({score,stars:s,d:'day '+SV.day});SV.weekly.runs.sort((a,b)=>b.score-a.score);SV.weekly.runs=SV.weekly.runs.slice(0,5);SV.weekly.best=Math.max(SV.weekly.best,score);wkMsg=`Challenge score <b>${score}</b> (best ${SV.weekly.best}).${s===5?' Perfect run: <b>+$50 bonus</b>.':''}`;if(s===5)SV.cash+=50;}
- SV.cash+=pay+tip+dgPay-fuel;SV.earned+=pay+tip+dgPay;SV.rep=Math.max(0,SV.rep+rep);if(!job.practice&&!job.weekly){SV.jobs+=abandon?0:1;SV.stars+=abandon?0:s;SV.day++;SV.offers=null;}save();
+ SV.cash+=pay+tip+moodTip+dgPay-fuel;SV.earned+=pay+tip+moodTip+dgPay;if(!job.practice&&!job.weekly)SV.cleanRun=pass&&G.dmg===0?SV.cleanRun+1:0;SV.rep=Math.max(0,SV.rep+rep);if(!job.practice&&!job.weekly){SV.jobs+=abandon?0:1;SV.stars+=abandon?0:s;SV.day++;SV.offers=null;}save();
  const lines=[['Lawn cut',cov.toFixed(1)+'%',cov>=90],['Cut quality',q.toFixed(0)+'%'+(job.minQ?' (needs '+job.minQ+'%)':''),q>=Math.max(80,job.minQ)],[job.logo?'Crown and field heights':'Right height ('+job.height.toFixed(1)+'")',hAcc.toFixed(0)+'%',hAcc>=(job.logo?85:80)],
   ...(edgeTotal?[['Edges trimmed',eAcc.toFixed(0)+'%',eAcc>=60]]:[]),...(job.stripes?[['Clean stripes',G.stripes+' / '+job.stripes,G.stripes>=job.stripes]]:[]),...(job.bag?[['Clippings bagged',SV.bagger?'yes':'no bagger',SV.bagger]]:[]),...(leafTotal?[['Leaves cleared',(100-lLeft).toFixed(0)+'%',lLeft<=25]]:[]),['Damage',G.dmg?G.dmg+' incident'+(G.dmg>1?'s':''):'none',G.dmg===0]];
+ const newAch=checkAch({s,stripes:G.stripes,rain:G.wetSeen,theme:job.theme,pass,mood:G.mood,practice:!!job.practice});save();
  const words=['"I want my money back."','"Well... it is shorter, I guess."','"It will do."','"Nice work."','"Great job, I will tell my friends."','"Perfect. You are my lawn guy now."'];
  const used=(G.used.length?G.used:[m.belt[0],m.blades[0]]).map(pn=>partCard(P[pn],'link')).join('');
  const share=`My ${coName()} got ${s}★ from ${job.client} in Lawn Legends!`+(/^https?:/.test(location.protocol)?' '+location.origin+location.pathname:'');
@@ -935,11 +964,13 @@ function finish(abandon){if(state!=='play'&&state!=='pause')return;state='result
  <h2>${abandon?'Job abandoned':job.tut||job.practice?'Your own yard':job.weekly?'Weekly challenge':job.client+' rates you'}</h2><div class="stars">${starTxt(s)}</div>
  <blockquote>${abandon?'"You just left? Unbelievable."':words[s]}${rivalMsg?'<br><span class="small">'+rivalMsg+'</span>':''}${wkMsg?'<br><span class="small">'+wkMsg+'</span>':''}</blockquote>
  <div class="stats">${lines.map(([a,b,ok])=>`<div class="stat"><span>${a}</span><b class="${ok?'ok':'no'}">${b}</b></div>`).join('')}
- <div class="stat"><span>Pay</span><b>${money(pay)}${tip?' + '+money(tip)+' tip':''}</b></div>
+ ${job.client!=='You'?`<div class="stat"><span>Client mood</span><b class="${G.mood>=65?'ok':G.mood<45?'no':''}">${moodLabel(G.mood)}</b></div>`:''}
+ <div class="stat"><span>Pay</span><b>${money(pay)}${tip?' + '+money(tip)+' tip':''}${moodTip?' + '+money(moodTip)+' good-mood tip':''}</b></div>
  ${G.dg?`<div class="stat"><span>Right diagnoses</span><b>+${money(dgPay)}</b></div>`:''}
  <div class="stat"><span>Fuel${G.spent?' and parts on the job':''}</span><b>−${money(fuel+G.spent)}</b></div>
  <div class="stat"><span>Reputation</span><b>${rep>=0?'+':''}${rep}</b></div>
  <div class="stat"><span>Cash</span><b class="big">${money(SV.cash)}</b></div></div>
+ ${newAch.length?`<div class="achbox">${newAch.map(a=>`<div><b>Milestone: ${a[1]}</b><span>${a[2]} · +${money(a[3])}</span></div>`).join('')}</div>`:''}
  ${barBlock(job,abandon)}
  <div class="row"><button class="btn" id="r-phone">Back to the phone</button><button class="btn ghost" id="r-share">Brag to friends</button></div><p class="small mut" id="r-sharemsg"></p>
  <h3 style="margin-top:16px">${G.used.length?'Parts you installed today':'Parts your '+mname(m)+' takes'}</h3><div class="parts">${used}</div>`;
@@ -1112,14 +1143,43 @@ function vanStep(dt){const V=G.van;if(!V)return;V.t+=dt;const k=Math.min(1,V.t/6
  else if(!V.done){V.done=true;vanDriver.visible=false;if(V.fits){installPart(V.p);sfx('ding');pop('Parts Runner: '+V.p.pn+' installed');toast('Delivered and installed '+V.p.pn+'. Back to work!','good');}else{sfx('bad');G.time=Math.max(3,G.time-10);toast('Delivered '+V.p.pn+', but it is not listed for your '+mname(AM())+'. Check the part number!','bad');}}
  else{const k2=Math.min(1,(V.t-8)/5);van.position.lerpVectors(vanB,vanC,k2*k2);if(k2>=1){van.visible=false;G.van=null;}}
  if(V&&V.t>.1&&V.t<.2&&!V.hint){V.hint=1;}}
+// Rain drops follow the camera; time of day moves the sun across the job
+function stopWeather(){if(rainPts)rainPts.visible=false;if(rainAudio&&AC)rainAudio.gain.setTargetAtTime(0,AC.currentTime,.2);}
+function rainInit(){const N=900,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*28;pos[i*3+1]=Math.random()*12;pos[i*3+2]=(Math.random()-.5)*28;}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));rainPts=new THREE.Points(geo,new THREE.PointsMaterial({color:'#d7e8f7',size:.07,transparent:true,opacity:0,depthWrite:false}));rainPts.frustumCulled=false;S.add(rainPts);}
+function rainSound(v){if(!AC)return;if(!rainAudio){const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const src=AC.createBufferSource();src.buffer=buf;src.loop=true;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;const g=AC.createGain();g.gain.value=0;src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(mst);src.start();rainAudio=g;}
+ rainAudio.gain.setTargetAtTime(v,AC.currentTime,.4);}
+const cGrey=new THREE.Color('#8e99a3'),cTmp=new THREE.Color(),cMorning=new THREE.Color('#ffe2b8'),cEvening=new THREE.Color('#ffcf94');
+function updSky(dt){const job=G.job,T=THEMES[job.theme],el=job.time-G.time,f=Math.max(0,Math.min(1,el/job.time));
+ const raining=job.rain&&el>G.rainAt&&el<G.rainAt+G.rainLen;
+ if(raining&&!G.wetSeen){G.wetSeen=true;toast('Rain! Wet grass is slower and loads the belt. Steady does it.','bad');moodHit(0,'Rain? You can keep going, I am not paying for tomorrow.');}
+ if(!raining&&G.wetSeen&&!G.dryMsg&&el>G.rainAt+G.rainLen){G.dryMsg=true;toast('The rain stopped.','good');}
+ G.wet+=((raining?1:0)-G.wet)*Math.min(1,dt*.45);
+ const a=(-.9+1.8*f),bx=T.sun[0],bz=T.sun[2],ca=Math.cos(a),sa=Math.sin(a);sun.position.set(bx*ca-bz*sa,T.sun[1]*(.72+.38*Math.sin(Math.PI*f)),bx*sa+bz*ca);
+ cTmp.set(T.sun[3]);if(f<.3)cTmp.lerp(cMorning,(.3-f)/.3*.6);if(f>.7)cTmp.lerp(cEvening,(f-.7)/.3*.7);sun.color.copy(cTmp);
+ sun.intensity=T.sun[4]*(.82+.18*Math.sin(Math.PI*f))*(1-.55*G.wet);hemi.intensity=T.hemi*(1-.25*G.wet);
+ cTmp.set(T.sky).lerp(cGrey,G.wet*.85);S.background.copy(cTmp);S.fog.color.copy(cTmp);S.fog.far=110-50*G.wet;
+ if(!rainPts)rainInit();rainPts.material.opacity=.6*G.wet;rainPts.visible=G.wet>.02;
+ if(rainPts.visible){const p=rainPts.geometry.attributes.position.array,cx=cam.position.x,cz=cam.position.z;for(let i=0;i<p.length;i+=3){p[i+1]-=dt*16;if(p[i+1]<0){p[i+1]=10+Math.random()*3;p[i]=cx+(Math.random()-.5)*28;p[i+2]=cz+(Math.random()-.5)*28;}}rainPts.geometry.attributes.position.needsUpdate=true;}
+ rainSound(muted?0:.05*G.wet);}
+// Client mood (0–100) shown as a face over the client's head
+function faceTex(mood){const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d'),col=mood>=75?'#3fae49':mood>=50?'#ffc21a':mood>=30?'#f08a1c':'#e5482d';
+ c.fillStyle='#fff';c.beginPath();c.arc(64,64,60,0,7);c.fill();c.fillStyle=col;c.beginPath();c.arc(64,64,52,0,7);c.fill();c.fillStyle='#1b1404';c.beginPath();c.arc(46,54,7,0,7);c.arc(82,54,7,0,7);c.fill();
+ c.strokeStyle='#1b1404';c.lineWidth=7;c.lineCap='round';c.beginPath();const k=(mood-50)/50;c.moveTo(40,88-k*4);c.quadraticCurveTo(64,88+k*22,88,88-k*4);c.stroke();return new THREE.CanvasTexture(cv);}
+function moodLabel(m){return m>=85?'Delighted':m>=65?'Happy':m>=45?'Okay':m>=25?'Annoyed':'Furious';}
+function moodHit(d,line){G.mood=Math.max(0,Math.min(100,G.mood+d));const b=Math.floor(G.mood/20);
+ if(clientFig&&b!==G.moodB){G.moodB=b;if(!G.moodSpr){G.moodSpr=new THREE.Sprite(new THREE.SpriteMaterial({depthTest:false}));G.moodSpr.scale.set(.55,.55,1);G.moodSpr.position.set(0,2.2,0);G.moodSpr.renderOrder=5;clientFig.add(G.moodSpr);}
+  if(G.moodSpr.material.map)G.moodSpr.material.map.dispose();G.moodSpr.material.map=faceTex(G.mood);G.moodSpr.material.needsUpdate=true;}
+ if(line&&G.job.client!=='You')toast(G.job.client.split(',')[0]+': “'+line+'”',d<0?'bad':'good');}
 function endIntro(){if(G.intro>0){G.intro=0;$('#bubble').hidden=true;placeCam(true);}}
 function step(dt){
- const dk=DECKS[AM().deck];updGeese(dt);wheelTick(dt);
+ const dk=DECKS[AM().deck];updGeese(dt);wheelTick(dt);updSky(dt);
  if(G.intro>0){G.intro-=dt;const c=clientFig.position,t=Math.min(1,(4.5-G.intro)/4.5);cam.position.set(c.x+.6-t*.4,1.55+t*.3,c.z+2.7+t*1.2);cam.lookAt(c.x,1.35,c.z);if(G.intro<=0)endIntro();return;}
  if(G.crank>0){G.crank-=dt;if(G.crank<=0){G.engine=true;$('#b-key').classList.remove('crank');toast(G.job.tut&&!G.tipK?'Engine running. Set the deck height, then BLADES (Space).':'Engine running.','good');G.tipK=1;hud();}}
  G.time-=dt;
  const inp={th:Math.max(-1,Math.min(1,(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y-wj.y)),sr:Math.max(-1,Math.min(1,(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x+wj.x))};
- G.thirst=Math.min(100,G.thirst+dt*.5*(THIRST[J.theme]||1)*(G.job.season===1?1.5:1)*(G.foot?1.2:G.engine?1:.6));if(G.rush>0)G.rush-=dt;if(G.calm>0)G.calm-=dt;
+ G.thirst=Math.min(100,G.thirst+dt*.5*(THIRST[J.theme]||1)*(G.job.season===1?1.5:1)*(G.foot?1.2:G.engine?1:.6)*(1-.5*G.wet));if(G.rush>0)G.rush-=dt;if(G.calm>0)G.calm-=dt;
  if(G.thirst>70&&!(G.calm>0)&&(G.v>.3||G.foot))inp.sr+=Math.sin(uT.value*1.7)*.4*(G.thirst-70)/30;
  inp.th=Math.max(-1,Math.min(1,inp.th));inp.sr=Math.max(-1,Math.min(1,inp.sr));
  if(G.thirst>70&&!G.warnT){G.warnT=true;toast(G.thirst>=95?'Too hot! Slowing down. Have a drink (Q).':'Getting thirsty: the steering wobbles. Grab a drink (Q).','bad');}
@@ -1130,44 +1190,45 @@ function step(dt){
  if(G.foot){if(footStep(dt,inp))cutting=true;G.v*=.9;}
  else{
  if(!G.engine)inp.th=0;
- let vmax=G.blades?dk.v:dk.v*1.25;if(obs.some(o=>o.k==='bunker'&&hit(o,o.r)))vmax*=.45;if(G.thirst>=95)vmax*=.6;if(G.rush>0)vmax*=1.15;
+ let vmax=G.blades?dk.v:dk.v*1.25;if(obs.some(o=>o.k==='bunker'&&hit(o,o.r)))vmax*=.45;if(G.thirst>=95)vmax*=.6;if(G.rush>0)vmax*=1.15;vmax*=1-.15*G.wet;
  const tgt=inp.th>0?inp.th*vmax:inp.th*vmax*.5;G.v+=(tgt-G.v)*Math.min(1,dt*2.6);
  if(AM().ztr)G.h-=inp.sr*2.5*dt;else G.h-=inp.sr*dk.t*dt*(G.v<-.05?-1:1)*Math.min(1,.35+Math.abs(G.v)/3);
  const px=G.x,pz=G.z;G.x+=Math.sin(G.h)*G.v*dt;G.z+=Math.cos(G.h)*G.v*dt;
  for(const o of obs){
   if((SOLID[o.k]||(o.k==='gnome'&&!o.hit))&&hit(o,o.r+.75)){
-   if(o.k==='gnome'){o.hit=true;G.dmg++;G.shake=.25;o.mesh.rotation.z=1.45;o.mesh.position.y=.12;toast('Gnome down! The client saw that.','bad');sfx('bad');continue;}
+   if(o.k==='gnome'){o.hit=true;G.dmg++;G.shake=.25;o.mesh.rotation.z=1.45;o.mesh.position.y=.12;sfx('bad');moodHit(-20,'My gnome! He was a gift!');continue;}
    const dx=G.x-o.x,dz=G.z-o.z,d=Math.hypot(dx,dz)||1;G.x=o.x+dx/d*(o.r+.75);G.z=o.z+dz/d*(o.r+.75);G.v*=.3;if(!G.bump){G.bump=true;G.shake=.15;}}
   if((o.k==='bed'||o.k==='bunker'||o.k==='green')&&!o.hit&&hit(o,o.r-.1)){o.hit=true;G.dmg++;G.shake=.2;sfx('bad');
-   toast({bed:'You flattened a flower bed!',bunker:'In the bunker! Not amused.',green:'Off the green! Putting greens are hand mowed.'}[o.k],'bad');
+   moodHit(o.k==='bed'?-20:o.k==='green'?-15:-12,{bed:'My flower bed! Those were prize-winning!',bunker:'Out of the bunker, now!',green:'Not the green! Greens are mowed by hand!'}[o.k]);
    if(o.k==='bed'){const m=new THREE.Matrix4(),p=new THREE.Vector3();for(let j=0;j<o.mesh.count;j++){o.mesh.getMatrixAt(j,m);p.setFromMatrixPosition(m);m.makeScale(1.2,.4,1.2).setPosition(p.x,.1,p.z);o.mesh.setMatrixAt(j,m);o.stems.setMatrixAt(j,new THREE.Matrix4().makeScale(1,.01,1).setPosition(p.x,.01,p.z));}o.mesh.instanceMatrix.needsUpdate=o.stems.instanceMatrix.needsUpdate=true;}}
-  if(o.k==='rock'&&!o.hit&&G.blades&&hit(o,DECK*.8)){o.hit=true;G.sharp=Math.max(0,G.sharp-22);G.vib=true;G.shake=.45;o.mesh.position.y=.16;sfx('clang');flash();toast('CLANG! Hit a rock. Something is vibrating now.','bad');for(let i=0;i<30;i++)emit(o.x,.3,o.z,(Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5,cSpark,.6);}
+  if(o.k==='rock'&&!o.hit&&G.blades&&hit(o,DECK*.8)){o.hit=true;G.sharp=Math.max(0,G.sharp-22);G.vib=true;G.shake=.45;o.mesh.position.y=.16;sfx('clang');flash();toast('CLANG! Hit a rock. Something is vibrating now.','bad');moodHit(-4);for(let i=0;i<30;i++)emit(o.x,.3,o.z,(Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5,cSpark,.6);}
  }
  if(!obs.some(o=>SOLID[o.k]&&hit(o,o.r+.9)))G.bump=false;
  G.x=Math.max(x0-.1,Math.min(x0+J.w+.1,G.x));G.z=Math.max(z0-.1,Math.min(z0+J.h+.1,G.z));
  if(G.engine){G.fuel-=dt*(.16+.14*Math.abs(G.v)/4+(G.blades?.08:0));if(G.fuel<=0){G.fuel=0;G.engine=false;G.blades=false;sfx('bad');toast('Out of gas! The engine died. Shed has a gas can.','bad');hud();}}
  if(bin&&G.bag>5&&(G.x-bin.x)**2+(G.z-bin.z)**2<6){G.bag=0;G.bagFull=false;pop('Bagger emptied');sfx('ding');}
  const rv=new THREE.Vector3(-Math.cos(G.h),0,Math.sin(G.h));
- if(G.blades){const sf=G.job.season===0?(G.tr.hilift?1.1:1.35):1;G.belt-=dt*.36*sf*(G.tr.aramid?.7:1)*(1+.6*Math.abs(inp.sr));
-  if(G.belt<=0){G.belt=0;G.snap=true;G.blades=false;G.shake=.5;G.streak=0;sfx('snap');flash();toast('SNAP! Deck belt broke. Go to the shed!','bad');for(let i=0;i<16;i++)emit(G.x,.4,G.z,(Math.random()-.5)*4,2+Math.random()*2,(Math.random()-.5)*4,cBelt,.8);hud();}
+ if(G.blades){const sf=G.job.season===0?(G.tr.hilift?1.1:1.35):1;G.belt-=dt*.36*sf*(G.tr.aramid?.7:1)*(1+.6*Math.abs(inp.sr))*(1+.35*G.wet);
+  if(G.belt<=0){G.belt=0;G.snap=true;G.blades=false;G.shake=.5;G.streak=0;sfx('snap');flash();toast('SNAP! Deck belt broke. Go to the shed!','bad');moodHit(-5);for(let i=0;i<16;i++)emit(G.x,.4,G.z,(Math.random()-.5)*4,2+Math.random()*2,(Math.random()-.5)*4,cBelt,.8);hud();}
   else if(G.sharp>0){const n=cutAt(G.x,G.z,G.sharp>G.dull,DECK,false);paintLawn(G.x,G.z,px,pz,DECK);
    if(G.tr.mulch||SV.bagger)clearLeaves(G.x,G.z,DECK);
    if(n){cutting=true;G.sharp=Math.max(0,G.sharp-n*.011*(1+(3-G.hgt)*.25)*(G.vib?1.3:1));
     if(SV.bagger){G.bag=Math.min(100,G.bag+n*.028);if(G.bag>=100&&!G.bagFull){G.bagFull=true;G.blades=false;sfx('bad');toast('Bagger full! Empty it at the compost bin (brown square on the map).','bad');}}
     else for(let i=0;i<Math.min(n,3);i++)emit(G.x+rv.x*(DECK+.25),.35,G.z+rv.z*(DECK+.25),rv.x*(2+Math.random()*2)+(Math.random()-.5),1+Math.random()*1.5,rv.z*(2+Math.random()*2)+(Math.random()-.5),G.sharp>G.dull?cClip:cClip2,.9);
-    if(Math.abs(inp.sr)<.15&&G.v>1.2&&G.sharp>G.dull){G.streak+=G.v*dt;if(G.streak>=8){G.streak=0;G.stripes++;pop('Clean stripe '+G.stripes+(G.job.stripes?'/'+G.job.stripes:''));sfx('beep');}}}
+    if(Math.abs(inp.sr)<.15&&G.v>1.2&&G.sharp>G.dull){G.streak+=G.v*dt;if(G.streak>=8){G.streak=0;G.stripes++;pop('Clean stripe '+G.stripes+(G.job.stripes?'/'+G.job.stripes:''));sfx('beep');moodHit(3,G.stripes===3?'Ooh, look at those stripes!':null);}}}
    if(Math.abs(inp.sr)>.5)G.streak=Math.max(0,G.streak-dt*8);}
   else if(!G.warnZ){G.warnZ=true;toast('Blades too dull to cut. Go to the shed!','bad');}}
  if(G.sharp>0)G.warnZ=false;
  if(G.belt<25&&!G.warnB&&!G.snap){G.warnB=true;toast('Belt is squealing. It will snap soon!','bad');}
  if(G.sharp<=G.dull&&!G.warnD){G.warnD=true;toast('The grass is tearing behind you. Something is wrong: check the shed.','bad');}
  if(G.engine&&exhaustPt&&Math.random()<.35){const e=exhaustPt.clone().applyMatrix4(mower.matrixWorld);emit(e.x,e.y,e.z,(Math.random()-.5)*.3,.8+Math.random()*.4,(Math.random()-.5)*.3,cSmoke,1.1,-.5);}
- mower.position.set(G.x,0,G.z);mower.rotation.y=G.h;if(swheel)swheel.rotation.z=-inp.sr*1.2;
+ G.roll+=((-inp.sr*Math.min(1,Math.abs(G.v)/3)*.045)-G.roll)*Math.min(1,dt*5);mower.position.set(G.x,0,G.z);mower.rotation.y=G.h;mower.rotation.z=G.roll;if(swheel)swheel.rotation.z=-inp.sr*1.2;
  wheels.forEach(w=>w.rotation.x+=G.v*dt/w.userData.r);}
  if(fountain&&Math.random()<.6)emit(fountain.x+(Math.random()-.5)*.2,1.6,fountain.z+(Math.random()-.5)*.2,(Math.random()-.5)*1.4,2+Math.random(),(Math.random()-.5)*1.4,cWater,.7);
  if(clientFig)clientFig.lookAt(G.foot?G.fx:G.x,0,G.foot?G.fz:G.z);
  placeCam(false,dt);audioTick(cutting);fade(dt);
- const cov=total?cutN/total*100:0;
+ const cov=total?cutN/total*100:0;updMissed(dt,cov);
+ if(G.time<G.job.time*.2&&cov<75)G.mood=Math.max(0,G.mood-dt*.8);if(G.time<G.job.time*.2&&cov<75&&!G.lateMsg){G.lateMsg=true;moodHit(-5,'Are you going to finish today?');}
  if(cov>40&&edgeTotal&&!G.tipE&&!G.foot){G.tipE=1;toast('See the tall grass around beds and trees? That is trimmer work: stop and press T.');}
  if(cov>=99.5||G.time<=0){finish(false);return;}
  if(++G.tick%4===0)hud(cov);if(G.tick%6===0)mini();
@@ -1184,16 +1245,27 @@ function hud(cov){if(cov===undefined)cov=total?cutN/total*100:0;{const n=fixNeed
  $('#b-key').hidden=G.engine||G.foot;$('#b-blades').hidden=!G.engine||G.foot;$('#b-blades').classList.toggle('on',!!G.blades);$('#bl-s').textContent=G.snap?'BROKEN':G.bagFull?'BAG FULL':G.blades?'ON':'OFF';
  $('#b-trim').firstChild.textContent=G.foot?'Hop on':'Trimmer';
  $('#h-val').textContent=G.hgt.toFixed(1)+'"';const ok=G.job&&(Math.abs(G.hgt-G.job.height)<.01||(G.job.logo&&Math.abs(G.hgt-1.5)<.01));$('#lever').className='lever '+(ok?'ok':'bad');
- if($('#rq-h'))$('#rq-h').classList.toggle('ok',ok);if($('#rq-s'))$('#rq-s').textContent='Stripes '+G.stripes+'/'+G.job.stripes;
- if($('#rq-e')){let e=0;for(let j=0;j<edge.length;j++)if(edge[j]&&st[j]&&st[j]!==255)e++;$('#rq-e').textContent='Edges '+Math.round(e/edgeTotal*100)+'% (trimmer)';}
- if($('#rq-l'))$('#rq-l').textContent='Leaves left '+leafLeft;
+ if($('#rq-h'))$('#rq-h').classList.toggle('ok',ok);if($('#rq-s')){$('#rq-s').textContent='Stripes '+G.stripes+'/'+G.job.stripes;$('#rq-s').classList.toggle('ok',G.stripes>=G.job.stripes);}
+ if($('#rq-q')){const q=cutN?cleanN/cutN*100:100;$('#rq-q').textContent='Quality '+Math.round(q)+'% / '+G.job.minQ+'%';$('#rq-q').classList.toggle('ok',q>=G.job.minQ);}
+ if($('#rq-e')){let e=0;for(let j=0;j<edge.length;j++)if(edge[j]&&st[j]&&st[j]!==255)e++;const ep=Math.round(e/edgeTotal*100);$('#rq-e').textContent='Edges '+ep+'% (trimmer)';$('#rq-e').classList.toggle('ok',ep>=60);}
+ if($('#rq-l')){$('#rq-l').textContent='Leaves left '+leafLeft;$('#rq-l').classList.toggle('ok',leafLeft<=leafTotal*.25);}
+ {let m=$('#rq-m');if(missSpots.length&&cov<99.5){if(!m){m=document.createElement('span');m.className='rq miss';m.id='rq-m';$('#req').appendChild(m);}m.textContent='Missed spots: '+missSpots.length+' (yellow markers)';}else if(m)m.remove();}
+ if(G.wet>.3){let w=$('#rq-w');if(!w){w=document.createElement('span');w.className='rq rain';w.id='rq-w';w.textContent='Raining: wet grass, go easy';$('#req').appendChild(w);}}else if($('#rq-w'))$('#rq-w').remove();
  if($('#rq-b'))$('#rq-b').classList.toggle('ok',!!SV.bagger);
  $('#b-finish').hidden=cov<90;}
 const mctx=$('#mini').getContext('2d');
+// Missed spots: after 80% coverage, find the biggest uncut patches (2 m blocks) and point at them
+function updMissed(dt,cov){missT-=dt;
+ if(missT<=0){missT=.6;missSpots=[];
+  if(cov>=80&&cov<99.5){const B=Math.max(2,Math.round(2/C)),bx=Math.ceil(nx/B),bz=Math.ceil(nz/B),cnt=new Float32Array(bx*bz),sx=new Float32Array(bx*bz),sz=new Float32Array(bx*bz);
+   for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(st[j]!==0||edge[j])continue;const b=Math.floor(iz/B)*bx+Math.floor(ix/B);cnt[b]++;sx[b]+=x0+(ix+.5)*C;sz[b]+=z0+(iz+.5)*C;}
+   const list=[];for(let b=0;b<cnt.length;b++)if(cnt[b]>=3)list.push({n:cnt[b],x:sx[b]/cnt[b],z:sz[b]/cnt[b]});list.sort((a,b)=>b.n-a.n);missSpots=list.slice(0,6);}}
+ missMarks.forEach((g,i)=>{const sp=missSpots[i];g.visible=!!sp;if(sp){g.position.set(sp.x,Math.sin(uT.value*3+i)*.12,sp.z);g.children[0].rotation.y+=dt*2;}});}
 function mini(){const W=236,s=Math.min(W/J.w,W/J.h)*.92,ox=(W-J.w*s)/2,oz=(W-J.h*s)/2;mctx.clearRect(0,0,W,W);mctx.drawImage(gcv,ox,oz,J.w*s,J.h*s);
  for(const o of obs){if(o.k==='rock'&&!o.hit)continue;mctx.fillStyle={tree:'#1f4d22',bale:'#e2c25a',bed:o.hit?'#6b4a2f':'#e5482d',gnome:o.hit?'#666':'#e5482d',rock:'#9aa',bunker:'#e8d49c',green:'#86d860',bench:'#8a5a32',lamp:'#222',fountain:'#7fc3e8',shrub:'#2e6b33',statue:'#ddd'}[o.k];mctx.beginPath();mctx.arc(ox+(o.x-x0)*s,oz+(o.z-z0)*s,Math.max(3,o.r*s),0,7);mctx.fill();}
  if(bin){mctx.fillStyle='#7a4b2a';mctx.fillRect(ox+(bin.x-x0)*s-6,oz+(bin.z-z0)*s-6,12,12);}
  const arrow=(x,z,h,c)=>{mctx.save();mctx.translate(ox+(x-x0)*s,oz+(z-z0)*s);mctx.rotate(-h+Math.PI);mctx.fillStyle=c;mctx.strokeStyle='#000';mctx.lineWidth=2;mctx.beginPath();mctx.moveTo(0,-10);mctx.lineTo(7,8);mctx.lineTo(-7,8);mctx.closePath();mctx.fill();mctx.stroke();mctx.restore();};
+ for(const sp of missSpots){mctx.strokeStyle='#ffc21a';mctx.lineWidth=3;mctx.beginPath();mctx.arc(ox+(sp.x-x0)*s,oz+(sp.z-z0)*s,6+3*Math.sin(uT.value*5),0,7);mctx.stroke();}
  arrow(G.x,G.z,G.h,'#ffc21a');if(G.foot)arrow(G.fx,G.fz,G.fh,'#9fd3ff');}
 
 let last=performance.now();
