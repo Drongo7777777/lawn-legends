@@ -1,0 +1,38 @@
+name: Баг
+description: Что-то сломалось или работает не так
+title: "[Баг] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что случилось
+      description: Что вы делали и что пошло не так
+      placeholder: "Взял заказ на ферме, нажал Shed, кнопки не реагируют"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что ожидали
+  - type: dropdown
+    id: device
+    attributes:
+      label: Устройство
+      options:
+        - Desktop (Chrome)
+        - Desktop (Safari / other)
+        - iPhone
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: Где в игре
+      placeholder: "Dima: Day 4, City park, Grassmere GX54"
+  - type: textarea
+    id: shots
+    attributes:
+      label: Скриншот или видео
+      description: Перетащите файл сюда

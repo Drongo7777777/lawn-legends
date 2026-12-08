@@ -1,0 +1,8 @@
+{
+  "appId": "com.lawnlegends.game",
+  "appName": "Lawn Legends",
+  "webDir": "www",
+  "backgroundColor": "#173a22",
+  "ios": { "contentInset": "never", "backgroundColor": "#173a22" },
+  "android": { "backgroundColor": "#173a22" }
+}

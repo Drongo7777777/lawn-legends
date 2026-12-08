@@ -1,0 +1,20 @@
+{
+  "name": "lawn-legends",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lawn Legends: a 3D lawn-mowing career game for the web, iOS and Android",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "serve": "npx --yes http-server . -p 8080 -c-1",
+    "ios": "npm run build && npx cap sync ios && npx cap open ios",
+    "android": "npm run build && npx cap sync android && npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  }
+}

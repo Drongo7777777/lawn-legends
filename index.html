@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lawn Legends</title>
+<meta name="description" content="Lawn Legends: a 3D lawn-mowing career game. Start with a used mower and one yard, keep picky clients happy and work your way up to the stadium.">
+<meta name="theme-color" content="#173a22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lawn Legends">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Lilita One';src:url(assets/fonts/lilita-one-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Rubik;src:url(assets/fonts/rubik-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Rubik;src:url(assets/fonts/rubik-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Rubik;src:url(assets/fonts/rubik-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Rubik;src:url(assets/fonts/rubik-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+/* VOICE: a cozy-competitive lawn-care career game: one used mower, picky clients, a phone that runs the business
+   IDEA: your work phone runs the business (jobs, parts shop, garage); the mower seat is where the work happens
+   PICTURE: the live 3D lawn seen from the seat, stripes appearing as you drive
+   COLOUR and TYPE: deep lawn green #173a22 and cream, sunny yellow for actions; Lilita One wordmark, Rubik for the dashboard
+   LAYOUT: phone panel beside (desktop) or under (mobile) the scene; in play, dashboard pills on top and thumb controls in the corners */
+:root{--brand:#173a22;--mint:#efe9cf;--y:#ffc21a;--r:#e5482d;--g:#3fae49;--panel:rgba(20,46,29,.95);--txt:#f2f6f4;--mut:#a9c0b9;--line:rgba(223,230,228,.16)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--brand);color:var(--txt);font:16px/1.5 Rubik,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#app{position:fixed;inset:0;touch-action:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+a{color:var(--y)}
+.screen{position:absolute;inset:0;display:none;padding:16px;overflow:auto;touch-action:pan-y;background:linear-gradient(180deg,rgba(0,20,15,.12),rgba(0,20,15,.55))}
+.screen.on{display:flex}
+.card{background:var(--panel);border-radius:20px;padding:22px;max-width:580px;width:100%;margin:auto;box-shadow:0 24px 70px rgba(0,0,0,.45);border:1px solid var(--line)}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(40px,8vw,58px);letter-spacing:-.02em}h1 span{color:var(--y)}
+h2{font-size:clamp(24px,5vw,32px);font-weight:900}
+h3{font-size:17px;font-weight:700}
+p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:13px}
+.btn{background:var(--y);color:#1b1404;font-weight:900;border-radius:14px;padding:11px 18px;font-size:16px;box-shadow:0 4px 0 #b88700}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b88700}
+.btn.ghost{background:rgba(223,230,228,.1);color:var(--txt);box-shadow:none;font-weight:700}
+.btn.sm{padding:6px 12px;font-size:14px;min-height:38px;border-radius:10px;box-shadow:0 3px 0 #b88700}
+.btn.ghost.sm{box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mut);font-size:14px;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;background:var(--mint);color:var(--brand);border-radius:6px;padding:3px 8px;font:12px/1 'Lilita One',Rubik,sans-serif;letter-spacing:.06em;white-space:nowrap}
+.wm{display:block;font-family:'Lilita One',Rubik,sans-serif;color:var(--brand);line-height:.95;letter-spacing:.06em}
+.wm b{display:block;font-weight:400}.wm sup{font-size:.3em;vertical-align:top;margin-left:2px}
+.hero{background:#fff;margin:-22px -22px 18px;padding:18px 22px;border-radius:20px 20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hero .wm{font-size:clamp(34px,8vw,50px);letter-spacing:.02em}.hero .wm b{color:#3fae49}.hero svg.crown{width:clamp(64px,14vw,92px);height:auto;flex:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero svg.logo{width:min(250px,62%);height:auto;display:block}.hero small{color:var(--brand);font-weight:700;font-size:13px;text-align:right}
+#s-title{align-items:flex-end;background:linear-gradient(180deg,transparent 40%,rgba(0,20,15,.7))}
+#s-title .card{margin:0;max-width:520px}
+.help{max-width:620px}.help h3{margin-top:16px}.steps{margin:6px 0 4px;padding-left:22px;display:grid;gap:4px}.ctl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}.ctl b{color:var(--y)}
+.how{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin-top:12px}.how b{color:var(--y)}
+/* phone hub */
+#s-phone{padding:0;background:none;pointer-events:none;justify-content:flex-end;align-items:stretch}
+.phone{pointer-events:auto;width:min(420px,100%);margin:12px;border-radius:28px;background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.ph-top{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.ph-top .badge{font-size:11px}.ph-top b{font-weight:900;font-size:18px}
+.cash{margin-left:auto;background:var(--y);color:#1b1404;font-weight:900;border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.ph-sub{padding:0 16px 10px;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ph-sub .bar{width:80px}
+.ph-body{flex:1;overflow:auto;padding:4px 14px 14px;touch-action:pan-y}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;font-weight:700;font-size:13px;color:var(--mut);min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.tabs button.on{color:var(--y)}
+.job{background:rgba(223,230,228,.07);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.job .jh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.job .pay{font-weight:900;color:var(--y);font-size:20px;white-space:nowrap}
+.job q{display:block;font-size:14px;color:var(--mut);margin:6px 0;quotes:none}
+.reqs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.who-h{font-weight:800;font-size:14px;margin:12px 0 6px}
+.who-list{display:flex;gap:8px;flex-wrap:wrap}
+.who{display:grid;text-align:left;background:rgba(223,230,228,.08);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:118px;color:inherit}
+.who b{font-size:14px}.who small{font-size:11px;color:var(--mut)}
+.who.on{border-color:var(--y);background:rgba(255,194,26,.12)}.who.add{border-style:dashed}
+#who-f{display:flex;gap:8px;margin-top:8px}#who-f input{flex:1;min-width:0;border-radius:10px;border:1px solid var(--line);background:#0e1d18;color:#fff;padding:10px 12px;font-size:16px}
+#who-n.need{border-color:var(--y);animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fix{display:grid;grid-template-columns:56px 1fr;gap:6px 10px;align-items:center;background:#fff;color:#17201a;border-radius:14px;padding:12px;margin-top:10px}.fix svg{width:56px;height:42px}.fix small{display:block;color:#56645a;font-size:12px}.fix .btn{grid-column:1/-1;display:grid;justify-items:center;line-height:1.15}.fix .btn small{color:inherit;opacity:.8;font-weight:600}
+.more{margin-top:12px}.more summary{cursor:pointer;font-weight:700;color:var(--mut);padding:6px 0}
+.barbox{display:grid;gap:4px;background:rgba(224,167,42,.12);border:1px solid rgba(224,167,42,.4);border-radius:14px;padding:10px 12px;margin:12px 0}.barbox .row{margin-top:4px}
+.rq{font-size:12px;font-weight:700;background:rgba(223,230,228,.1);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.rq.hot{background:rgba(255,194,26,.18);color:var(--y)}
+.tier{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tier .lk{color:var(--mut)}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;color:#17201a;border-radius:14px;padding:10px;margin-top:8px}
+.item svg{width:56px;height:42px}
+.item b{display:block;font-size:15px;line-height:1.2}.item small{display:block;color:#56645a;font-size:12px;line-height:1.3}
+.item a{color:#0b6b2c;font-weight:700;font-size:13px}
+.item .side{display:grid;gap:4px;justify-items:end}
+.item .price{font-weight:900;font-size:16px;white-space:nowrap}
+.own{font-size:12px;font-weight:700;color:#0b6b2c;white-space:nowrap}
+.manual{background:var(--mint);color:var(--brand);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:14px}
+.manual b{font-family:'Lilita One',Rubik,sans-serif;font-weight:400;letter-spacing:.04em}
+.cond{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:6px 10px;align-items:center;font-size:13px;font-weight:700;margin-top:10px}
+.cond .bar{width:100%}.cond span:last-child{text-align:right}
+.mw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mw small{display:block;color:var(--mut)}
+.paint{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sw{width:36px;height:36px;min-height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
+.sw.on{border-color:#fff;box-shadow:0 0 0 3px var(--y)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{background:rgba(223,230,228,.1);border-radius:999px;padding:6px 14px;min-height:36px;font-weight:700;font-size:13px}
+.chip.on{background:var(--y);color:#1b1404}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:12px}
+.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:#fff;color:#17201a;border-radius:14px;padding:10px;text-align:left;border:3px solid transparent;position:relative}
+.pc svg{width:64px;height:48px}
+.pc b{display:block;font-size:15px;line-height:1.2}.pc small{display:block;color:#56645a;font-size:13px;line-height:1.3}
+.pc a{color:#0b6b2c;font-weight:700;font-size:14px}
+.pc.ok{border-color:var(--g);animation:pop .35s}.pc.no{border-color:var(--r);opacity:.7;animation:shake .35s}
+.pc .tag{position:absolute;top:8px;right:10px;font-size:12px;font-weight:700;color:var(--r)}.pc .tag.ok{color:#14822f}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+.stats{display:grid;gap:4px;margin-top:10px}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.stat b{font-variant-numeric:tabular-nums;white-space:nowrap}.stat .ok{color:#8fe39a}.stat .no{color:#ffab9a}
+.big{font-size:40px;font-weight:900;color:var(--y);line-height:1}
+.stars{color:var(--y);letter-spacing:3px;white-space:nowrap;font-size:34px}.stars i{font-style:normal;color:rgba(255,255,255,.2)}
+blockquote{margin:12px 0;padding:12px 14px;background:rgba(223,230,228,.07);border-radius:12px;font-size:16px}
+formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(223,230,228,.08);color:var(--txt);min-height:44px}
+.code{display:inline-block;background:var(--y);color:#1b1404;font-weight:900;padding:4px 10px;border-radius:8px;letter-spacing:.08em}
+/* HUD */
+#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.on{display:block}
+#hud .top{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pill{background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;border:1px solid var(--line)}
+.pill.time{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;min-width:84px;justify-content:center}.pill.time.low{color:var(--r)}
+.bar{width:90px;height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--g);border-radius:9px;transition:width .2s}
+.bar i.mid{background:var(--y)}.bar i.low{background:var(--r)}.bar i.y{background:var(--y)}
+#hud .icon{pointer-events:auto;background:var(--panel);border-radius:999px;min-width:44px;padding:0 12px;font-weight:900;border:1px solid var(--line)}
+#req{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 52px);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 280px)}
+#req .rq{background:var(--panel);border:1px solid var(--line)}
+#req .rq.ok{color:#8fe39a}
+.meters{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);display:grid;gap:6px}
+.m{background:var(--panel);border-radius:12px;padding:5px 10px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.m label{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+.m.warn{animation:blink .6s infinite alternate}
+@keyframes blink{to{border-color:var(--r);box-shadow:0 0 0 3px rgba(229,72,45,.5)}}
+#mini{position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);width:118px;height:118px;border-radius:12px;border:2px solid var(--line);background:var(--panel)}
+#toast{position:absolute;left:50%;top:32%;transform:translate(-50%,-10px);background:var(--panel);padding:10px 18px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;text-align:center;max-width:min(90vw,440px);border:1px solid var(--line)}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{border-color:var(--r);color:#ffd4cb}#toast.good{border-color:var(--g)}
+#pop{position:absolute;left:50%;top:56%;transform:translateX(-50%);font-weight:900;font-size:22px;color:var(--y);text-shadow:0 2px 8px rgba(0,0,0,.6);opacity:0;white-space:nowrap}
+#pop.on{animation:rise 1.1s ease-out}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
+#bubble{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);width:min(92vw,520px);background:#fff;color:#17201a;border-radius:18px;padding:14px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:auto;font-size:17px;line-height:1.35}
+#bubble b{display:block;color:var(--brand);font-size:14px;margin-bottom:4px}#bubble span{display:block}#bubble small{display:block;margin-top:8px;color:#56645a;font-size:12px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.35));display:none}
+.fp #vig{display:block}
+#pad{position:absolute;left:0;bottom:0;width:52%;height:55%;pointer-events:auto;touch-action:none}
+#joy{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:rgba(0,40,31,.45);border:2px solid rgba(255,255,255,.35);display:none}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--y);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.touch #joy,#joy.live{display:block}
+.acts{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}
+.acts>button{border-radius:999px;font-weight:900;font-size:15px;padding:0 18px;min-width:104px;min-height:52px;background:var(--panel);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.acts small{font-size:11px;color:var(--mut)}
+#b-key{background:var(--y);color:#1b1404;border-color:#fff}#b-key small{color:#3b2c00}
+#b-key.crank{animation:blink .2s infinite alternate}
+#b-blades.on{background:var(--y);color:#1b1404;border-color:#fff}#b-blades.on small{color:#3b2c00}
+#b-shed{background:var(--r);border-color:#ffb3a5}
+#b-shed.alert{animation:pulse .8s infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 8px rgba(255,194,26,.75);transform:scale(1.06)}}
+#fixme{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 96px);pointer-events:auto;display:grid;gap:2px;background:var(--r);color:#fff;border:2px solid #ffd2c8;border-radius:14px;padding:8px 16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:glow .8s infinite alternate}@keyframes glow{to{box-shadow:0 0 0 6px rgba(255,194,26,.8)}}
+#fixme[hidden]{display:none}#fixme b{font-size:15px}#fixme span{font-size:12px;opacity:.9}
+#b-drink{background:#1f6fb2;border-color:#9fd3ff}
+#b-trim{background:#5b4a8a;border-color:#c7b8ff}
+.season{background:var(--mint);color:var(--brand);border-radius:14px;padding:10px 12px;margin-top:6px}
+.rq.rival{background:rgba(240,123,26,.2);color:#ffb27a}
+.job.weekly{border-color:var(--y)}
+.manual select{font:inherit;font-size:16px;width:100%;margin-top:6px;padding:8px;border-radius:10px;border:1px solid #9fb3ac;background:#fff;color:#17201a;min-height:44px}
+.pc.dg{grid-template-columns:1fr;min-height:56px}
+.drinkbar{display:flex;gap:6px}
+.drinkbar button{min-width:64px;min-height:52px;border-radius:14px;background:var(--panel);border:2px solid var(--dc,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:13px}
+.drinkbar small{font-size:10px;color:var(--mut)}
+#heat{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(255,110,30,.55));opacity:0;transition:opacity .5s}
+#b-finish{background:var(--g);color:#08200d}
+.lever{display:grid;grid-template-columns:44px auto 44px;align-items:center;gap:4px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:2px}
+.lever button{background:rgba(223,230,228,.12);border-radius:50%;width:44px;font-weight:900;font-size:18px}
+.lever div{text-align:center;font-weight:900;font-size:15px;line-height:1.05;min-width:58px}
+.lever small{display:block;font-size:10px;color:var(--mut);font-weight:700}
+.lever.ok div{color:#8fe39a}.lever.bad div{color:var(--y)}
+.keys{position:absolute;left:12px;bottom:12px;font-size:12px;color:#fff;background:var(--panel);padding:6px 12px;border-radius:10px;max-width:46%}
+.touch .keys{display:none}
+#err{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center}
+@media(max-width:700px){
+ #s-phone{align-items:flex-end;justify-content:center}
+ .phone{margin:0;width:100%;height:64%;border-radius:24px 24px 0 0}
+ .card{padding:18px}.hero{margin:-18px -18px 16px;padding:16px 18px}
+ .bar{width:60px}.pill{font-size:13px;padding:5px 10px}.pill.client{display:none}#mini{width:88px;height:88px}
+ #req{max-width:calc(100% - 20px);top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 330px);left:auto;right:10px;transform:none;flex-direction:column;align-items:flex-end}
+ .acts>button{min-width:92px;min-height:48px;font-size:14px}}
+@media(min-width:701px){.phone{height:calc(100% - 24px)}}
+.icon .sm{display:none}
+@media(max-width:700px){.icon .lg{display:none}.icon .sm{display:inline}#hud .top{gap:6px}#fixme{top:auto;left:10px;transform:none;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 250px);max-width:200px;padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){#fixme,#b-shed.alert{animation:none}.pc.ok,.pc.no,.m.warn,#b-key.crank{animation:none}#pop.on{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="c" aria-label="Mowing game scene"></canvas>
+
+<div id="hud">
+  <div id="vig"></div><div id="heat"></div>
+  <div class="top">
+    <div class="pill client" id="h-client"></div>
+    <div class="pill time" id="h-time">2:30</div>
+    <div class="pill">Cut <div class="bar"><i id="h-covbar"></i></div><b id="h-cov">0%</b></div>
+    <button class="icon" id="b-view" aria-label="Switch camera">Cam</button>
+    <button class="icon" id="b-radio" aria-label="Radio"><span class="lg">Radio</span><span class="sm">♪</span></button>
+    <button class="icon" id="b-help" aria-label="How to play">?</button>
+    <button class="icon" id="b-pause" aria-label="Pause">II</button>
+  </div>
+  <div id="req"></div>
+  <button id="fixme" hidden></button>
+  <div class="meters">
+    <div class="m" id="mb"><label>Blades <span id="t-blade">Sharp</span></label><div class="bar"><i id="m-blade"></i></div></div>
+    <div class="m" id="mt"><label>Deck belt <span id="t-belt">OK</span></label><div class="bar"><i id="m-belt"></i></div></div>
+    <div class="m" id="mq"><label>Hydration <span id="t-q">Fresh</span></label><div class="bar"><i id="m-q"></i></div></div>
+    <div class="m" id="mf"><label>Fuel <span id="t-fuel">Full</span></label><div class="bar"><i id="m-fuel"></i></div></div>
+    <div class="m" id="mg" hidden><label>Bagger <span id="t-bag">0%</span></label><div class="bar"><i id="m-bag" class="y"></i></div></div>
+    <div class="m"><label>Stripes <span id="t-str">0</span></label><div class="bar"><i id="m-str" class="y"></i></div></div>
+  </div>
+  <canvas id="mini" width="236" height="236" aria-label="Lawn map"></canvas>
+  <div id="toast" role="status"></div>
+  <div id="pop"></div>
+  <div id="bubble" hidden><b id="bb-n"></b><span id="bb-q"></span><small>Tap or press any key to start</small></div>
+  <div id="flash"></div>
+  <div id="pad"><div id="joy"><div id="knob"></div></div></div>
+  <div class="keys">W A S D drive · K key · Space blades · R / F deck · T trimmer · Q drink · E shed · C camera · M radio</div>
+  <div class="acts">
+    <button id="b-finish" hidden>Finish job<small>call the client</small></button>
+    <div class="lever" id="lever"><button id="h-up" aria-label="Raise deck">▲</button><div><span id="h-val">3.0"</span><small id="h-want">deck</small></div><button id="h-dn" aria-label="Lower deck">▼</button></div>
+    <div class="drinkbar" id="drinkbar" hidden></div>
+    <button id="b-drink">Drink<small>cooler · Q</small></button>
+    <button id="b-trim">Trimmer<small>edges · T</small></button>
+    <button id="b-shed">Shed<small>parts · gas</small></button>
+    <button id="b-key">Key<small>start engine</small></button>
+    <button id="b-blades" hidden>Blades<small id="bl-s">OFF</small></button>
+  </div>
+</div>
+
+<section class="screen on" id="s-title">
+  <div class="card">
+    <div class="hero"><svg class="crown" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 38 9 10l13 14L32 4l10 20 13-14 5 28z" fill="#ffc21a" stroke="#173a22" stroke-width="3" stroke-linejoin="round"/><rect x="4" y="38" width="56" height="7" rx="2" fill="#173a22"/><path d="M14 38c2-6 4-9 6-10M30 38c1-7 3-11 5-13M46 38c1-5 3-8 5-9" stroke="#3fae49" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="wm">LAWN<b>LEGENDS</b></span></div>
+    <h1 class="sr">Lawn Legends</h1>
+    <p class="mut">Start with a used mower and one lawn. Take jobs, keep picky clients happy, keep the right parts in the shed, and grow from neighborhood yards to the stadium.</p>
+    <div id="who"></div>
+    <div class="row">
+      <button class="btn" id="b-play">Start career</button>
+      <button class="btn ghost" id="b-new" hidden>New career</button>
+      <button class="btn ghost" id="b-howto">How to play</button>
+      <button class="btn ghost" id="b-mute1">Sound on</button>
+    </div>
+    <div class="how small mut">
+      <b>Drive</b><span>W A S D or arrows, the left thumb pad, or drag / two-finger swipe on a touchpad. C switches the camera</span>
+      <b>Mow</b><span>Turn the key, set the deck height the client asked for, then blades on</span>
+      <b>Fix</b><span>Belts snap and blades dull. Keep spares that fit your mower, or pay for a rush order</span>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-phone">
+  <div class="phone">
+    <div class="ph-top"><span class="badge">LL</span><b id="ph-co">Lawn Co.</b><span class="cash" id="ph-cash">$0</span></div>
+    <div class="ph-sub" id="ph-sub"></div>
+    <div class="ph-body" id="ph-body"></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>Jobs</button>
+      <button data-tab="store"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Parts Shop</button>
+      <button data-tab="garage"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-6h10v6"/></svg>Garage</button>
+      <button data-tab="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</button>
+    </nav>
+  </div>
+</section>
+
+<section class="screen" id="s-pit">
+  <div class="card">
+    <div class="brand"><span class="badge">LAWN LEGENDS</span> Shed</div>
+    <h2 id="pit-title"></h2>
+    <p id="pit-msg" class="mut"></p>
+    <div id="pit-body"></div>
+    <div class="row"><button class="btn ghost" id="b-pitx">Back to mowing</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-pause">
+  <div class="card">
+    <h2>Paused</h2>
+    <div class="row"><button class="btn" id="b-resume">Resume</button><button class="btn ghost" id="b-help2">How to play</button><button class="btn ghost" id="b-end">Call the client now</button><button class="btn ghost" id="b-mute2">Sound on</button><button class="btn ghost" id="b-quit">Abandon job</button></div>
+    <p class="small mut">Abandoning costs 2 reputation and the day.</p>
+    <p class="small" id="fb-pause"><a class="fb" href="#" target="_blank" rel="noopener">Report a bug / leave feedback</a></p>
+  </div>
+</section>
+
+<section class="screen" id="s-help">
+  <div class="card help">
+    <div class="brand"><span class="badge">LAWN LEGENDS</span> How to play</div>
+    <h2>Lawn Legends in one minute</h2>
+    <p class="mut">Mow the client's lawn before the timer runs out. Good, even work at the right height earns stars, cash and reputation. Reputation unlocks bigger jobs: farms, parks, estates, the golf club and the stadium.</p>
+    <h3>Start a job in 3 taps</h3>
+    <ol class="steps"><li><b>Key</b> starts the engine</li><li><b>▲ ▼</b> set the deck to the height the client wants (shown under the timer)</li><li><b>Blades</b> on, then drive in long straight lines that overlap a little</li></ol>
+    <p class="small mut">Done? Tap <b>Finish job</b>. Fences and flower beds leave edges the mower can't reach: hop off with <b>Trimmer</b> and walk them.</p>
+    <h3>Driving</h3>
+    <div class="ctl">
+      <b>Keyboard</b><span>W A S D or arrows</span>
+      <b>Phone</b><span>left thumb pad</span>
+      <b>Touchpad / mouse</b><span>press and drag anywhere on the lawn, like a joystick. Or swipe with two fingers: up = forward, down = back, left / right = steer</span>
+    </div>
+    <p class="small"><button class="btn ghost sm" id="b-winv"></button></p>
+    <h3>When something breaks</h3>
+    <p>Watch the <b>Blades</b> and <b>Deck belt</b> bars on the left. When one runs low or the belt snaps, a red banner and the <b>Shed</b> button start blinking.</p>
+    <ol class="steps"><li>Tap the banner or <b>Shed</b></li><li>The part that fits your mower is right on top</li><li>Tap <b>Install</b> (if you have a spare) or <b>Order by Parts Runner van</b> (double price, arrives in about 8 seconds)</li></ol>
+    <p class="small mut">Save money: buy spare belts and blades between jobs in the phone, <b>Parts Shop</b>. <b>Find my part</b> shows what fits each mower.</p>
+    <h3>Also good to know</h3>
+    <ul class="steps">
+      <li><b>Hydration</b>: thirst makes steering wobble. Tap <b>Drink</b>: water, cola (speed), iced tea (steady hands)</li>
+      <li><b>Camera</b>: switch between seat, chase and top view</li>
+      <li><b>Geese</b> run from a loud mower. You can't hurt them</li>
+      <li>Between jobs the phone has <b>Jobs</b>, <b>Parts Shop</b>, <b>Garage</b> (mowers, paint) and <b>Profile</b></li>
+    </ul>
+    <h3>All keys</h3>
+    <p class="small mut">K key · Space blades · R / F deck up / down · T trimmer · Q drink (1–3) · E shed · C camera · M radio · Esc pause</p>
+    <div class="row"><button class="btn" id="b-helpx">Got it</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-result"><div class="card" id="res"></div></section>
+
+<div id="err"><div class="card"><h2>3D isn't available</h2><p class="mut">This browser couldn't start WebGL. Try the latest Chrome, Safari or Edge.</p></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-blade" viewBox="0 0 120 60"><path d="M4 34 L16 24 H104 L116 30 L114 38 H100 L94 42 H26 L20 38 H6Z" fill="#3fae49" stroke="#1c5e25" stroke-width="2"/><circle cx="60" cy="33" r="6" fill="#fff" stroke="#1c5e25" stroke-width="2"/><circle cx="40" cy="33" r="2.5" fill="#1c5e25"/><circle cx="80" cy="33" r="2.5" fill="#1c5e25"/></symbol>
+  <symbol id="i-gator" viewBox="0 0 120 60"><path d="M4 34 L16 24 H104 L116 30 L114 38 H100 L94 42 H26 L20 38 H6Z" fill="#3fae49" stroke="#1c5e25" stroke-width="2"/><path d="M22 24 l4 -6 4 6 4 -6 4 6 M82 24 l4 -6 4 6 4 -6 4 6" fill="none" stroke="#1c5e25" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="33" r="6" fill="#fff" stroke="#1c5e25" stroke-width="2"/></symbol>
+  <symbol id="i-belt" viewBox="0 0 120 60"><rect x="8" y="10" width="104" height="40" rx="20" fill="none" stroke="#1d1f1e" stroke-width="9"/><rect x="8" y="10" width="104" height="40" rx="20" fill="none" stroke="#5b605d" stroke-width="2" stroke-dasharray="4 5"/></symbol>
+</svg>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/SkeletonUtils.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BRAND='#173a22';
+const BETA=true; // test builds: shows the bug-report link. Set to false for store / public releases.
+const ADULT_DRINKS=true; // "After work" shelf (beer, bourbon, rum). false = no alcohol references, for a 4+/9+ store rating.
+
+// Parts catalog. Every brand, model and part number in Lawn Legends is made up.
+// [part number, type, name, spec, price]. "Mulching", "High Lift" and "aramid" in a name or spec give game traits.
+const PRODUCTS=[
+ ['BW-965','belt','Deck belt for Bramblewood 42"','1/2" x 96.5"',17],
+ ['UB-42','blade','Universal blades for 42" decks, 2 pack','Bramblewood B42, Thistlebrook T42',22],
+ ['SB-954','belt','Deck belt for Stonebrook 42"','1/2" x 95.4"',12],
+ ['ML-104','belt','Deck belt for Meadowline 42"','1/2" x 104"',19],
+ ['MX-42M','gator','Mulching blades 42", 2 pack','Stonebrook S42',21],
+ ['HL-54','blade','High Lift blades for 54" decks, 3 pack','Oakhaven OH54, Stridewell SV54',27],
+ ['OH-5410','belt','Deck belt for Oakhaven 54"','Aramid cord',26],
+ ['TB-5021','belt','Deck belt for Thistlebrook 42"','5/8" x 100"',18],
+ ['PM-21','blade','Push mower blades 21", 2 pack','21 inch',22],
+ ['PM-20','blade','Push mower blades 20"','20 inch',28],
+ ['AR-1417','belt','Aramid deck belt 141.7"','1/2" x 141.7", aramid cord',20],
+ ['ML-G42','gator','Toothed mulching blades for Meadowline 42"','2 pack',28],
+ ['WB-52','blade','Blades for 52" decks, 3 pack','3 pack',32],
+ ['TB-4219','belt','Deck belt for Thistlebrook 46"','46 inch deck',20],
+ ['TB-616','blade','Blades for Thistlebrook 42"','2 pack',26],
+ ['OH-4614','belt','Deck belt for Oakhaven 46"','1/2" x 105.75"',17],
+ ['OH-4638','blade','Blades for Oakhaven 46"','2 pack',23],
+ ['SB-138','blade','Blades for Stonebrook 42"','2 pack',23],
+ ['GM-5425','belt','Deck belt for Grassmere 54"','54 inch deck',30],
+ ['GM-677','blade','6-point star blades for Grassmere 54"','3 pack',30],
+ ['GM-HL54','blade','High Lift blades for Grassmere 54", 3 pack','54 inch deck',43],
+ ['GM-G54','gator','Toothed mulching blades for Grassmere 54", 3 pack','6-point star center hole',32],
+ ['GM-143','belt','Deck belt 5/8" x 143"','54 inch decks',25],
+ ['GM-138','belt','Deck belt 5/8" x 138"','54 inch decks',23],
+ ['SW-5211','belt','Deck belt for Stridewell 54"','Stand-on, 54 inch deck',20]
+];
+const P={};PRODUCTS.forEach(([pn,t,name,spec,price])=>P[pn]={pn,t,name,spec,price,kind:t==='belt'?'belt':'blades'});
+// fits per mower; stats are game stats by deck size
+const MOWERS=[
+ {id:'tb42',brand:'Bramblewood',model:'B42',deck:42,price:650,belt:['BW-965'],blades:['UB-42'],st:{L:1.55,W:.9,rw:.34,fw:.23,hood:'box'}},
+ {id:'cr42',brand:'Stonebrook',model:'S42',deck:42,price:650,belt:['SB-954'],blades:['SB-138','MX-42M'],st:{L:1.7,W:.92,rw:.35,fw:.24,hood:'wedge'}},
+ {id:'cc42',brand:'Thistlebrook',model:'T42',deck:42,price:750,belt:['TB-5021'],blades:['TB-616','UB-42'],st:{L:1.7,W:.95,rw:.36,fw:.24,hood:'box',fender:true}},
+ {id:'jd42',brand:'Meadowline',model:'M42',deck:42,price:0,belt:['ML-104'],blades:['ML-G42'],st:{L:1.75,W:.96,rw:.37,fw:.25,hood:'round'},model3d:{f:'mower-meadowline',s:1.92,ry:Math.PI/2,head:[0,1.74,-.5],hero:[0,.3,-.28]},note:'Used, from a garage sale'},
+ {id:'hq46',brand:'Oakhaven',model:'OH46',deck:46,price:1600,belt:['OH-4614'],blades:['OH-4638'],st:{L:1.82,W:1,rw:.38,fw:.25,hood:'round',fender:true}},
+ {id:'cc54',brand:'Grassmere',model:'GX54',deck:54,price:2400,belt:['GM-5425'],blades:['GM-677','GM-HL54','GM-G54'],st:{L:2.0,W:1.1,rw:.44,fw:.27,hood:'box',fender:true},model3d:{f:'mower-grassmere',s:1.85,ry:-.768,head:[0,1.72,-.45],hero:[0,.3,-.25]}},
+ {id:'hqv5',brand:'Stridewell',model:'SV54 stand-on',deck:54,price:4200,belt:['SW-5211'],blades:['HL-54'],st:{L:2.0,W:1.2,rw:.45,fw:.28,hood:'box'},ztr:true,stand:true,model3d:{f:'mower-stridewell',s:1.8,ry:-2.513,head:[0,1.92,-.48],hero:[0,.22,-.5]}},
+ {id:'hq54',brand:'Oakhaven',model:'OH54',deck:54,price:2800,belt:['OH-5410'],blades:['HL-54'],st:{L:2.02,W:1.1,rw:.45,fw:.28,hood:'wedge',fender:true,exhaust:true}}
+];
+const DRINKS=[{id:'water',name:'Spring water',short:'Water',price:1,q:55,eff:'',col:'#9fd3ff',note:'Biggest thirst fix'},
+ {id:'cola',name:'Fizz cola',short:'Cola',price:2,q:35,eff:'rush',col:'#b5432a',note:'Sugar rush: 15% faster for 15 s'},
+ {id:'tea',name:'Iced tea',short:'Tea',price:2,q:40,eff:'calm',col:'#d99a32',note:'Steady hands: no thirst wobble for 25 s'}];
+// After-work drinks (21+): never in the mower cooler. Opened only on the result screen after a finished job, one per evening.
+// Generic names on purpose: no third-party beer or spirits brands.
+const BAR=[{id:'stout',name:'Irish stout',price:6,rep:1,col:'#2a1a12',top:'#efe3c8',note:'Dark and creamy. A pint with the client: +1 rep'},
+ {id:'lager',name:'American lager',price:4,rep:1,col:'#e0a72a',top:'#fff6d8',note:'Ice cold. A beer with the client: +1 rep'},
+ {id:'whiskey',name:'Kentucky bourbon',price:12,rep:2,col:'#b8641e',top:'#b8641e',note:'Two fingers on the porch. Clients remember: +2 rep'},
+ {id:'rum',name:'Island rum',price:10,rep:2,col:'#8a3d1a',top:'#8a3d1a',note:'Rum and cola for the crew: +2 rep'}];
+const barIcon=d=>d.id==='whiskey'?`<svg viewBox="0 0 56 42" aria-hidden="true"><path d="M17 14h22l-2 24H19z" fill="#cfe6ee" opacity=".7"/><path d="M18.5 24h19l-1.2 13H19.7z" fill="${d.col}"/><rect x="22" y="18" width="8" height="7" rx="1.5" fill="#eaf6fb" opacity=".8"/></svg>`
+ :d.id==='rum'?`<svg viewBox="0 0 56 42" aria-hidden="true"><path d="M23 3h10v8c5 2 6 5 6 9v18H17V20c0-4 1-7 6-9z" fill="${d.col}"/><rect x="18" y="22" width="20" height="9" fill="#f3e2b8"/><rect x="24" y="1" width="8" height="4" rx="1" fill="#333"/></svg>`
+ :`<svg viewBox="0 0 56 42" aria-hidden="true"><path d="M18 6h20l-3 32H21z" fill="${d.col}"/><path d="M18 6h20l-.6 6H18.6z" fill="${d.top}"/></svg>`;
+const THIRST={yard:1,farm:1.2,park:1,estate:1.1,golf:1.3,stadium:1.1};
+const MW_={};MOWERS.forEach(m=>MW_[m.id]=m);
+const DECKS={42:{r:.72,v:3.9,t:2.25},46:{r:.8,v:3.7,t:2.05},54:{r:.95,v:3.4,t:1.8}};
+const PAINTS=[['Meadow green','#2f6b3a'],['Safety yellow','#ffc21a'],['Fire red','#d63a26'],['Pumpkin','#f07b1a'],['Sky blue','#2a62c9'],['Stealth black','#222624'],['Mint','#dfe6e4']];
+const mname=m=>m.brand+' '+m.model;
+
+const THEMES={
+ yard:{label:'Front yard',w:[18,24],h:[14,18],pay:[70,95],hts:[3,3.5],q:0,stripes:0,sky:'#a9d9f2',sun:[-18,32,16,'#fff2d4',.78],hemi:.62,
+  clients:['Mrs. Kowalski','Jess','Mike'],
+  quotes:['Keep it neat and do not touch my flower beds.','My gnomes are family. Mow around them.','Just make it look nicer than the neighbor’s.','Three inches, please. Not a hair lower.']},
+ farm:{label:'Farm field',w:[26,32],h:[20,24],pay:[140,180],hts:[3.5,4],q:0,stripes:0,sky:'#bfe2f5',sun:[10,36,8,'#ffffff',.85],hemi:.6,
+  clients:['Big Hank'],
+  quotes:['Ground is full of rocks. Watch your blades.','Leave it tall, the cattle like it that way.','Mow past the hay bales, not into them.']},
+ park:{label:'City park',w:[26,32],h:[22,28],pay:[190,240],hts:[3],q:75,stripes:4,sky:'#b7dcf0',sun:[-6,34,20,'#fff6e0',.8],hemi:.62,
+  clients:['Denise, Parks Dept.'],
+  quotes:['Families picnic here this weekend. Make it look sharp.','Some nice stripes along the paths, please.']},
+ estate:{label:'Estate lawn',w:[28,32],h:[24,28],pay:[280,340],hts:[2.5],q:85,stripes:6,bag:true,sky:'#c9e4f2',sun:[-22,30,10,'#fff0d8',.82],hemi:.6,
+  clients:['Lady Ashford'],
+  quotes:['Garden party on Saturday. I expect perfect stripes.','The topiary cost more than your mower. Mind it.']},
+ golf:{label:'Golf fairway',w:[28,32],h:[28,32],pay:[400,480],hts:[1.5,2],q:88,stripes:6,bag:true,sky:'#f4cf9c',sun:[-30,14,-22,'#ffc58a',.95],hemi:.5,
+  clients:['Dale, head greenskeeper'],
+  quotes:['Members notice brown tips. Clean cuts only.','Stay off my green and out of the bunkers.']}
+};
+const STADIUM={label:'Stadium field',w:[36,36],h:[24,24],pay:[650,700],hts:[3],q:85,stripes:0,logo:true,sky:'#bcdcf2',sun:[-10,36,14,'#ffffff',.85],hemi:.62,clients:['Stadium grounds crew'],quotes:['Big game on Saturday. Mow the Lawn Legends crown into the field: crown at 1.5 inches, the rest at 3.']};
+THEMES.stadium=STADIUM;
+const TIERS=[{t:'yard',rep:0,n:'Neighbors'},{t:'farm',rep:6,n:'Farm fields'},{t:'park',rep:16,n:'City parks'},{t:'estate',rep:30,n:'Estates'},{t:'golf',rep:48,n:'Golf club'},{t:'stadium',rep:70,n:'Stadium'}];
+
+// ---------- save ----------
+const ls={get(k,d){try{const v=localStorage.getItem('lawnleg-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lawnleg-'+k,JSON.stringify(v))}catch(e){}}};
+const fresh=()=>({v:3,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:42,sharp:58,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,offers:null,offDay:0,earned:0});
+// Player profiles: each tester has a name and a separate career on this device.
+let PLAYERS=ls.get('players',null),CUR=ls.get('cur',null);
+if(!PLAYERS){PLAYERS=[];const old=ls.get('career',null);if(old&&old.v===3){PLAYERS.push({id:'p1',name:'Player 1'});ls.set('career:p1',old);CUR='p1';}ls.set('players',PLAYERS);ls.set('cur',CUR);}
+const cleanName=n=>String(n||'').replace(/[<>&"']/g,'').trim().slice(0,18);
+function curPlayer(){return PLAYERS.find(p=>p.id===CUR)||null;}
+const coName=()=>{const p=curPlayer();return p?p.name+'’s Lawn Co.':'Your Lawn Co.';};
+function addPlayer(name){name=cleanName(name);if(!name)return null;let p=PLAYERS.find(q=>q.name.toLowerCase()===name.toLowerCase());
+ if(!p){p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),name};PLAYERS.push(p);ls.set('players',PLAYERS);}return p;}
+function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};}return v;}
+let SV=loadCareer();
+const save=()=>{if(CUR)ls.set('career:'+CUR,SV);};
+function cond(id){if(!SV.cond[id])SV.cond[id]={belt:100,sharp:100,hours:0};const c=SV.cond[id],m=MW_[id];if(!c.beltPn)c.beltPn=m.belt[0];if(!c.bladePn)c.bladePn=m.blades[0];return c;}
+const SEASONS=[{n:'Spring',note:'Tall, wet grass loads the deck belt. High-lift blades help.'},{n:'Summer',note:'Heat wave: you get thirsty 50% faster. Stock the cooler.'},{n:'Fall',note:'Leaves on every lawn. Mulching blades or a bagger clear them.'}];
+const sIx=()=>Math.floor(((SV?SV.day:1)-1)/5)%3;
+const trait=pn=>{const p=P[pn]||{name:'',spec:'',t:''};return{mulch:p.t==='gator'||/Mulching/i.test(p.name),hilift:/High Lift/i.test(p.name),aramid:/ramid/i.test(p.name+' '+p.spec)};};
+function seasonPick(p,si){const t=trait(p.pn);return si===0?t.hilift:si===1?p.kind==='belt':t.mulch;}
+function seasonPicks(si){const a=PRODUCTS.map(x=>P[x[0]]).filter(p=>seasonPick(p,si));return a.length?a:[P[PRODUCTS[0][0]]];}
+const tierIx=()=>{let i=0;TIERS.forEach((x,k)=>{if(SV.rep>=x.rep)i=k});return i;};
+const AM=()=>MW_[SV.active];
+const paintOf=id=>SV&&SV.paint[id]||PAINTS[0][1];
+
+function mkRng(s){let x=(s%2147483646)+1;return()=>(x=(x*16807)%2147483647)/2147483647;}
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+function makeJob(theme,r,mode){const T=THEMES[theme],w=Math.round(T.w[0]+(T.w[1]-T.w[0])*r()),h=Math.round(T.h[0]+(T.h[1]-T.h[0])*r());
+ const j={theme,w,h,height:pick(T.hts,r),client:pick(T.clients,r),quote:pick(T.quotes,r),pay:Math.round((T.pay[0]+(T.pay[1]-T.pay[0])*r())/5)*5,seed:Math.floor(r()*1e9),minQ:T.q,stripes:T.stripes,label:T.label,bag:!!T.bag,logo:!!T.logo,rival:false};
+ j.rival=!mode&&theme!=='stadium'&&r()<.3;
+ if(mode===true)Object.assign(j,{w:18,h:14,height:3,client:'You',quote:'Your own front yard. Practice here before the neighbors see you.',pay:40,label:'Your yard',tut:true});
+ if(mode==='practice')Object.assign(j,{w:18,h:14,height:3,client:'You',quote:'Practice on your own lawn. No pay, no pressure, no wear on the mower.',pay:0,label:'Your yard',practice:true,seed:424242,rival:false});
+ j.time=Math.round(j.w*j.h/(2*.72*3.9)*1.75+45+(theme==='stadium'?90:0));return j;}
+function weeklyJob(){const wk=Math.floor(Date.now()/6048e5),r=mkRng(wk*97+5),th=['yard','farm','park','estate','golf'][wk%5],j=makeJob(th,r,'weekly');
+ Object.assign(j,{weekly:wk,client:'Weekly challenge',pay:100,rival:false,quote:'Same lawn for every player this week. Beat your best score.',label:THEMES[th].label});return j;}
+function genOffers(){const r=mkRng(SV.day*7919+SV.rep*31+13),ti=tierIx(),out=[];
+ if(SV.day===1&&SV.jobs===0)out.push(makeJob('yard',r,true));
+ while(out.length<3){const k=Math.max(0,ti-Math.floor(r()*Math.min(ti+1,3)));out.push(makeJob(TIERS[k].t,r));}
+ SV.offers=out;SV.offDay=SV.day;save();}
+
+// ---------- renderer ----------
+let R;
+try{R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});}catch(e){$('#err').style.display='grid';throw e;}
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color('#a9d9f2');S.fog=new THREE.Fog('#a9d9f2',40,110);
+const cam=new THREE.PerspectiveCamera(55,1,.05,250);
+const hemi=new THREE.HemisphereLight('#eef8ff','#41602c',.62);S.add(hemi);
+const sun=new THREE.DirectionalLight('#fff2d4',.78);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:110});S.add(sun);
+const ph=(c,o={})=>new THREE.MeshPhongMaterial(Object.assign({color:c,shininess:8,flatShading:true},o));
+const lam=c=>new THREE.MeshLambertMaterial({color:c});
+// ---------- 3D models (assets/models/*.glb, from Higgsfield) ----------
+const MPATH='assets/models/',MODELS={},MIX=[];
+function loadModel(n){if(!MODELS[n])MODELS[n]=new Promise(res=>{if(!THREE.GLTFLoader)return res(null);try{new THREE.GLTFLoader().load(MPATH+n+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.encoding=THREE.LinearEncoding;if('metalness' in m){m.metalness=0;m.roughness=Math.max(.55,m.roughness||.6);}m.needsUpdate=true;});}});res(g);},undefined,()=>res(null));}catch(e){res(null);}});return MODELS[n];}
+function spawnModel(n,parent,x,y,z,ry,scale=1,upper=false){const h=new THREE.Group();h.position.set(x,y,z);h.rotation.y=ry||0;parent.add(h);
+ h.userData.ready=loadModel(n).then(g=>{if(!g||!h.parent)return null;const o=(g.animations.length&&THREE.SkeletonUtils)?THREE.SkeletonUtils.clone(g.scene):g.scene.clone();o.scale.setScalar(scale);h.add(o);
+  if(g.animations.length){const mx=new THREE.AnimationMixer(o);let clip=g.animations[0];
+   if(upper){clip=clip.clone();clip.tracks=clip.tracks.filter(t=>!/(UpLeg|Leg|Foot|Toe|Hips)\./.test(t.name));} // stand-on: keep the seated arms, standing legs
+   mx.clipAction(clip).play();mx.update(Math.random()*3);MIX.push({mx,h});}return o;});return h;}
+const CLIENT_MODEL={yard:['kowalski','neighbor-woman','neighbor-dad'],farm:['hank'],park:['park-manager'],estate:['ashford'],golf:['dale'],stadium:['park-manager']};
+const BY_NAME={'Mrs. Kowalski':'kowalski','Jess':'neighbor-woman','Mike':'neighbor-dad','Big Hank':'hank','Denise, Parks Dept.':'park-manager','Lady Ashford':'ashford','Dale, head greenskeeper':'dale','Stadium grounds crew':'park-manager'};
+const CAST=[['kowalski','Mrs. Kowalski','neighbor'],['neighbor-woman','Jess','neighbor'],['neighbor-dad','Mike','neighbor'],['hank','Big Hank','farmer'],['park-manager','Denise','parks dept.'],['ashford','Lady Ashford','estate owner'],['dale','Dale','greenskeeper'],['parts-runner','Tasha','Parts Runner'],['rival','Marcus','Turf Kings']];
+function nameTag(t1,t2){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='rgba(0,40,31,.88)';c.beginPath();c.moveTo(24,8);c.arcTo(504,8,504,120,22);c.arcTo(504,120,8,120,22);c.arcTo(8,120,8,8,22);c.arcTo(8,8,504,8,22);c.fill();
+ c.fillStyle='#fff';c.font='700 46px Rubik, Arial';c.textAlign='center';c.fillText(t1,256,62);c.fillStyle='#ffc21a';c.font='500 30px Rubik, Arial';c.fillText(t2,256,104);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(1.3,.33,1);sp.renderOrder=5;return sp;}
+['mower-meadowline','hero'].forEach(loadModel);
+function mk(geo,mat,x,y,z,par,shadow=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=shadow;(par||world).add(m);return m;}
+S.add(cam);const bottle=new THREE.Group(),bottleMat=new THREE.MeshPhongMaterial({color:'#9fd3ff',transparent:true,opacity:.9,shininess:90});bottle.add(new THREE.Mesh(new THREE.CylinderGeometry(.03,.034,.15,14),bottleMat));{const cp=new THREE.Mesh(new THREE.CylinderGeometry(.016,.02,.035,10),new THREE.MeshPhongMaterial({color:'#f4f4f4'}));cp.position.y=.09;bottle.add(cp);}bottle.visible=false;cam.add(bottle);
+const trimCam=new THREE.Group();{const sh=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.2,6),new THREE.MeshPhongMaterial({color:'#e5482d'}));sh.rotation.x=1.05;sh.position.set(.2,-.55,-.65);trimCam.add(sh);const hd=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.06,14),new THREE.MeshPhongMaterial({color:'#2b2f2d'}));hd.position.set(.2,-1.02,-1.12);trimCam.add(hd);}trimCam.visible=false;cam.add(trimCam);
+let rnd=mkRng(7);const uT={value:0};
+const tuftGeo=(()=>{const p=[],n=[],vc=[];for(let i=0;i<3;i++){const a=i*Math.PI/3+.3,c=Math.cos(a)*.09,s=Math.sin(a)*.09,o=(i-1)*.05;p.push(-c+o,0,-s,c+o,0,s,o*1.6,1,.03*i);n.push(0,1,0,0,1,0,0,1,0);vc.push(.42,.42,.42,.42,.42,.42,1,1,1);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(vc,3));return g;})();
+const tuftMat=new THREE.MeshBasicMaterial({color:'#fff',vertexColors:true,side:THREE.DoubleSide});
+tuftMat.onBeforeCompile=sh=>{sh.uniforms.uT=uT;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat pz=instanceMatrix[3].x*.6+instanceMatrix[3].z*.45;\ntransformed.x+=sin(uT*1.9+pz)*.13*position.y;transformed.z+=cos(uT*1.4+pz)*.07*position.y;\n#endif');};
+
+// ---------- mower ----------
+const mower=new THREE.Group();S.add(mower);
+let wheels=[],swheel=null,exhaustPt=null,DECK=.72;
+// Wordmarks are drawn with the bundled Lilita One font (no image logos).
+let fontsOk=false;const FONTS=(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('40px "Lilita One"'),document.fonts.load('700 40px Rubik')]):Promise.resolve()).then(()=>{fontsOk=true;}).catch(()=>{fontsOk=true;});
+function crownPath(c,x,y,h,col){const k=h/48;c.save();c.translate(x,y);c.scale(k,k);c.fillStyle=col;c.beginPath();c.moveTo(4,38);c.lineTo(9,10);c.lineTo(22,24);c.lineTo(32,4);c.lineTo(42,24);c.lineTo(55,10);c.lineTo(60,38);c.closePath();c.fill();c.fillRect(4,40,56,7);c.restore();}
+function wordmark(c,text,col,x,y,w,h,crown){const go=()=>{c.save();c.fillStyle=col;c.textBaseline='middle';c.textAlign='left';let fs=Math.round(h*.78);c.font=`${fs}px "Lilita One", Rubik, Arial, sans-serif`;
+ const cw=crown?h*1.25:0,tw=c.measureText(text).width,max=w-cw;if(tw>max){fs=Math.floor(fs*max/tw);c.font=`${fs}px "Lilita One", Rubik, Arial, sans-serif`;}
+ if(crown)crownPath(c,x,y+h*.08,h*.84,col);c.fillText(text,x+cw,y+h/2+fs*.04);c.restore();};return go;}
+function drawLogo(c,col,x,y,w,tex,text){const go=wordmark(c,text||'LAWN LEGENDS',col,x,y,w,w*.28,!text);const run=()=>{go();if(tex)tex.needsUpdate=true;};if(fontsOk)run();else FONTS.then(run);}
+const luminance=hex=>{const c=new THREE.Color(hex);return .3*c.r+.59*c.g+.11*c.b;};
+function decalTex(paint,label){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle=paint;c.fillRect(0,0,512,128);
+ const tex=new THREE.CanvasTexture(cv);drawLogo(c,luminance(paint)>.55?'#1b1f1c':'#ffffff',40,10,432,tex,(label||'LAWN LEGENDS').toUpperCase());return tex;}
+function person(shirt,pants,hat,skin){const g=new THREE.Group(),add=(geo,c,x,y,z)=>mk(geo,ph(c),x,y,z,g);
+ for(const sx of[-.1,.1])add(new THREE.BoxGeometry(.14,.8,.16),pants,sx,.4,0);
+ add(new THREE.BoxGeometry(.44,.62,.24),shirt,0,1.12,0);
+ for(const sx of[-.29,.29]){const a=add(new THREE.BoxGeometry(.12,.58,.14),shirt,sx,1.1,0);a.rotation.z=sx>0?-.08:.08;}
+ add(new THREE.SphereGeometry(.15,12,10),skin,0,1.6,0);
+ if(hat)add(new THREE.CylinderGeometry(.16,.17,.1,12),hat,0,1.73,0);
+ return g;}
+function buildMower(m,paint){
+ mower.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});
+ while(mower.children.length)mower.remove(mower.children[0]);
+ wheels=[];const s=m.st,dw=DECKS[m.deck].r*2.15,L=s.L,W=s.W,rw=s.rw,fw=s.fw;
+ const body=ph(paint,{shininess:70,flatShading:false}),k=ph('#1c1e1d',{shininess:30}),gr=ph('#4b504d'),add=(g,mt,x,y,z)=>mk(g,mt,x,y,z,mower);
+ add(new THREE.BoxGeometry(dw,.16,1.05),gr,0,.28,.05);add(new THREE.BoxGeometry(.22,.14,.5),gr,-dw/2-.08,.3,.05);
+ const by=.62+rw-.36,hz=L*.36;add(new THREE.BoxGeometry(W,.42,L),body,0,by,0);
+ if(s.hood==='round'){const hg=new THREE.CylinderGeometry(W*.47,W*.47,L*.46,16,1,false,0,Math.PI);hg.rotateX(Math.PI/2);hg.rotateZ(Math.PI/2);add(hg,body,0,by+.2,hz);}
+ else{const h=add(new THREE.BoxGeometry(W*.95,.42,L*.46),body,0,by+.17,hz);h.rotation.x=s.hood==='wedge'?-.3:-.16;}
+ add(new THREE.BoxGeometry(W*.75,.12,.06),k,0,by+.05,L/2+.01);
+ for(const sx of[-.28,.28])add(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:'#fffbe0'}),sx*W,by+.22,L/2+.02);
+ add(new THREE.BoxGeometry(.62,.12,.55),k,0,by+.3,-.38);
+ const bk=add(new THREE.BoxGeometry(.62,s.exhaust?.7:.5,.12),k,0,by+(s.exhaust?.66:.56),-.68);bk.rotation.x=.15;
+ // dashboard pod with gauges, visible from the seat
+ const dash=add(new THREE.BoxGeometry(W*.7,.12,.3),k,0,by+.36,.12);dash.rotation.x=-.35;
+ for(const [x,c] of [[-.18,'#f4f4f4'],[.18,'#ffc21a']])add(new THREE.CylinderGeometry(.05,.05,.02,16),new THREE.MeshBasicMaterial({color:c}),x,by+.43,.1).rotation.x=1.22;
+ const lev=add(new THREE.BoxGeometry(.04,.3,.04),ph('#e5482d'),W*.42,by+.42,-.1);lev.rotation.z=-.2;
+ const col=add(new THREE.CylinderGeometry(.035,.035,.55,8),k,0,by+.42,.32);col.rotation.x=-.5;
+ swheel=add(new THREE.TorusGeometry(.15,.025,6,18),k,0,by+.64,.22);swheel.rotation.x=-1.1;
+ swheel.add(new THREE.Mesh(new THREE.BoxGeometry(.3,.025,.025),k));
+ const hub=ph(paint);
+ for(const [x,z,r,wd] of [[W*.65,-L*.29,rw,.3],[-W*.65,-L*.29,rw,.3],[W*.55,L*.4,fw,.22],[-W*.55,L*.4,fw,.22]]){const w=add(new THREE.CylinderGeometry(r,r,wd,16),k,x,r,z);w.rotation.z=Math.PI/2;w.add(new THREE.Mesh(new THREE.CylinderGeometry(r*.35,r*.35,wd+.02,8),hub));w.userData.r=r;wheels.push(w);}
+ if(s.fender)for(const sx of[-1,1])add(new THREE.BoxGeometry(.34,.06,rw*1.6),body,sx*W*.65,rw*2+.05,-L*.29);
+ if(s.exhaust){add(new THREE.CylinderGeometry(.05,.05,.5,8),k,W*.38,by+.55,L*.3);exhaustPt=new THREE.Vector3(W*.38,by+.82,L*.3);}else exhaustPt=null;
+ if(SV&&SV.bagger){for(const sx of[-.27,.27])add(new THREE.BoxGeometry(.5,.62,.5),k,sx,by+.2,-L/2-.32).userData.keep=1;const ch=add(new THREE.CylinderGeometry(.09,.09,1.2,8),k,-W*.56,by-.05,-L*.18);ch.rotation.x=1.25;ch.userData.keep=1;}
+ const dr=person('#2d6fd1','#39404a',BRAND,'#e7b38a');dr.position.set(0,by-.45,-.38);dr.children.slice(0,2).forEach(l=>{l.rotation.x=-1.3;l.position.set(l.position.x,.55,.28);});
+ dr.children.slice(3,5).forEach(a=>{a.rotation.x=-.9;a.position.z=.2;});mower.add(dr);mower.userData.driver=dr;
+ const dm=new THREE.MeshBasicMaterial({map:decalTex(paint,m.brand)});
+ for(const sx of[-1,1]){const d=add(new THREE.PlaneGeometry(.95,.24),dm,sx*(W/2+.003),by,-.1);d.rotation.y=sx*Math.PI/2;d.castShadow=false;}
+ const top=add(new THREE.PlaneGeometry(.55,.14),dm,0,by+.215,-.05);top.rotation.x=-Math.PI/2;top.castShadow=false;
+ mower.userData.head=new THREE.Vector3(0,by+1.32,-.52);DECK=DECKS[m.deck].r;
+ const proc=mower.children.slice(),tok=(buildMower.tok=(buildMower.tok||0)+1);
+ const M3=m.model3d;
+ if(m.stand){dr.children.slice(0,2).forEach(l=>{l.rotation.x=0;l.position.set(l.position.x,.4,0);});dr.children.slice(3,5).forEach(a=>{a.rotation.x=-.6;});dr.position.set(0,.25,-L*.48);mower.userData.head.set(0,1.95,-L*.48);
+  const hp=M3&&M3.hero?M3.hero:[0,.25,-L*.48];const hero=spawnModel('hero',mower,hp[0],hp[1],hp[2],0,1,true);hero.visible=false;
+  hero.userData.ready.then(o=>{if(!o||tok!==buildMower.tok)return;const wasVis=dr.visible;dr.visible=false;hero.visible=wasVis;mower.userData.driver=hero;});}
+ else{const hp=M3&&M3.hero?M3.hero:[0,by-.2,-.42];const hero=spawnModel('hero',mower,hp[0],hp[1],hp[2],0);hero.visible=false;
+  hero.userData.ready.then(o=>{if(!o||tok!==buildMower.tok)return;const wasVis=dr.visible;dr.visible=false;hero.visible=wasVis;mower.userData.driver=hero;});}
+ if(M3){const mm=spawnModel(M3.f,mower,0,0,.05,M3.ry,M3.s);mm.userData.ready.then(o=>{if(!o||tok!==buildMower.tok)return;proc.forEach(c=>{if(c!==dr&&!c.userData.keep)c.visible=false;});wheels=[];swheel=null;mower.userData.head.set(...M3.head);});}}
+
+// ---------- particles ----------
+const NP=560,pPos=new Float32Array(NP*3),pCol=new Float32Array(NP*3),pVel=new Float32Array(NP*3),pLife=new Float32Array(NP),pGrav=new Float32Array(NP);let pI=0;
+const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+for(let i=0;i<NP;i++)pPos[i*3+1]=-50;
+const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.1,vertexColors:true}));pts.frustumCulled=false;S.add(pts);
+function emit(x,y,z,vx,vy,vz,col,life,grav=9){const i=pI=(pI+1)%NP;pPos[i*3]=x;pPos[i*3+1]=y;pPos[i*3+2]=z;pVel[i*3]=vx;pVel[i*3+1]=vy;pVel[i*3+2]=vz;pCol[i*3]=col.r;pCol[i*3+1]=col.g;pCol[i*3+2]=col.b;pLife[i]=life;pGrav[i]=grav;}
+const cClip=new THREE.Color('#8fd14f'),cClip2=new THREE.Color('#c9b55a'),cSpark=new THREE.Color('#ffb02e'),cSmoke=new THREE.Color('#9aa3a0'),cBelt=new THREE.Color('#151515'),cWater=new THREE.Color('#bfe6ff');
+
+// ---------- world ----------
+const zeroM=new THREE.Matrix4().makeScale(0,0,0);
+let edge=new Uint8Array(1),edgeTotal=0,leaves=null,leafCell=null,leafTotal=0,leafLeft=0,logoMask=null,bin=null,van=null,vanDriver=null,vanA,vanB,vanC,footFig=null;
+let geese=[],gooseHonk=0,fadeTrees=[],world=null,J=null,x0,z0,nx,nz,C=.35,st,hs,tufts,tx,tz,tr,inst,total,gcv,gx,gtex,obs=[],flag=null,fountain=null,clientFig=null;
+const PPM=12,cLight=new THREE.Color('#b4e872'),cDark=new THREE.Color('#7cbc48'),cRag=new THREE.Color('#c4ad4e');
+function disposeWorld(){if(!world)return;world.traverse(o=>{if(o.geometry&&o.geometry!==tuftGeo)o.geometry.dispose();if(o.material&&o.material!==tuftMat){if(o.material.map)o.material.map.dispose();o.material.dispose();}});S.remove(world);}
+function tree(x,z,s,pine){const before=world.children.length;mk(new THREE.CylinderGeometry(.12*s,.18*s,1.3*s,6),ph('#6b4a2f'),x,.65*s,z);
+ if(pine){for(let i=0;i<3;i++)mk(new THREE.ConeGeometry((1.3-i*.3)*s,1.5*s,7),ph('#2f6f3a'),x,(1.5+i*.75)*s,z);}
+ else{mk(new THREE.IcosahedronGeometry(1.15*s,0),ph(rnd()>.5?'#3f8a3a':'#4f9a3c'),x,2*s,z);mk(new THREE.IcosahedronGeometry(.8*s,0),ph('#5aa845'),x+.3*s,2.75*s,z-.2*s);}
+ const parts=world.children.slice(before);parts.forEach(m=>{m.material.transparent=true;});fadeTrees.push({x,z,parts,f:1});}
+function building(x,z,w,h,d,wall,roof){mk(new THREE.BoxGeometry(w,h,d),ph(wall),x,h/2,z);mk(new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-w/2-.4,0),new THREE.Vector2(w/2+.4,0),new THREE.Vector2(0,h*.55)]),{depth:d+.6,bevelEnabled:false}),ph(roof),x,h,z-d/2-.3);
+ const fz=z+d/2+.03;mk(new THREE.BoxGeometry(1.1,2,.08),ph('#7a4b2a'),x,1,fz);for(const sx of[-1,1])mk(new THREE.BoxGeometry(1.3,1,.08),ph('#bfe3f5',{shininess:80}),x+sx*w*.3,h*.6,fz);}
+function signBoard(x,z){const cv=document.createElement('canvas');cv.width=512;cv.height=256;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,512,256);const tex=new THREE.CanvasTexture(cv);drawLogo(c,BRAND,26,56,460,tex);
+ const m=mk(new THREE.PlaneGeometry(3,1.5),new THREE.MeshBasicMaterial({map:tex}),x,1.9,z);m.castShadow=false;for(const sx of[-1.3,1.3])mk(new THREE.CylinderGeometry(.06,.06,2.4,6),ph('#5b605d'),x+sx,1.2,z-.03);return m;}
+function wrapText(c,t,x,y,mw,lh){const ws=t.split(' ');let line='';for(const w of ws){const ts=line?line+' '+w:w;if(c.measureText(ts).width>mw&&line){c.fillText(line,x,y);line=w;y+=lh;}else line=ts;}c.fillText(line,x,y);}
+function billboard(x,z,ry,p,logoOnly){const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const c=cv.getContext('2d');c.fillStyle=logoOnly?'#fff':'#ffd23f';c.fillRect(0,0,1024,512);c.fillStyle=logoOnly?BRAND:'#1b1404';c.fillRect(0,440,1024,72);
+ const tex=new THREE.CanvasTexture(cv);
+ if(logoOnly)drawLogo(c,BRAND,92,110,840,tex);else{drawLogo(c,'#1b1404',40,34,560,tex,'PARTS RUNNER');c.fillStyle='#1b1404';c.font='700 72px Rubik, Arial';c.fillText(p.pn,40,255);c.font='500 44px Rubik, Arial';wrapText(c,p.name,40,320,940,52);}
+ c.fillStyle=logoOnly?'#efe9cf':'#ffd23f';c.font='700 40px Rubik, Arial';c.fillText(logoOnly?'From the front yard to the big game':'Belts. Blades. At your shed in minutes.',40,490);tex.needsUpdate=true;
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;world.add(g);mk(new THREE.PlaneGeometry(6,3),new THREE.MeshBasicMaterial({map:tex}),0,3.6,0,g,false);mk(new THREE.BoxGeometry(6.2,3.2,.12),ph('#2b2f2d'),0,3.6,-.08,g);for(const sx of[-2.2,2.2])mk(new THREE.CylinderGeometry(.1,.12,2.2,8),ph('#2b2f2d'),sx,1.1,-.1,g);}
+// In-world ads for made-up brands, drawn on canvases. Roadside board per location, fence banners, stadium boards.
+const ADS={runner:{bg:'#ffd23f',fg:'#1b1404',t:'PARTS RUNNER',s:'Belts. Blades. At your shed in minutes.'},
+ meadow:{bg:'#14706b',fg:'#ffffff',t:'MEADOWLINE',s:'Mowers that start on the first pull. Mostly.'},
+ grass:{bg:'#9b1d20',fg:'#ffffff',t:'GRASSMERE',s:'Big decks. Bigger lawns.'},
+ fizz:{bg:'#b5432a',fg:'#fff6e6',t:'FIZZ COLA',s:'Mow faster. Probably.'},
+ tea:{bg:'#d99a32',fg:'#2a1a08',t:'COOL CREEK TEA',s:'Steady hands, straight stripes.'},
+ kings:{bg:'#4b2a7a',fg:'#ffe36b',t:'TURF KINGS',s:'We mow. You nap.'},
+ legends:{bg:'#173a22',fg:'#efe9cf',t:'LAWN LEGENDS',s:'From the front yard to the big game.',crown:true}};
+const BANNER_AT={home:'runner',yard:'meadow',farm:'grass',park:'fizz',estate:'tea',golf:'runner',stadium:'meadow'};
+function bTex(key,ar=16/9){const a=ADS[key]||ADS.legends,W=1024,H=Math.round(W/ar),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ c.fillStyle=a.bg;c.fillRect(0,0,W,H);c.globalAlpha=.08;c.fillStyle='#fff';for(let x=-H;x<W;x+=90)c.fillRect(x,0,45,H);c.globalAlpha=1;
+ const tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;const wide=ar>2.6,th=wide?H*.46:H*.24;
+ const go=()=>{wordmark(c,a.t,a.fg,W*.05,wide?H*.1:H*.22,W*.9,th,!!a.crown)();c.fillStyle=a.fg;c.font=`700 ${Math.round(wide?H*.2:H*.075)}px Rubik, Arial`;c.textBaseline='alphabetic';c.fillText(a.s,W*.05,wide?H*.86:H*.72,W*.9);tex.needsUpdate=true;};
+ if(fontsOk)go();else FONTS.then(go);return tex;}
+function photoBoard(x,z,ry,f){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;world.add(g);
+ mk(new THREE.PlaneGeometry(6.4,3.6),new THREE.MeshBasicMaterial({map:bTex(f,16/9)}),0,3.7,0,g,false);mk(new THREE.BoxGeometry(6.6,3.8,.12),ph('#2b2f2d'),0,3.7,-.08,g);
+ for(const sx of[-2.3,2.3])mk(new THREE.CylinderGeometry(.1,.12,2.2,8),ph('#2b2f2d'),sx,1.1,-.1,g);return g;}
+function fenceBanner(x,z,ry,f,w,ar,y){const h=w/ar,g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;world.add(g);
+ mk(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:bTex(f,ar)}),0,y+h/2,0,g,false);mk(new THREE.BoxGeometry(w+.1,h+.1,.06),ph('#1f2422'),0,y+h/2,-.05,g);
+ for(const sx of[-w/2,w/2])mk(new THREE.CylinderGeometry(.05,.05,y+h,6),ph('#5b605d'),sx,(y+h)/2,-.08,g);return g;}
+// ---------- geese: wander and graze, run and flap away from the mower; never hurt ----------
+const GOOSE={yard:[2,'canada'],farm:[5,'white'],park:[5,'canada'],estate:[3,'white'],golf:[6,'canada'],stadium:[3,'canada']};
+function goose(x,z,kind){const g=new THREE.Group(),can=kind==='canada',body=ph(can?'#8a7a66':'#f4f2ec'),dark=ph(can?'#1d1d1b':'#f4f2ec'),bk=ph(can?'#1d1d1b':'#f08a1c'),leg=ph(can?'#2a2a28':'#f08a1c');
+ const b=mk(new THREE.SphereGeometry(.2,10,8),body,0,.3,0,g);b.scale.set(1,.8,1.45);
+ mk(new THREE.SphereGeometry(.12,8,6),ph(can?'#efe9dc':'#ffffff'),0,.24,.06,g).scale.set(1.3,.7,1.5);
+ const tail=mk(new THREE.ConeGeometry(.08,.16,6),body,0,.36,-.3,g);tail.rotation.x=-1.9;
+ const neck=new THREE.Group();neck.position.set(0,.38,.22);g.add(neck);
+ const n=mk(new THREE.CylinderGeometry(.04,.055,.34,7),dark,0,.16,0,neck);n.rotation.x=.25;
+ const hd=new THREE.Group();hd.position.set(0,.33,.05);neck.add(hd);mk(new THREE.SphereGeometry(.065,8,6),dark,0,0,0,hd).scale.set(1,.95,1.3);
+ const bc=mk(new THREE.ConeGeometry(.03,.1,6),bk,0,-.01,.11,hd);bc.rotation.x=Math.PI/2;
+ if(can)mk(new THREE.SphereGeometry(.035,6,5),ph('#f4f2ec'),0,-.02,.02,hd).scale.set(1.9,.8,1);
+ const wings=[];for(const sx of[-1,1]){const wp=new THREE.Group();wp.position.set(sx*.15,.42,.02);g.add(wp);const wm=mk(new THREE.BoxGeometry(.3,.025,.3),body,sx*.15,0,-.06,wp);wm.castShadow=false;wp.rotation.z=-sx*.9;wp.visible=false;wings.push(wp);}
+ const legs=[];for(const sx of[-1,1])legs.push(mk(new THREE.CylinderGeometry(.015,.015,.18,5),leg,sx*.07,.09,0,g,false));
+ g.position.set(x,0,z);g.rotation.y=rnd()*6.28;world.add(g);
+ return {g,neck,wings,legs,x,z,h:g.rotation.y,v:0,mode:'graze',t:rnd()*3,tx:x,tz:z,fl:0,ph:rnd()*6};}
+function spawnGeese(job){const cfg=GOOSE[job.theme];if(!cfg)return;let n=cfg[0];if(job.theme==='yard'&&rnd()<.5)n=0;
+ const cx=x0+job.w*(.25+rnd()*.5),cz=z0+job.h*(.25+rnd()*.5);
+ for(let i=0;i<n;i++)geese.push(goose(cx+(rnd()-.5)*3,cz+(rnd()-.5)*3,cfg[1]));}
+function updGeese(dt){if(!geese.length)return;gooseHonk-=dt;
+ const mx=G.foot?G.fx:G.x,mz=G.foot?G.fz:G.z,loud=!G.foot&&G.engine;
+ for(const q of geese){const dx=q.x-mx,dz=q.z-mz,d=Math.hypot(dx,dz)||.01,scare=loud?(G.blades?4.2:3.2):1.6;
+  if(d<scare&&!(G.intro>0)){if(q.mode!=='flee'){q.mode='flee';q.fl=.9;if(gooseHonk<=0){sfx('honk');gooseHonk=.7;}}q.t=2+rnd();const a=Math.atan2(dx,dz)+(rnd()-.5)*.6;q.tx=q.x+Math.sin(a)*5;q.tz=q.z+Math.cos(a)*5;}
+  if(d<.75){q.x=mx+dx/d*.8;q.z=mz+dz/d*.8;q.fl=1;}            // too close: a flapping hop out of the way
+  q.t-=dt;if(q.t<=0){if(q.mode==='flee')q.mode='graze';q.t=2+rnd()*4;q.tx=q.x+(rnd()-.5)*4;q.tz=q.z+(rnd()-.5)*4;}
+  q.tx=Math.min(x0+J.w+1.5,Math.max(x0-1.5,q.tx));q.tz=Math.min(z0+J.h+1.5,Math.max(z0-1.5,q.tz));
+  const ex=q.tx-q.x,ez=q.tz-q.z,ed=Math.hypot(ex,ez),sp=q.mode==='flee'?4.6:(ed>.3?.45:0);
+  q.v+=(sp-q.v)*Math.min(1,dt*4);
+  if(ed>.05){const th=Math.atan2(ex,ez);let dh=th-q.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.h+=dh*Math.min(1,dt*(q.mode==='flee'?8:3));}
+  q.x+=Math.sin(q.h)*q.v*dt;q.z+=Math.cos(q.h)*q.v*dt;
+  for(const o of obs)if(SOLID[o.k]){const ox=q.x-o.x,oz=q.z-o.z,od=Math.hypot(ox,oz);if(od<o.r+.25){q.x=o.x+ox/od*(o.r+.25);q.z=o.z+oz/od*(o.r+.25);}}
+  for(const r of geese)if(r!==q){const ox=q.x-r.x,oz=q.z-r.z,od=Math.hypot(ox,oz);if(od<.45&&od>0){q.x+=ox/od*(.45-od)*.5;q.z+=oz/od*(.45-od)*.5;}}
+  q.ph+=dt*(4+q.v*5);q.fl=Math.max(0,q.fl-dt);
+  q.g.position.set(q.x,q.fl>0?Math.sin(q.fl*Math.PI)*.35:Math.abs(Math.sin(q.ph))*.02*q.v,q.z);q.g.rotation.y=q.h;
+  const graze=q.mode==='graze'&&q.v<.2;q.neck.rotation.x+=((graze?1.5:q.mode==='flee'?-.25:0)-q.neck.rotation.x)*Math.min(1,dt*4);
+  const f=q.mode==='flee'||q.fl>0?.5+.5*Math.sin(q.ph*3.2):0;const fly=q.mode==='flee'||q.fl>0;q.wings[0].visible=q.wings[1].visible=fly;q.wings[0].rotation.z=.9-f*1.5;q.wings[1].rotation.z=-q.wings[0].rotation.z;
+  q.legs[0].rotation.x=Math.sin(q.ph)*.6*Math.min(1,q.v);q.legs[1].rotation.x=-q.legs[0].rotation.x;}}
+function genObs(theme,w,h,r){const o=[],free=(x,z,rr)=>Math.abs(x)<w/2-1.3&&Math.abs(z)<h/2-1.3&&(x-(-w/2+1.6))**2+(z-(h/2-1.6))**2>20&&o.every(p=>(p[1]-x)**2+(p[2]-z)**2>(rr+(p[3]||.4)+1.4)**2);
+ const place=(k,n,rr)=>{for(let i=0;i<n;i++)for(let t=0;t<40;t++){const x=(r()-.5)*w,z=(r()-.5)*h,ra=typeof rr==='function'?rr():rr;if(free(x,z,ra)){o.push([k,x,z,ra]);break;}}};
+ const n=(a,b)=>a+Math.floor(r()*(b-a+1));
+ if(theme==='yard'){place('tree',n(1,2),.75);place('bed',n(1,2),()=>1.1+r()*.5);place('gnome',n(1,3),.3);}
+ if(theme==='farm'){place('tree',n(1,2),.85);place('bale',n(2,3),.8);place('rock',n(5,7),.3);}
+ if(theme==='park'){place('fountain',1,1.6);place('tree',n(3,4),.8);place('bench',n(2,3),.7);place('lamp',2,.25);}
+ if(theme==='estate'){place('statue',1,.6);place('shrub',n(3,5),.7);place('bed',n(2,3),()=>1.1+r()*.4);}
+ if(theme==='golf'){place('green',1,2.9);place('bunker',2,()=>1.6+r()*.6);place('tree',n(1,2),.8);}
+ return o;}
+function loadWorld(job,home){
+ disposeWorld();fadeTrees=[];world=new THREE.Group();S.add(world);J=job;rnd=mkRng(job.seed);obs=[];flag=null;fountain=null;geese=[];gooseHonk=0;
+ const T=THEMES[job.theme],{w,h}=job;x0=-w/2;z0=-h/2;
+ S.background.set(T.sky);S.fog.color.set(T.sky);sun.position.set(T.sun[0],T.sun[1],T.sun[2]);sun.color.set(T.sun[3]);sun.intensity=T.sun[4];hemi.intensity=T.hemi;hemi.color.set(job.theme==='golf'?'#ffe7c4':'#eef8ff');
+ const rough={yard:'#4c8634',farm:'#6c903e',park:'#4a8836',estate:'#4f8e38',golf:'#437c2f',stadium:'#3f7a2d'}[job.theme];
+ const g=mk(new THREE.PlaneGeometry(260,260),lam(rough),0,0,0,null,false);g.rotation.x=-Math.PI/2;g.receiveShadow=true;
+ for(let k=0;k<14;k++){const a=k/14*Math.PI*2,rr=85+rnd()*20,hl=mk(new THREE.SphereGeometry(18+rnd()*14,10,6),lam(k%2?'#5b9142':'#4f8738'),Math.cos(a)*rr,-6,Math.sin(a)*rr,null,false);hl.scale.y=.45;}
+ gcv=document.createElement('canvas');gcv.width=Math.round(w*PPM);gcv.height=Math.round(h*PPM);gx=gcv.getContext('2d');
+ gx.fillStyle='#3d7a2b';gx.fillRect(0,0,gcv.width,gcv.height);for(let k=0;k<gcv.width*gcv.height/18;k++){gx.fillStyle=rnd()>.5?'#356c25':'#4a8a33';gx.fillRect(rnd()*gcv.width,rnd()*gcv.height,2,2);}
+ gtex=new THREE.CanvasTexture(gcv);
+ const lawn=mk(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:gtex}),0,.012,0,null,false);lawn.rotation.x=-Math.PI/2;lawn.receiveShadow=true;
+ for(const [k,x,z,r] of genObs(job.theme,w,h,mkRng(job.seed+1))){const o={k,x,z,r:r||.35,hit:false};obs.push(o);
+  if(k==='tree')tree(x,z,1.05,job.theme==='golf');
+  if(k==='bale'){const b=mk(new THREE.CylinderGeometry(.75,.75,1.3,14),ph('#e2c25a'),x,.75,z);b.rotation.z=Math.PI/2;b.rotation.y=rnd()*3;}
+  if(k==='bed'){mk(new THREE.CylinderGeometry(r,r+.05,.14,26),ph('#6b4a2f'),x,.07,z,null,false).receiveShadow=true;const n=Math.round(r*r*16),fl=new THREE.InstancedMesh(new THREE.SphereGeometry(.1,6,4),lam('#fff'),n),d=new THREE.Object3D(),pal=['#e5482d','#ffcf33','#ff7fb0','#f4f4f4'];
+   for(let j=0;j<n;j++){const a=rnd()*6.28,rr=Math.sqrt(rnd())*(r-.15);d.position.set(x+Math.cos(a)*rr,.32+rnd()*.1,z+Math.sin(a)*rr);d.updateMatrix();fl.setMatrixAt(j,d.matrix);fl.setColorAt(j,new THREE.Color(pal[j%4]));}
+   const sm=new THREE.InstancedMesh(new THREE.CylinderGeometry(.015,.015,.3,3),lam('#2f7a2a'),n);for(let j=0;j<n;j++){fl.getMatrixAt(j,d.matrix);d.position.setFromMatrixPosition(d.matrix);d.position.y=.16;d.updateMatrix();sm.setMatrixAt(j,d.matrix);}
+   world.add(fl,sm);o.mesh=fl;o.stems=sm;}
+  if(k==='gnome'){const gg=new THREE.Group();gg.position.set(x,0,z);world.add(gg);mk(new THREE.CylinderGeometry(.12,.17,.32,8),ph('#2d6fd1'),0,.16,0,gg);mk(new THREE.SphereGeometry(.11,8,6),ph('#e7b38a'),0,.4,0,gg);mk(new THREE.ConeGeometry(.1,.2,8),ph('#f4f4f4'),0,.32,.08,gg).rotation.x=2.2;mk(new THREE.ConeGeometry(.12,.32,8),ph('#e5482d'),0,.62,0,gg);gg.rotation.y=rnd()*6;o.mesh=gg;o.r=.3;}
+  if(k==='rock'){o.mesh=mk(new THREE.DodecahedronGeometry(.3,0),ph('#8b8f8c'),x,.04,z);o.mesh.scale.set(1.2,.55,1);o.r=.3;}
+  if(k==='bunker')mk(new THREE.CylinderGeometry(r,r+.2,.05,30),lam('#e8d49c'),x,.03,z,null,false).receiveShadow=true;
+  if(k==='green'){mk(new THREE.CylinderGeometry(r,r+.15,.04,36),lam('#86d860'),x,.025,z,null,false).receiveShadow=true;mk(new THREE.CylinderGeometry(.03,.03,2.4,6),ph('#f4f4f4'),x+.6,1.2,z);const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,.9,-.25,0,0,-.5,0],3));fg.computeVertexNormals();flag=mk(fg,new THREE.MeshLambertMaterial({color:'#e5482d',side:THREE.DoubleSide}),x+.6,2.4,z);}
+  if(k==='bench'){const bg=new THREE.Group();bg.position.set(x,0,z);bg.rotation.y=rnd()*6;world.add(bg);const wd=ph('#8a5a32'),mt=ph('#2b2f2d');mk(new THREE.BoxGeometry(1.5,.07,.45),wd,0,.45,0,bg);mk(new THREE.BoxGeometry(1.5,.4,.06),wd,0,.72,-.22,bg);for(const sx of[-.65,.65])mk(new THREE.BoxGeometry(.06,.45,.45),mt,sx,.22,0,bg);}
+  if(k==='lamp'){mk(new THREE.CylinderGeometry(.06,.09,3.2,8),ph('#2b2f2d'),x,1.6,z);mk(new THREE.SphereGeometry(.22,10,8),new THREE.MeshBasicMaterial({color:'#fff5cc'}),x,3.3,z);}
+  if(k==='fountain'){const st=ph('#cfcac0');mk(new THREE.CylinderGeometry(r,r+.1,.5,28),st,x,.25,z);mk(new THREE.CylinderGeometry(r-.15,r-.15,.06,28),new THREE.MeshPhongMaterial({color:'#7fc3e8',shininess:90}),x,.46,z,null,false);mk(new THREE.CylinderGeometry(.18,.25,1.2,10),st,x,.9,z);mk(new THREE.CylinderGeometry(.6,.35,.15,16),st,x,1.5,z);fountain=o;}
+  if(k==='shrub'){mk(new THREE.CylinderGeometry(.08,.1,.5,6),ph('#6b4a2f'),x,.25,z);mk(new THREE.SphereGeometry(r,10,8),ph('#2e6b33'),x,1.05,z);mk(new THREE.SphereGeometry(r*.6,10,8),ph('#2e6b33'),x,1.85,z);}
+  if(k==='statue'){mk(new THREE.BoxGeometry(1,1,1),ph('#d9d4c7'),x,.5,z);mk(new THREE.CylinderGeometry(.18,.25,1.1,10),ph('#e9e5da'),x,1.55,z);mk(new THREE.SphereGeometry(.2,10,8),ph('#e9e5da'),x,2.25,z);}
+ }
+ const fc=job.theme==='farm'?'#8a6239':'#f4f2ea',fm=ph(fc),m=1.3,fw=w+m*2,fh=h+m*2,posts=[];
+ for(let t=0;t<=fw;t+=.5){posts.push([x0-m+t,z0-m],[x0-m+t,z0+h+m]);}for(let t=.5;t<fh;t+=.5){posts.push([x0-m,z0-m+t],[x0+w+m,z0-m+t]);}
+ if(job.theme!=='park'&&job.theme!=='golf'&&job.theme!=='stadium'){const pk=new THREE.InstancedMesh(new THREE.BoxGeometry(.1,.85,.1),fm,posts.length),d=new THREE.Object3D();posts.forEach(([a,b],j)=>{d.position.set(a,.42,b);d.updateMatrix();pk.setMatrixAt(j,d.matrix);});pk.castShadow=true;world.add(pk);
+  for(const yy of[.3,.65]){mk(new THREE.BoxGeometry(fw,.07,.05),fm,0,yy,z0-m);mk(new THREE.BoxGeometry(fw,.07,.05),fm,0,yy,z0+h+m);mk(new THREE.BoxGeometry(.05,.07,fh),fm,x0-m,yy,0);mk(new THREE.BoxGeometry(.05,.07,fh),fm,x0+w+m,yy,0);}}
+ else{const pm=lam('#d8cfba');for(const [a,b,c,d] of [[0,z0-m,fw,1.2],[0,z0+h+m,fw,1.2],[x0-m,0,1.2,fh],[x0+w+m,0,1.2,fh]])mk(new THREE.PlaneGeometry(c,d),pm,a,.02,b,null,false).rotation.x=-Math.PI/2;}
+ if(home){const pz=z0+h+6;CAST.forEach(([f,n,r],i)=>{const a=(i-(CAST.length-1)/2)*.27,hx=Math.sin(a)*5.2,hz=pz-Math.cos(a)*3.6;const ch=spawnModel(f,world,hx,0,hz,-a*.6);
+   ch.userData.ready.then(o=>{if(!o)return;const t=nameTag(n,r);t.position.set(0,2.05,0);ch.add(t);});});}
+ if(home){const pad=mk(new THREE.CylinderGeometry(2.6,2.6,.08,40),lam('#cfd8d5'),0,.04,z0+h+6,null,false);pad.receiveShadow=true;mk(new THREE.CylinderGeometry(2.75,2.75,.05,40),lam(BRAND),0,.025,z0+h+6,null,false).receiveShadow=true;signBoard(3.6,z0+h+3.9).rotation.y=-.3;photoBoard(9.2,z0+h-3.2,-.38,BANNER_AT.home);fenceBanner(0,z0-3.42,0,'legends',3.8,3.42,2.95);}
+ const th=job.theme;
+ if(th==='yard'){building(0,z0-6.5,11,4.2,6,home?'#e3ece8':'#efe6d2',home?BRAND:'#7c3b2f');mk(new THREE.PlaneGeometry(70,2.4),lam('#d2cdc2'),0,.02,z0+h+3.2,null,false).rotation.x=-Math.PI/2;building(-17,z0-6,8,3.6,6,'#d8e4ec','#3d4a5a');building(17,z0-6,8,3.6,6,'#f1d9c4','#5a3d2f');}
+ if(th==='farm'){building(-2,z0-8,10,5.5,7,'#b8352a','#3a2b24');mk(new THREE.CylinderGeometry(2,2,9,14),ph('#c9cdd0'),9,4.5,z0-8);mk(new THREE.SphereGeometry(2,14,8,0,6.3,0,1.6),ph('#9ea3a6'),9,9,z0-8);mk(new THREE.PlaneGeometry(4,80),lam('#a88a5c'),x0-6,.02,0,null,false).rotation.x=-Math.PI/2;}
+ if(th==='park'){for(let k=0;k<3;k++)building(-14+k*14,z0-12,9,6+k*2,7,['#d8d2c4','#c9d6dc','#e2d3c2'][k],'#55605c');}
+ if(th==='estate'){building(0,z0-9,20,7,9,'#f3eee3','#4b5560');for(let k=-3;k<=3;k++)mk(new THREE.CylinderGeometry(.22,.22,4.5,10),ph('#ffffff'),k*1.6,2.25,z0-4.3);}
+ if(th==='golf'){building(0,z0-9,14,4,7,'#f7f5ef',BRAND);}
+ for(let k=0;k<46;k++){const a=rnd()*6.28,rr=Math.max(w,h)/2+5+rnd()*22,x=Math.cos(a)*rr,z=Math.sin(a)*rr;if(z<z0-2&&Math.abs(x)<16)continue;if(home&&z>z0+h+1&&z<z0+h+11&&Math.abs(x)<8)continue;tree(x,z,.9+rnd()*.7,th==='golf'||th==='estate'||rnd()>.7);}
+ // client waiting outside the lawn
+ clientFig=null;if(!home&&!job.tut&&!job.practice){const cr=mkRng(job.seed+5),list=CLIENT_MODEL[job.theme]||['kowalski'],cm=BY_NAME[job.client]||pick(list,cr);
+  clientFig=spawnModel(cm,world,x0+w*.3,0,z0-2.4,0);
+  if(job.rival){const rv=spawnModel('rival',world,x0+w*.3+1.6,0,z0-2.9,-.4);}}
+ nx=Math.ceil(w/C);nz=Math.ceil(h/C);st=new Uint8Array(nx*nz);hs=new Uint8Array(nx*nz);inst=new Int32Array(nx*nz).fill(-1);total=0;
+ const PADS={tree:.25,bale:.15,bed:.1,gnome:.05,bunker:0,green:0,bench:.1,lamp:.1,fountain:.1,shrub:.15,statue:.15};
+ const blocked=(x,z)=>obs.some(o=>PADS[o.k]!==undefined&&(x-o.x)**2+(z-o.z)**2<(o.r+PADS[o.k])**2);
+ for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(blocked(x0+(ix+.5)*C,z0+(iz+.5)*C))st[j]=255;else inst[j]=total++;}
+ tufts=new THREE.InstancedMesh(tuftGeo,tuftMat,total);tx=new Float32Array(total);tz=new Float32Array(total);tr=new Float32Array(total);
+ const col=new THREE.Color(),a=new THREE.Color('#4f9433'),b=new THREE.Color('#79c247');
+ for(let j=0;j<nx*nz;j++){const k=inst[j];if(k<0)continue;tx[k]=x0+(j%nx+.5)*C+(rnd()-.5)*.2;tz[k]=z0+(Math.floor(j/nx)+.5)*C+(rnd()-.5)*.2;tr[k]=rnd()*6.28;setTuft(k,(.3+rnd()*.09)*(job.season===0&&!home?1.25:1));tufts.setColorAt(k,col.copy(a).lerp(b,rnd()));}
+ tufts.frustumCulled=false;world.add(tufts);
+ // ---- v5 extras: edge mask, leaves, logo mask, compost bin, Parts Runner van, billboards, on-foot figure
+ edge=new Uint8Array(nx*nz);edgeTotal=0;
+ if(!home){const EP={tree:.25,bale:.15,bed:.1,gnome:.05,bunker:0,green:0,bench:.1,lamp:.1,fountain:.1,shrub:.15,statue:.15};
+  for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(st[j]===255)continue;const cx=x0+(ix+.5)*C,cz=z0+(iz+.5)*C;
+   let e=false;for(const o of obs){if(EP[o.k]===undefined)continue;if(Math.hypot(cx-o.x,cz-o.z)-(o.r+EP[o.k])<.5){e=true;break;}}
+   if(e){edge[j]=1;edgeTotal++;}}}
+ leafTotal=0;leafLeft=0;leafCell=null;leaves=null;
+ if(!home&&job.season===2){const n=Math.min(1400,Math.round(w*h*1.1)),lg=new THREE.PlaneGeometry(.24,.17);lg.rotateX(-Math.PI/2);
+  leaves=new THREE.InstancedMesh(lg,new THREE.MeshLambertMaterial({color:'#fff',side:THREE.DoubleSide}),n);leafCell=new Array(nx*nz);const pal=['#d9822b','#c4472a','#e3b23c','#8a5a2b','#b8632a'],d=new THREE.Object3D();
+  for(let i=0;i<n;i++){const x=x0+rnd()*w,z=z0+rnd()*h,ix=Math.floor((x-x0)/C),iz=Math.floor((z-z0)/C),j=iz*nx+ix;d.position.set(x,.07+rnd()*.05,z);d.rotation.set((rnd()-.5)*.4,rnd()*6.28,0);d.scale.setScalar(.8+rnd()*.6);d.updateMatrix();leaves.setMatrixAt(i,d.matrix);leaves.setColorAt(i,new THREE.Color(pick(pal,rnd)));
+   if(st[j]===255){leaves.setMatrixAt(i,zeroM);continue;}(leafCell[j]=leafCell[j]||[]).push(i);leafTotal++;}
+  leafLeft=leafTotal;world.add(leaves);}
+ logoMask=null;
+ if(job.logo){const lc=document.createElement('canvas');lc.width=nx;lc.height=nz;const c=lc.getContext('2d'),Hd=nz*.62,Wd=Hd*64/48,lx=(nx-Wd)/2,ly=(nz-Hd)/2;crownPath(c,lx,ly,Hd,'#000');
+  const dat=c.getImageData(0,0,nx,nz).data;logoMask=new Uint8Array(nx*nz);for(let j=0;j<nx*nz;j++)if(dat[j*4+3]>110&&st[j]!==255)logoMask[j]=1;
+  gx.save();gx.globalAlpha=.28;gx.imageSmoothingEnabled=false;gx.drawImage(lc,0,0,gcv.width,gcv.height);gx.restore();
+  gx.save();gx.fillStyle='rgba(255,255,255,.35)';for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(!logoMask[j])continue;if(!logoMask[j-1]||!logoMask[j+1]||!logoMask[j-nx]||!logoMask[j+nx])gx.fillRect(ix*C*PPM,iz*C*PPM,C*PPM,C*PPM);}gx.restore();gtex.needsUpdate=true;}
+ bin=null;van=null;vanDriver=null;footFig=null;
+ if(!home){bin={x:x0-1.6,z:z0+h-1};mk(new THREE.BoxGeometry(1.2,1,1.2),ph('#6b4a2f'),bin.x,.5,bin.z);mk(new THREE.BoxGeometry(1.3,.08,1.3),ph('#3f2a1a'),bin.x,1.04,bin.z);
+  van=new THREE.Group();const vb=ph(BRAND,{flatShading:false,shininess:60}),vk=ph('#1c1e1d'),vw=ph('#dfe6e4');
+  mk(new THREE.BoxGeometry(2.1,2.1,3.4),vb,0,1.45,-.4,van);mk(new THREE.BoxGeometry(2,1.5,1.4),vb,0,1.15,1.95,van);mk(new THREE.BoxGeometry(1.8,.7,.05),ph('#bfe3f5',{shininess:90}),0,1.55,2.66,van);
+  for(const [x,z] of [[1,1.7],[-1,1.7],[1,-1.3],[-1,-1.3]]){const wh=mk(new THREE.CylinderGeometry(.42,.42,.3,14),vk,x,.42,z,van);wh.rotation.z=Math.PI/2;wh.userData.wheel=1;}
+  const vcv=document.createElement('canvas');vcv.width=1024;vcv.height=512;const vc=vcv.getContext('2d');vc.fillStyle='#ffd23f';vc.fillRect(0,0,1024,512);vc.fillStyle='#1b1404';vc.fillRect(0,380,1024,132);const vtex=new THREE.CanvasTexture(vcv);drawLogo(vc,'#1b1404',70,90,880,vtex,'PARTS RUNNER');vc.fillStyle='#ffd23f';vc.font='700 52px Rubik, Arial';vc.fillText('Belts · Blades · Fast',80,465);
+  for(const sx of[-1,1]){const pl=mk(new THREE.PlaneGeometry(3.2,1.6),new THREE.MeshBasicMaterial({map:vtex}),sx*1.06,1.5,-.4,van);pl.rotation.y=sx*Math.PI/2;pl.castShadow=false;}
+  van.rotation.y=-Math.PI/2;van.visible=false;world.add(van);
+  vanA=new THREE.Vector3(x0+w+30,0,z0+h+5.2);vanB=new THREE.Vector3(x0+w+2.5,0,z0+h+5.2);vanC=new THREE.Vector3(x0-30,0,z0+h+5.2);
+  mk(new THREE.PlaneGeometry(90,4),lam('#555a5c'),0,.016,z0+h+5.2,null,false).rotation.x=-Math.PI/2;
+  vanDriver=spawnModel('parts-runner',world,x0+w+1.2,0,z0+h+3.3,Math.PI);vanDriver.visible=false;
+  footFig=person(BRAND,'#c2b08a',BRAND,'#8d5a3b');const sh=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.4,6),ph('#e5482d'));sh.position.set(.25,.75,.35);sh.rotation.x=.9;footFig.add(sh);footFig.visible=false;world.add(footFig);
+  spawnGeese(job);
+  const picks=seasonPicks(job.season),bp=[picks[0],P[AM().belt[0]]];
+  photoBoard(x0-7.5,z0+h*.45,Math.PI/2,BANNER_AT[job.theme]);billboard(x0+w+7.5,z0+h*.45,-Math.PI/2,bp[1]||picks[0]);
+ if(['farm','park','golf'].includes(job.theme))fenceBanner(0,z0-3.4,0,job.theme==='park'?'tea':'legends',6.4,3.42,.3);
+ if(job.theme==='estate')fenceBanner(0,z0-3.4,0,'runner',5,5,.3);
+  if(job.theme==='stadium'){for(const sz of[-1,1])for(let k=0;k<4;k++)mk(new THREE.BoxGeometry(w+6,.9,1.6),ph(k%2?'#c9cdd0':'#a9aeb1'),0,.45+k*.9,(sz<0?z0-3-k*1.6:z0+h+9+k*1.6));
+   billboard(0,z0-11,0,null,true);
+  for(let i=0;i*4.2<w+4;i++){const bx=x0-2+2.1+i*4.2,f=['legends','runner','fizz','meadow','kings','grass','tea'][i%7],ar=i%2?5:3.42;fenceBanner(bx,z0-1.9,0,f,4,ar,.05);fenceBanner(bx,z0+h+1.9,Math.PI,f,4,ar,.05);}}}
+}
+const dmy=new THREE.Object3D();
+function setTuft(k,sy){dmy.position.set(tx[k],0,tz[k]);dmy.rotation.set(0,tr[k],0);dmy.scale.set(1.35,sy,1.35);dmy.updateMatrix();tufts.setMatrixAt(k,dmy.matrix);}
+const HOME={theme:'yard',w:20,h:16,seed:424242,home:true};
+
+// ---------- UI helpers ----------
+let state='title',tab='jobs',G={},keys={},joy={x:0,y:0,id:null},cutN=0,cleanN=0,camLook=new THREE.Vector3(),orbit=0,view=ls.get('view','fp'),storeF='all';
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const on=id===null&&state==='play';$('#hud').classList.toggle('on',on);if(on)joyHome();}
+const starTxt=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+const icon=p=>`<svg aria-hidden="true"><use href="#${p.t==='belt'?'i-belt':p.t==='gator'?'i-gator':'i-blade'}"/></svg>`;
+function partCard(p,mode){const body=`${icon(p)}<span><b>${p.pn}</b><small>${p.name}</small><small>${p.spec}</small></span>`;
+ return mode==='pick'?`<button class="pc" data-pn="${p.pn}">${body}</button>`:`<div class="pc">${body}</div>`;}
+function toast(msg,k){const t=$('#toast');t.textContent=msg;t.className='on '+(k||'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2800);}
+function pop(msg){const p=$('#pop');p.textContent=msg;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');}
+function flash(){const f=$('#flash');f.style.transition='none';f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition='opacity .4s';f.style.opacity=0;});}
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+
+// ---------- phone ----------
+function openPhone(t){if(t)tab=t;state='phone';if(!J||!J.home){loadWorld(HOME,true);}buildMower(AM(),paintOf(SV.active));parkMower();
+ if(!SV.offers||SV.offDay!==SV.day)genOffers();renderPhone();show('s-phone');}
+function parkMower(){mower.position.set(0,.08,z0+J.h+6);mower.rotation.y=.6;mower.userData.driver.visible=true;}
+const jobTags=j=>`<span class="rq hot">Height ${j.logo?'crown 1.5" · field '+j.height.toFixed(1)+'"':j.height.toFixed(1)+'"'}</span>${j.minQ?`<span class="rq hot">Quality ${j.minQ}%+</span>`:''}${j.stripes?`<span class="rq hot">${j.stripes}+ clean stripes</span>`:''}${j.bag?'<span class="rq hot">Bag the clippings</span>':''}${j.logo?'<span class="rq hot">Mow the crown</span>':''}${j.rival?'<span class="rq rival">Turf Kings also bidding: 4★ or they take the client</span>':''}<span class="rq">No damage</span>`;
+const jobCard=(j,attr,btn)=>`<div class="job${j.weekly?' weekly':''}"><div class="jh"><h3>${j.client}</h3><span class="pay">${j.pay?money(j.pay):'Free'}</span></div>
+  <div class="small mut">${j.label} · ${j.w*j.h} m² · ${fmt(j.time)} on the clock</div><q>“${j.quote}”</q><div class="reqs">${jobTags(j)}</div>
+  <div class="row"><button class="btn sm" ${attr}>${btn}</button></div></div>`;
+function renderPhone(){const ti=tierIx(),nt=TIERS[ti+1],se=SEASONS[sIx()];
+ $('#ph-cash').textContent=money(SV.cash);$('#ph-co').textContent=curPlayer()?coName():'Lawn Co.';
+ $('#ph-sub').innerHTML=`Day ${SV.day} · ${se.n} · ${TIERS[ti].n} · Rep ${SV.rep}${nt?` <div class="bar"><i class="y" style="width:${Math.min(100,(SV.rep-TIERS[ti].rep)/(nt.rep-TIERS[ti].rep)*100)}%"></i></div> next: ${nt.n} at ${nt.rep}`:' · top tier'}`;
+ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const B=$('#ph-body');
+ if(tab==='jobs'){const wk=weeklyJob(),wb=SV.weekly&&SV.weekly.week===wk.weekly?SV.weekly.best:0;
+  B.innerHTML=`<div class="season"><b>${se.n}</b> · day ${((SV.day-1)%5)+1} of 5<br><span class="small">${se.note}</span></div>
+  <h3 style="margin-top:12px">Today's offers</h3>`+SV.offers.map((j,i)=>jobCard(j,`data-acc="${i}"`,'Accept job')).join('')+
+  `<h3 style="margin-top:14px">Weekly challenge</h3><p class="small mut">Same lawn for everyone this week.${wb?' Your best: <b>'+wb+'</b>.':''} 5★ earns a $50 bonus.</p>`+jobCard(wk,'data-weekly="1"','Play challenge')+
+  `<h3 style="margin-top:14px">Practice</h3>`+jobCard(makeJob('yard',mkRng(SV.day*13+1),'practice'),'data-prac="1"','Mow your own yard')+
+  `<div class="row"><button class="btn ghost sm" id="b-sleep">Skip to tomorrow</button><span class="small mut">New offers every day. Seasons change every 5 days.</span></div>`;}
+ if(tab==='store'){const m=AM();B.innerHTML=`<div class="manual"><label for="pf"><b>Find my part</b></label><select id="pf"><option value="">Pick a mower…</option>${MOWERS.map(x=>`<option value="${x.id}" ${x.id===SV.pf?'selected':''}>${mname(x)}</option>`).join('')}</select>
+  ${SV.pf?`<div class="small" style="margin-top:6px">Belt <b>${MW_[SV.pf].belt.join(' / ')}</b> · blades <b>${MW_[SV.pf].blades.join(' / ')}</b></div>`:`<div class="small" style="margin-top:6px">Yours: ${mname(m)}, belt <b>${m.belt.join(' / ')}</b>, blades <b>${m.blades.join(' / ')}</b></div>`}</div>
+  <div class="chips">${[['all','All'],['belt','Belts'],['blades','Blades'],['season',se.n+' picks'],['drinks','Cooler'],...(ADULT_DRINKS?[['bar','After work']]:[])].map(([k,l])=>`<button class="chip${storeF===k?' on':''}" data-sf="${k}">${l}</button>`).join('')}</div>`+
+  (storeF==='drinks'||storeF==='bar'?[]:PRODUCTS.map(p=>P[p[0]]).filter(p=>storeF==='all'||p.kind===storeF||(storeF==='season'&&seasonPick(p,sIx())))).map(p=>{const tr=trait(p.pn);return `<div class="item">${icon(p)}<span><b>${p.pn}</b><small>${p.name}</small><small>${p.spec}${tr.mulch?' · mulches leaves':''}${tr.hilift?' · high lift':''}${tr.aramid?' · lasts longer':''}</small></span>
+  <span class="side"><span class="price">${money(p.price)}</span>${SV.inv[p.pn]?`<span class="own">In shed: ${SV.inv[p.pn]}</span>`:''}<button class="btn sm" data-buy="${p.pn}" ${SV.cash<p.price?'disabled':''}>Buy</button></span></div>`}).join('')+
+  (storeF==='drinks'||storeF==='all'?`<h3 style="margin-top:14px">Cooler</h3><p class="small mut">Hot day? Thirst makes the steering wobble. Drinks work while you drive.</p>`+DRINKS.map(d=>`<div class="item"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="20" y="8" width="16" height="30" rx="5" fill="${d.col}"/><rect x="24" y="3" width="8" height="6" rx="2" fill="#ddd"/></svg><span><b>${d.name}</b><small>${d.note}</small></span><span class="side"><span class="price">${money(d.price)}</span>${SV.drinks[d.id]?`<span class="own">In cooler: ${SV.drinks[d.id]}</span>`:''}<button class="btn sm" data-buyd="${d.id}" ${SV.cash<d.price?'disabled':''}>Buy</button></span></div>`).join(''):'')+
+  (ADULT_DRINKS&&(storeF==='bar'||storeF==='all')?`<h3 style="margin-top:14px">After work <span class="rq">21+</span></h3><p class="small mut">For the evening, never on the mower. After a finished job, share one with the client on the results screen. One per evening. Never drink and mow.</p>`+BAR.map(d=>`<div class="item">${barIcon(d)}<span><b>${d.name}</b><small>${d.note}</small></span><span class="side"><span class="price">${money(d.price)}</span>${SV.bar[d.id]?`<span class="own">At home: ${SV.bar[d.id]}</span>`:''}<button class="btn sm" data-buyb="${d.id}" ${SV.cash<d.price?'disabled':''}>Buy</button></span></div>`).join(''):'')+
+  `<p class="small mut">Every brand and part number in Lawn Legends is made up.</p>`;}
+ if(tab==='garage'){const m=AM(),c=cond(m.id),spares=Object.keys(SV.inv).filter(pn=>SV.inv[pn]>0),tb=trait(c.bladePn),tl=trait(c.beltPn);
+  B.innerHTML=`<h3 style="margin-top:6px">${mname(m)}</h3><div class="small mut">${m.deck}" deck · ${Math.round(c.hours)} engine hours${m.note?' · '+m.note:''}</div>
+  <div class="cond"><span>Deck belt</span><div class="bar"><i class="${c.belt>60?'':c.belt>30?'mid':'low'}" style="width:${c.belt}%"></i></div><span>${Math.round(c.belt)}%</span>
+  <span>Blades</span><div class="bar"><i class="${c.sharp>60?'':c.sharp>35?'mid':'low'}" style="width:${c.sharp}%"></i></div><span>${Math.round(c.sharp)}%</span></div>
+  <div class="small" style="margin-top:6px">Installed: belt <b>${c.beltPn}</b>${tl.aramid?' (aramid, wears slower)':''} · blades <b>${c.bladePn}</b>${tb.mulch?' (mulching)':''}${tb.hilift?' (high lift)':''}</div>
+  <div class="manual">Owner's manual: belt <b>${m.belt.join(' / ')}</b>, blades <b>${m.blades.join(' / ')}</b></div>
+  <h3 style="margin-top:14px">Spares in the shed</h3>${spares.length?spares.map(pn=>{const p=P[pn];return `<div class="item">${icon(p)}<span><b>${p.pn}</b><small>${p.name}</small></span><span class="side"><span class="own">×${SV.inv[pn]}</span><button class="btn sm" data-inst="${pn}">Install</button></span></div>`}).join(''):'<p class="small mut">Empty. Buy spares in the Parts Shop.</p>'}
+  <h3 style="margin-top:14px">Accessories</h3><div class="mw"><span><b>Rear bagger</b><small>Collects clippings and fall leaves. Empty it at the compost bin.</small></span>${SV.bagger?'<span class="own" style="color:var(--y)">Installed</span>':`<button class="btn sm" data-bag="1" ${SV.cash<180?'disabled':''}>${money(180)}</button>`}</div>
+  <h3 style="margin-top:14px">Paint</h3><div class="paint">${PAINTS.map(([n,cc])=>`<button class="sw${cc===paintOf(m.id)?' on':''}" style="background:${cc}" data-paint="${cc}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
+  <h3 style="margin-top:14px">Mowers</h3>${MOWERS.map(x=>{const own=SV.owned.includes(x.id);return `<div class="mw"><span><b>${mname(x)}</b><small>${x.deck}" deck · ${x.deck===54?'wide and steady':x.deck===46?'all-rounder':'quick and nimble'}</small></span>${x.id===SV.active?'<span class="own" style="color:var(--y)">Driving</span>':own?`<button class="btn ghost sm" data-use="${x.id}">Use</button>`:`<button class="btn sm" data-bm="${x.id}" ${SV.cash<x.price?'disabled':''}>${money(x.price)}</button>`}</div>`}).join('')}
+  <p class="small mut">Game stats depend on deck size only. Drag the scene to spin the mower.</p>`;}
+ if(tab==='me'){const w=SV.weekly;B.innerHTML=`<h3 style="margin-top:6px">${coName()}</h3><div class="stats">
+  <div class="stat"><span>Day</span><b>${SV.day} (${se.n})</b></div><div class="stat"><span>Jobs done</span><b>${SV.jobs}</b></div>
+  <div class="stat"><span>Average rating</span><b>${SV.jobs?(SV.stars/SV.jobs).toFixed(1):'–'} ★</b></div><div class="stat"><span>Total earned</span><b>${money(SV.earned)}</b></div>
+  <div class="stat"><span>Right diagnoses</span><b>${SV.diag||0}</b></div></div>
+  <h3 style="margin-top:14px">Weekly challenge: your best runs</h3>${w&&w.runs.length?w.runs.map((r,i)=>`<div class="tier"><span>${i+1}</span><span>${r.stars}★ · ${r.d}</span><span>${r.score}</span></div>`).join(''):'<p class="small mut">No runs this week yet.</p>'}
+  <p class="small mut">Online leaderboards are coming in a future update.</p>
+  <h3 style="margin-top:14px">Reputation</h3>${TIERS.map((t,i)=>`<div class="tier"><span>${i<=ti?'✓':'·'}</span><span>${t.n}</span><span class="${i<=ti?'':'lk'}">${t.rep} rep</span></div>`).join('')}
+  <h3 style="margin-top:14px">Radio</h3><div class="chips">${['Off',...STATIONS.map(s=>s.n)].map((n,i)=>`<button class="chip${MUS.on===i-1?' on':''}" data-st="${i-1}">${n}</button>`).join('')}</div>
+  <p class="small mut">All music is generated live by the game's own code, so there are no third-party rights.</p>
+  <div class="row"><button class="btn ghost sm" id="b-mute3">${muted?'Sound off':'Sound on'}</button><button class="btn ghost sm" id="b-reset">Start over</button><button class="btn ghost sm" id="b-switch">Switch player</button><button class="btn ghost sm" id="b-help3">How to play</button></div>`;}
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderPhone();$('#ph-body').scrollTop=0;};
+$('#ph-body').onchange=e=>{if(e.target.id==='pf'){SV.pf=e.target.value;save();renderPhone();}};
+$('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.acc!==undefined){startJob(SV.offers[+d.acc]);return;}
+ if(d.weekly){startJob(weeklyJob());return;}
+ if(d.prac){startJob(makeJob('yard',mkRng(SV.day*13+1),'practice'));return;}
+ if(t.id==='b-sleep'){SV.day++;genOffers();renderPhone();return;}
+ if(d.sf){storeF=d.sf;renderPhone();return;}
+ if(d.st!==undefined){audioInit();radioSet(+d.st);renderPhone();return;}
+ if(d.buyb){const x=BAR.find(z=>z.id===d.buyb);if(SV.cash<x.price)return;SV.cash-=x.price;SV.bar[x.id]=(SV.bar[x.id]||0)+1;save();sfx('sip');renderPhone();return;}
+ if(d.buyd){const x=DRINKS.find(z=>z.id===d.buyd);if(SV.cash<x.price)return;SV.cash-=x.price;SV.drinks[x.id]=(SV.drinks[x.id]||0)+1;save();sfx('sip');renderPhone();return;}
+ if(d.buy){const p=P[d.buy];if(SV.cash<p.price)return;SV.cash-=p.price;SV.inv[p.pn]=(SV.inv[p.pn]||0)+1;save();sfx('ding');renderPhone();return;}
+ if(d.bag){if(SV.cash<180)return;SV.cash-=180;SV.bagger=true;save();sfx('ding');buildMower(AM(),paintOf(SV.active));parkMower();renderPhone();return;}
+ if(d.inst){const p=P[d.inst],m=AM();if(!m[p.kind].includes(p.pn)){sfx('bad');t.closest('.item').querySelector('small').textContent=`Doesn't fit the ${mname(m)}. Check the owner's manual.`;return;}
+  SV.inv[p.pn]--;const c=cond(m.id);if(p.kind==='belt'){c.belt=100;c.beltPn=p.pn;}else{c.sharp=100;c.bladePn=p.pn;}save();sfx('ding');renderPhone();return;}
+ if(d.paint){SV.paint[SV.active]=d.paint;save();buildMower(AM(),d.paint);parkMower();renderPhone();return;}
+ if(d.use){SV.active=d.use;save();buildMower(AM(),paintOf(d.use));parkMower();renderPhone();return;}
+ if(d.bm){const x=MW_[d.bm];if(SV.cash<x.price)return;SV.cash-=x.price;SV.owned.push(x.id);SV.active=x.id;cond(x.id);save();sfx('ding');buildMower(x,paintOf(x.id));parkMower();renderPhone();return;}
+ if(t.id==='b-mute3'){audioInit();setMute(!muted);renderPhone();return;}
+ if(t.id==='b-help3'){openHelp();return;}
+ if(t.id==='b-switch'){state='title';renderWho();show('s-title');return;}
+ if(t.id==='b-reset'){if(t.dataset.sure){SV=fresh();save();genOffers();tab='jobs';buildMower(AM(),paintOf(SV.active));parkMower();renderPhone();}else{t.dataset.sure=1;t.textContent='Tap again to erase';}}};
+
+// ---------- job ----------
+function startJob(job){audioInit();job.season=sIx();loadWorld(job,false);const m=AM(),c=cond(m.id);buildMower(m,paintOf(m.id));cutN=0;cleanN=0;
+ G={job,time:job.time,belt:c.belt,sharp:c.sharp,fuel:100,blades:false,snap:c.belt<=0,engine:false,crank:0,v:0,h:Math.PI,x:x0+1.6,z:z0+job.h-1.6,hgt:3,dmg:0,used:[],q:[],warnB:false,warnD:false,tick:0,streak:0,stripes:0,shake:0,spent:0,startHours:c.hours,thirst:job.season===1?25:15,sip:0,rush:0,calm:0,
+  foot:false,fx:0,fz:0,fh:0,bag:0,dull:35,van:null,diag:{},dg:0,vib:false,tr:{...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid}};$('#drinkbar').hidden=true;
+ mower.position.set(G.x,0,G.z);mower.rotation.y=G.h;mower.updateMatrixWorld();placeCam(true);
+ $('#h-client').textContent=job.client;
+ $('#req').innerHTML=`<span class="rq" id="rq-h">Height ${job.logo?'crown 1.5" · field '+job.height.toFixed(1)+'"':job.height.toFixed(1)+'"'}</span>${job.minQ?`<span class="rq">Quality ${job.minQ}%+</span>`:''}${job.stripes?`<span class="rq" id="rq-s">Stripes 0/${job.stripes}</span>`:''}${job.bag?`<span class="rq" id="rq-b">Bag clippings</span>`:''}${edgeTotal?`<span class="rq" id="rq-e">Edges 0%</span>`:''}${leafTotal?`<span class="rq" id="rq-l">Leaves ${leafTotal}</span>`:''}`;
+ $('#h-want').textContent=job.logo?'crown 1.5 · field '+job.height.toFixed(1):'wants '+job.height.toFixed(1)+'"';
+ $('#mg').hidden=!SV.bagger;
+ state='play';show(null);hud(0);mini();setView(view);
+ if(clientFig){G.intro=4.5;$('#bb-n').textContent=job.client+(job.rival?' · Marcus from Turf Kings is watching':'');$('#bb-q').textContent='“'+job.quote+'”'+(job.rival?' Marcus: “Bet you can’t get four stars.”':'');$('#bubble').hidden=false;}
+ toast(job.tut?'Tutorial: tap KEY (or press K) to start the engine':job.logo?'Big one: mow the crown at 1.5", the rest at 3". Follow the chalk lines.':'Tap KEY to start the engine. Client wants '+job.height.toFixed(1)+'".');}
+function cycleView(){setView(view==='fp'?'tp':view==='tp'?'top':'fp');toast({fp:'Seat view',tp:'Chase view',top:'Top view'}[view]);}
+function setView(v){view=v;$('#b-view').textContent={fp:'Seat',tp:'Chase',top:'Top'}[v]||'Cam';ls.set('view',v);$('#app').classList.toggle('fp',v==='fp');if(mower.userData.driver)mower.userData.driver.visible=v!=='fp'||state!=='play'||G.foot;if(footFig)footFig.visible=!!G.foot&&v!=='fp';cam.fov=v==='fp'?72:(innerWidth<innerHeight?66:55);cam.updateProjectionMatrix();if(state==='play')placeCam(true);}
+function keyTurn(){if(state!=='play'||G.foot)return;if(G.engine){G.engine=false;G.blades=false;hud();return;}if(G.fuel<=0){toast('Out of gas. Get a gas can in the shed.','bad');return;}if(G.crank>0)return;G.crank=.9;sfx('crank');$('#b-key').classList.add('crank');}
+function toggleBlades(){if(G.foot){toast('Hop back on the mower first (T).','bad');return;}if(!G.engine){toast('Start the engine first (KEY).','bad');return;}if(G.snap){toast('The deck belt is broken. Head to the shed.','bad');sfx('bad');return;}if(G.bagFull){toast('Bagger is full. Empty it at the compost bin.','bad');return;}G.blades=!G.blades;if(G.blades&&J.tut&&!G.tipH){G.tipH=1;toast('Mow in long straight passes. Overlap a little.');}hud();}
+function toggleDrinks(){if(state!=='play')return;const b=$('#drinkbar');b.hidden=!b.hidden;if(!b.hidden)renderDrinkbar();}
+function renderDrinkbar(){$('#drinkbar').innerHTML=DRINKS.map((d,i)=>`<button data-dr="${d.id}" style="--dc:${d.col}" ${SV.drinks[d.id]?'':'disabled'}><b>${d.short}</b><small>×${SV.drinks[d.id]||0} · ${i+1}</small></button>`).join('');}
+function drink(id){if(state!=='play')return;const d=DRINKS.find(x=>x.id===id);if(!d)return;if(!SV.drinks[id]){toast('No '+d.name.toLowerCase()+' in the cooler. Stock up in the Parts Shop.','bad');return;}if(G.sip>0)return;
+ SV.drinks[id]--;save();G.sip=1.3;G.sipCol=d.col;G.thirst=Math.max(0,G.thirst-d.q);if(d.eff==='rush')G.rush=15;if(d.eff==='calm')G.calm=25;sfx('sip');
+ toast(d.name+(d.eff==='rush'?': sugar rush!':d.eff==='calm'?': steady hands.':': refreshing.'),'good');$('#drinkbar').hidden=true;G.warnT=false;hud();}
+function setHeight(d){G.hgt=Math.max(1,Math.min(4,G.hgt+d*.5));sfx('beep');hud();}
+function toggleTrim(){if(state!=='play')return;
+ if(!G.foot){if(Math.abs(G.v)>.4){toast('Stop the mower first.','bad');return;}G.foot=true;G.blades=false;G.v=0;G.fx=G.x+Math.cos(G.h)*1.3;G.fz=G.z-Math.sin(G.h)*1.3;G.fh=G.h;
+  if(!G.tipT){G.tipT=1;toast('Trimmer on. Edge around beds, trees and along the fence. T to hop back on.');}}
+ else{if(Math.hypot(G.fx-G.x,G.fz-G.z)<2.8){G.foot=false;}else{toast('Walk back to your mower to hop on (T).','bad');return;}}
+ setView(view);hud();}
+
+// shed during a job: diagnose, install spares, rush order by Parts Runner van, gas
+function symptom(){if(G.snap)return null;if(G.vib&&G.sharp<75)return{k:'blades',t:'Heavy vibration through the seat since you hit that rock.'};if(G.belt<60)return{k:'belt',t:'A high-pitched squeal every time the blades engage.'};if(G.sharp<60)return{k:'blades',t:'The grass tips look torn and brown behind you.'};return null;}
+function openShed(){if(state!=='play')return;if(G.foot){toast('Hop back on the mower first (T).','bad');return;}state='pit';renderShed();show('s-pit');}
+function renderShed(){const m=AM(),need=[];if(G.snap||G.belt<60)need.push('belt');if(G.sharp<60||G.vib)need.push('blades');const sy=symptom();
+ if(sy&&!G.diag[sy.k]){$('#pit-title').textContent='Diagnose it';$('#pit-msg').textContent=sy.t+' What is causing it?';
+  $('#pit-body').innerHTML=`<div class="parts">${[['belt','Worn deck belt'],['blades','Bent or dull blades'],['height','Deck set too low'],['gas','Running out of gas']].map(([k,l])=>`<button class="pc dg" data-dg="${k}" data-want="${sy.k}"><span><b>${l}</b></span></button>`).join('')}</div><p class="small mut">Right first time: +$15. A wrong guess costs 5 seconds. Hint: squeal = belt; torn grass or shaking = blades.</p>`;return;}
+ $('#pit-title').textContent=need.length?need.map(k=>k==='belt'?(G.snap?'Snapped belt':'Worn belt'):'Blades').join(' + '):'Shed';
+ $('#pit-msg').textContent=need.length?'Here is the part that fits your '+mname(m)+'. One tap and you are back to mowing.':'Belt and blades look fine. You can still swap parts or grab gas.';
+ let quick='';for(const k of need){const fit=m[k].filter(pn=>P[pn]),sp=fit.find(pn=>SV.inv[pn]>0),p=P[sp||fit[0]];if(!p)continue;
+  quick+=`<div class="fix">${icon(p)}<span><b>${k==='belt'?(G.snap?'Replace the snapped deck belt':'Replace the worn deck belt'):'Put on sharp blades'}</b><small>Fits your mower: <b>${p.pn}</b> ${p.name}</small></span>`+
+   (sp?`<button class="btn" data-pn="${p.pn}" data-src="inv">Install from your shed<small>free · you have ×${SV.inv[p.pn]}</small></button>`
+      :`<button class="btn" data-pn="${p.pn}" data-src="rush" ${SV.cash<p.price*2||G.van?'disabled':''}>${G.van?'Van already on its way':'Order by Parts Runner van'}<small>${money(p.price*2)} · arrives in ~8 s</small></button>`)+`</div>`;}
+ if(quick)quick+=`<p class="small mut">Tip: buy spares between jobs in the Parts Shop, then a fix here is free and instant.</p>`;
+ const spares=Object.keys(SV.inv).filter(pn=>SV.inv[pn]>0),kinds=need.length?need:['belt','blades'];
+ let h=quick+(quick?'<details class="more"><summary>Other parts and options</summary>':'')+`<h3 style="margin-top:8px">Your spares</h3>`+(spares.length?`<div class="parts">${spares.map(pn=>partCard(P[pn],'pick').replace('<button class="pc"',`<button class="pc" data-src="inv"`).replace('</span></button>',`<small>In shed: ×${SV.inv[pn]}</small></span></button>`)).join('')}</div>`:'<p class="small mut">No spares in the shed. Next time, stock up in the Parts Shop.</p>');
+ h+=`<h3 style="margin-top:14px">Rush delivery by Parts Runner van</h3><p class="small mut">${G.van?'The van is already on its way.':'Double price. You keep mowing while the van drives over (about 8 seconds).'} You have ${money(SV.cash)}.</p><div class="parts">${PRODUCTS.map(p=>P[p[0]]).filter(p=>kinds.includes(p.kind)).map(p=>partCard(p,'pick').replace('<button class="pc"',`<button class="pc" data-src="rush" ${SV.cash<p.price*2||G.van?'disabled':''}`).replace('</span></button>',`<small><b>${money(p.price*2)}</b></small></span></button>`)).join('')}</div>`;
+ if(quick)h+='</details>';
+ h+=`<div class="row"><button class="btn ghost" id="b-gas" ${G.fuel>80||SV.cash<8?'disabled':''}>Gas can, $8 (+60% fuel)</button></div>`;
+ $('#pit-body').innerHTML=h;}
+function installPart(p,via){const m=AM(),c=cond(m.id);if(p.kind==='belt'){G.belt=100;G.snap=false;G.warnB=false;c.beltPn=p.pn;}else{G.sharp=100;G.warnD=false;G.vib=false;c.bladePn=p.pn;}
+ G.tr={...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid};if(!G.used.includes(p.pn))G.used.push(p.pn);save();}
+$('#pit-body').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.id==='b-gas'){SV.cash-=8;G.spent+=8;G.fuel=Math.min(100,G.fuel+60);save();sfx('ding');renderShed();toast('Tank topped up.','good');return;}
+ if(b.classList.contains('no')||b.classList.contains('ok'))return;
+ if(b.dataset.dg){if(b.dataset.dg===b.dataset.want){b.classList.add('ok');sfx('ding');if(!G.dgMiss){G.dg++;SV.diag=(SV.diag||0)+1;save();}G.dgMiss=0;G.diag[b.dataset.want]=1;setTimeout(()=>{pop('Good diagnosis');renderShed();},600);}
+  else{b.classList.add('no');G.dgMiss=1;G.time=Math.max(3,G.time-5);sfx('bad');}return;}
+ const p=P[b.dataset.pn],m=AM(),rush=b.dataset.src==='rush',fits=m[p.kind].includes(p.pn);
+ if(rush){SV.cash-=p.price*2;G.spent+=p.price*2;save();G.van={t:0,p,fits};vanGo();state='play';show(null);toast('Rush order placed. The Parts Runner van is on its way.','good');return;}
+ if(fits){SV.inv[p.pn]--;b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="tag ok">Fits!</span>');sfx('ding');installPart(p);
+  setTimeout(()=>{state='play';show(null);toast(p.kind==='belt'?'New belt on. Back to work!':'Fresh blades. Back to work!','good');},700);}
+ else{b.classList.add('no');b.insertAdjacentHTML('beforeend','<span class="tag">−10s</span>');b.querySelector('span small').textContent='Not listed for the '+mname(m)+'.';G.time=Math.max(3,G.time-10);sfx('bad');save();}};
+$('#b-pitx').onclick=()=>{state='play';show(null);};
+
+// finish and pay
+function reqH(j){return logoMask&&logoMask[j]?1.5:G.job.height;}
+// Feedback for testers: opens a GitHub issue with the game state filled in
+const REPO='https://github.com/Drongo7777777/lawn-legends';
+if(!BETA){const fp=document.getElementById('fb-pause');if(fp)fp.remove();}
+function fbUrl(){let w='Title screen';try{const j=G&&G.job;w=SV?`${curPlayer()?curPlayer().name+': ':''}Day ${SV.day}, ${j?j.label+(j.client?' ('+j.client+')':''):'phone'}, ${mname(AM())}, view ${view}`:'Title screen';}catch(e){}
+ const dev=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':/Chrome/.test(navigator.userAgent)?'Desktop (Chrome)':'Desktop (Safari / other)';
+ return REPO+'/issues/new?template=bug.yml&level='+encodeURIComponent(w)+'&device='+encodeURIComponent(dev);}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.fb');if(a)a.href=fbUrl();},true);
+function barBlock(job,abandon){if(abandon||!ADULT_DRINKS)return '';const have=BAR.filter(d=>SV.bar[d.id]>0);if(!have.length||SV.barDay===SV.day)return '';
+ const who=job.tut||job.practice||job.weekly?'the neighbors':job.client;
+ return `<div id="r-bar" class="barbox"><b>After work</b><span class="small mut">Shift's over, the mower is parked. Open one with ${who}?</span><div class="row">${have.map(d=>`<button class="btn ghost sm" data-bar="${d.id}">${d.name} ×${SV.bar[d.id]}</button>`).join('')}</div></div>`;}
+function finish(abandon){if(state!=='play'&&state!=='pause')return;state='result';const job=G.job,m=AM(),c=cond(m.id);
+ if(!job.practice&&!job.weekly){c.belt=G.belt;c.sharp=G.sharp;c.hours=G.startHours+(job.time-G.time)/60*.6+.5;}
+ const cov=total?cutN/total*100:0,q=cutN?cleanN/cutN*100:0;let hOk=0,eCut=0;for(let j=0;j<st.length;j++){if((st[j]===1||st[j]===2)&&Math.abs(hs[j]/2-reqH(j))<=.26)hOk++;if(edge[j]&&st[j]&&st[j]!==255)eCut++;}
+ const hAcc=job.logo?hOk/total*100:(cutN?hOk/cutN*100:0),eAcc=edgeTotal?eCut/edgeTotal*100:100,lLeft=leafTotal?leafLeft/leafTotal*100:0,pass=!abandon&&cov>=90;
+ let s=0;if(cov>=90)s++;if(cov>=97)s++;if(q>=Math.max(80,job.minQ))s++;if(hAcc>=(job.logo?85:80))s++;if(G.dmg===0)s++;
+ if(job.stripes&&G.stripes<job.stripes)s=Math.max(1,s-1);if(job.minQ&&q<job.minQ)s=Math.min(s,2);if(job.bag&&!SV.bagger)s=Math.max(1,s-1);if(leafTotal&&lLeft>25)s=Math.max(1,s-1);if(edgeTotal&&eAcc<60)s=Math.max(1,s-1);
+ if(!pass)s=Math.min(s,1);if(abandon)s=0;
+ const pay=pass&&job.pay?Math.round(job.pay*(.5+.1*s)):0,tip=pass&&s===5&&job.pay?Math.round(job.pay*.2):0,fuel=Math.round((100-G.fuel)*.12),dgPay=G.dg*15;
+ let rep=job.practice||job.weekly?0:abandon?-2:pass?(job.tut?Math.max(1,s-2):s-2):-2,rivalMsg='';
+ if(job.rival&&!abandon){if(s>=4){rep+=1;rivalMsg='You beat Turf Kings. The client stays with you.';}else{rep-=1;rivalMsg='The client switched to Turf Kings.';}}
+ let wkMsg='';if(job.weekly){const score=Math.round(cov*10+q*5+s*200+G.stripes*50+Math.max(0,G.time)*3-G.dmg*150);if(!SV.weekly||SV.weekly.week!==job.weekly)SV.weekly={week:job.weekly,best:0,runs:[]};
+  SV.weekly.runs.push({score,stars:s,d:'day '+SV.day});SV.weekly.runs.sort((a,b)=>b.score-a.score);SV.weekly.runs=SV.weekly.runs.slice(0,5);SV.weekly.best=Math.max(SV.weekly.best,score);wkMsg=`Challenge score <b>${score}</b> (best ${SV.weekly.best}).${s===5?' Perfect run: <b>+$50 bonus</b>.':''}`;if(s===5)SV.cash+=50;}
+ SV.cash+=pay+tip+dgPay-fuel;SV.earned+=pay+tip+dgPay;SV.rep=Math.max(0,SV.rep+rep);if(!job.practice&&!job.weekly){SV.jobs+=abandon?0:1;SV.stars+=abandon?0:s;SV.day++;SV.offers=null;}save();
+ const lines=[['Lawn cut',cov.toFixed(1)+'%',cov>=90],['Cut quality',q.toFixed(0)+'%'+(job.minQ?' (needs '+job.minQ+'%)':''),q>=Math.max(80,job.minQ)],[job.logo?'Crown and field heights':'Right height ('+job.height.toFixed(1)+'")',hAcc.toFixed(0)+'%',hAcc>=(job.logo?85:80)],
+  ...(edgeTotal?[['Edges trimmed',eAcc.toFixed(0)+'%',eAcc>=60]]:[]),...(job.stripes?[['Clean stripes',G.stripes+' / '+job.stripes,G.stripes>=job.stripes]]:[]),...(job.bag?[['Clippings bagged',SV.bagger?'yes':'no bagger',SV.bagger]]:[]),...(leafTotal?[['Leaves cleared',(100-lLeft).toFixed(0)+'%',lLeft<=25]]:[]),['Damage',G.dmg?G.dmg+' incident'+(G.dmg>1?'s':''):'none',G.dmg===0]];
+ const words=['"I want my money back."','"Well... it is shorter, I guess."','"It will do."','"Nice work."','"Great job, I will tell my friends."','"Perfect. You are my lawn guy now."'];
+ const used=(G.used.length?G.used:[m.belt[0],m.blades[0]]).map(pn=>partCard(P[pn],'link')).join('');
+ const share=`My ${coName()} got ${s}★ from ${job.client} in Lawn Legends!`+(/^https?:/.test(location.protocol)?' '+location.origin+location.pathname:'');
+ $('#res').innerHTML=`${BETA?`<p class="small" style="text-align:right;margin:0 0 8px"><a class="fb" href="${fbUrl()}" target="_blank" rel="noopener">Report a bug / feedback</a></p>`:''}<div class="brand"><span class="badge">LAWN LEGENDS</span> Day ${job.practice||job.weekly?SV.day:SV.day-1} · ${job.label} · ${SEASONS[job.season].n}</div>
+ <h2>${abandon?'Job abandoned':job.tut||job.practice?'Your own yard':job.weekly?'Weekly challenge':job.client+' rates you'}</h2><div class="stars">${starTxt(s)}</div>
+ <blockquote>${abandon?'"You just left? Unbelievable."':words[s]}${rivalMsg?'<br><span class="small">'+rivalMsg+'</span>':''}${wkMsg?'<br><span class="small">'+wkMsg+'</span>':''}</blockquote>
+ <div class="stats">${lines.map(([a,b,ok])=>`<div class="stat"><span>${a}</span><b class="${ok?'ok':'no'}">${b}</b></div>`).join('')}
+ <div class="stat"><span>Pay</span><b>${money(pay)}${tip?' + '+money(tip)+' tip':''}</b></div>
+ ${G.dg?`<div class="stat"><span>Right diagnoses</span><b>+${money(dgPay)}</b></div>`:''}
+ <div class="stat"><span>Fuel${G.spent?' and parts on the job':''}</span><b>−${money(fuel+G.spent)}</b></div>
+ <div class="stat"><span>Reputation</span><b>${rep>=0?'+':''}${rep}</b></div>
+ <div class="stat"><span>Cash</span><b class="big">${money(SV.cash)}</b></div></div>
+ ${barBlock(job,abandon)}
+ <div class="row"><button class="btn" id="r-phone">Back to the phone</button><button class="btn ghost" id="r-share">Brag to friends</button></div><p class="small mut" id="r-sharemsg"></p>
+ <h3 style="margin-top:16px">${G.used.length?'Parts you installed today':'Parts your '+mname(m)+' takes'}</h3><div class="parts">${used}</div>`;
+ $('#r-phone').onclick=()=>openPhone('jobs');
+ $$('#res [data-bar]').forEach(b=>b.onclick=()=>{const x=BAR.find(z=>z.id===b.dataset.bar);if(!SV.bar[x.id]||SV.barDay===SV.day)return;SV.bar[x.id]--;SV.rep+=x.rep;SV.barDay=SV.day;save();sfx('sip');
+  $('#r-bar').innerHTML=`<p class="small">${x.name} with ${job.tut||job.practice||job.weekly?'the neighbors':job.client}, engine off and keys in the shed. <b>+${x.rep} rep</b></p>`;});
+ $('#r-share').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('#r-sharemsg').textContent='Copied. Paste it anywhere.';}catch(e){$('#r-sharemsg').textContent=share;}};
+ G.engine=false;G.blades=false;G.foot=false;G.intro=0;$('#bubble').hidden=true;$('#heat').style.opacity=0;bottle.visible=false;trimCam.visible=false;sfx(s>=3?'ding':'bad');show('s-result');}
+
+// ---------- audio ----------
+let AC=null,mst,engO,engG,blO,blG,sqG,muted=ls.get('muted',false);
+function audioInit(){if(AC){AC.resume&&AC.resume();return;}try{AC=new(window.AudioContext||window.webkitAudioContext)();mst=AC.createGain();mst.gain.value=muted?0:.55;mst.connect(AC.destination);
+ engO=AC.createOscillator();engO.type='sawtooth';engO.frequency.value=46;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;engG=AC.createGain();engG.gain.value=0;engO.connect(lp);lp.connect(engG);engG.connect(mst);engO.start();
+ blO=AC.createOscillator();blO.type='triangle';blO.frequency.value=210;blG=AC.createGain();blG.gain.value=0;blO.connect(blG);blG.connect(mst);blO.start();
+ const sq=AC.createOscillator();sq.type='sine';sq.frequency.value=2400;sqG=AC.createGain();sqG.gain.value=0;sq.connect(sqG);sqG.connect(mst);sq.start();musInit();if(MUS.on>=0)radioSet(MUS.on);}catch(e){AC=null;}}
+function sfx(k){if(!AC||muted)return;const t=AC.currentTime;
+ if(k==='honk'){for(let i=0;i<2;i++){const s0=t+i*.17,o=AC.createOscillator(),bp=AC.createBiquadFilter(),g2=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(430+Math.random()*40,s0);o.frequency.exponentialRampToValueAtTime(330,s0+.13);
+  bp.type='bandpass';bp.frequency.value=1150;bp.Q.value=3;g2.gain.setValueAtTime(.0001,s0);g2.gain.exponentialRampToValueAtTime(.35,s0+.02);g2.gain.exponentialRampToValueAtTime(.001,s0+.15);o.connect(bp);bp.connect(g2);g2.connect(mst);o.start(s0);o.stop(s0+.2);}return;}
+ if(k==='snap'||k==='crank'){const len=k==='crank'?.9:.35,b=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const tt=i/AC.sampleRate;d[i]=(Math.random()*2-1)*(k==='crank'?(.5+.5*Math.sin(tt*2*Math.PI*9))*.6:(1-i/d.length)**2);}
+  const s=AC.createBufferSource(),gn=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=k==='crank'?700:4000;s.buffer=b;gn.gain.value=.45;s.connect(lp);lp.connect(gn);gn.connect(mst);s.start(t);return;}
+ const tones={clang:[[880,.25],[1330,.18]],ding:[[660,.15],[990,.15]],bad:[[150,.2]],beep:[[520,.1]],go:[[880,.16]],sip:[[330,.07],[440,.05]]}[k];if(!tones)return;
+ tones.forEach(([f,v],i)=>{const s0=t+(k==='ding'||k==='sip'?i*.09:0),o=AC.createOscillator();o.type=k==='bad'?'square':'sine';o.frequency.value=f;const g2=AC.createGain();g2.gain.setValueAtTime(v,s0);g2.gain.exponentialRampToValueAtTime(.001,s0+(k==='clang'?.7:.3));o.connect(g2);g2.connect(mst);o.start(s0);o.stop(s0+1);});}
+function setMute(m){muted=m;ls.set('muted',m);if(mst)mst.gain.value=m?0:.55;$$('#b-mute1,#b-mute2').forEach(b=>b.textContent=m?'Sound off':'Sound on');}
+setMute(muted);
+// ---------- radio: original music generated live by this code (no third-party audio) ----------
+const STATIONS=[{n:'Backroad Country',bpm:96,style:'country'},{n:'Lo-fi Lawn',bpm:76,style:'lofi'},{n:'Chip Mow',bpm:128,style:'chip'}];
+const SPOTS=['Parts Runner: belt squealing? We bring the right one before your coffee gets cold.','Meadowline Mowers: smooth cut, every Saturday, since forever.',
+ 'Cool Creek Iced Tea: steady hands, straight stripes.','Turf Kings: we mow, you nap. (Lawn Legends radio does not endorse napping.)',
+ 'Grassmere: big decks for big lawns. And big egos.','Fizz Cola: mow faster. Probably. Please hydrate responsibly.'];
+const W1=['Sunday','Backyard','Golden','Fresh','Morning','Clover','Picket','Porch','Two-Stroke','Sprinkler','Front Yard','Dandelion'],W2=['Stripes','Blues','Drive','Groove','Waltz','Shuffle','Light','Road','Breeze','Boogie'];
+const MUS={on:ls.get('radio',-1),next:0,step:0,bar:0,song:null,bus:null,noise:null,spot:0};
+function musInit(){if(!AC||MUS.bus)return;MUS.bus=AC.createGain();MUS.bus.gain.value=.13;MUS.bus.connect(mst);const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.noise=b;}
+function newSong(){const r=mkRng(Math.floor(Math.random()*1e9)),st=STATIONS[MUS.on];const roots=[196,220,174.6,233.1,207.7];const progs=[[0,5,3,4],[0,3,4,4],[5,3,0,4],[0,4,5,3],[0,3,0,4]];
+ MUS.song={root:pick(roots,r),prog:pick(progs,r),r,bars:24,name:pick(W1,r)+' '+pick(W2,r),mel:Math.floor(r()*7)};MUS.bar=0;MUS.step=0;
+ if(state==='play'||state==='phone')toast('♪ '+st.n+': “'+MUS.song.name+'”');}
+function radioSet(i){MUS.on=i;ls.set('radio',i);if(i<0){MUS.song=null;return;}musInit();MUS.next=AC?AC.currentTime+.1:0;newSong();}
+const SCALE=[0,2,4,5,7,9,11];
+const fq=(root,deg,oct=0)=>root*Math.pow(2,(SCALE[((deg%7)+7)%7]+12*(Math.floor(deg/7)+oct))/12);
+function tone(type,f,t,dur,vol,cut){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+ if(cut){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cut;o.connect(lp);lp.connect(g);}else o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+.05);}
+function pad(f,t,dur,vol){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.25);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+.05);}
+function noiseHit(t,dur,vol,ftype,f){const s=AC.createBufferSource(),g=AC.createGain(),fl=AC.createBiquadFilter();fl.type=ftype;fl.frequency.value=f;s.buffer=MUS.noise;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(fl);fl.connect(g);g.connect(MUS.bus);s.start(t,Math.random()*.5);s.stop(t+dur+.02);}
+function kick(t,vol){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+.3);}
+function jingle(t){[0,4,7,12].forEach((s,i)=>tone('triangle',392*Math.pow(2,s/12),t+i*.12,.35,.5));}
+function musicTick(){if(!AC||!MUS.bus||MUS.on<0||muted||!MUS.song)return;if(!(state==='play'||state==='phone'||state==='pit'))return;
+ const st=STATIONS[MUS.on],e=60/st.bpm/2;if(MUS.next<AC.currentTime-.5)MUS.next=AC.currentTime+.05;
+ while(MUS.next<AC.currentTime+.2){const S_=MUS.song,t=MUS.next,s=MUS.step%8,ch=S_.prog[MUS.bar%4],R_=S_.r,root=S_.root;
+  if(MUS.bar>=S_.bars){if(s===0&&!MUS.spotAt){MUS.spotAt=1;jingle(t);setTimeout(()=>{if(state==='play'||state==='phone')toast(SPOTS[MUS.spot++%SPOTS.length]);},Math.max(0,(t-AC.currentTime)*1000));}
+   if(MUS.step>=S_.bars*8+16){MUS.spotAt=0;newSong();MUS.next=t+e;continue;}}
+  else if(st.style==='country'){if(s===0||s===4)tone('triangle',fq(root,ch+(s===4?4:0),-1),t,e*1.8,.55);if(s===2||s===6)[0,2,4].forEach(k=>tone('sawtooth',fq(root,ch+k),t+k*.012,e*1.1,.08,1400));
+   if(R_()<.55){S_.mel+=Math.floor(R_()*3)-1;S_.mel=Math.max(-2,Math.min(9,S_.mel));tone('triangle',fq(root,[0,1,2,4,5][((S_.mel%5)+5)%5]+ (S_.mel>4?7:0),1),t,e*1.6,.22);} if(s%2===1)noiseHit(t,.04,.06,'highpass',6000);}
+  else if(st.style==='lofi'){if(s===0)[0,2,4,6].forEach(k=>pad(fq(root,ch+k),t,e*7.6,.07));if(s===0||s===5)kick(t,.55);if(s===4)noiseHit(t,.12,.18,'bandpass',1800);if(s%2===1)noiseHit(t,.03,.05,'highpass',7000);
+   if(R_()<.25)tone('sine',fq(root,ch+[0,2,4,6][Math.floor(R_()*4)],1),t,e*3,.18);if(s===0)tone('sine',fq(root,ch,-1),t,e*6,.35);}
+  else{tone('square',fq(root,ch+(s%2?4:0),-1),t,e*.9,.12,900);tone('square',fq(root,ch+[0,2,4,7][s%4],1),t,e*.8,.06,3000);if(s===4)noiseHit(t,.08,.15,'highpass',2500);if(s===0)kick(t,.4);
+   if(R_()<.45){S_.mel+=Math.floor(R_()*3)-1;S_.mel=Math.max(0,Math.min(10,S_.mel));tone('triangle',fq(root,S_.mel,1),t,e*1.4,.2);}}
+  MUS.next+=e;MUS.step++;if(MUS.step%8===0)MUS.bar++;}}
+
+function audioTick(cutting){if(!AC)return;const t=AC.currentTime,on=state==='play'&&!muted&&G.engine;
+ engG.gain.setTargetAtTime(on?.03+.025*Math.abs(G.v)/4:0,t,.1);engO.frequency.setTargetAtTime(42+Math.abs(G.v)*9+(G.blades?10:0),t,.1);
+ blG.gain.setTargetAtTime(on&&G.blades?(cutting?.022:.012):0,t,.08);blO.frequency.setTargetAtTime(G.sharp>35?215:160,t,.2);
+ sqG.gain.setTargetAtTime(on&&G.blades&&G.belt<25&&Math.sin(t*18)>.3?.008:0,t,.02);}
+
+// ---------- input ----------
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(state==='play'&&G.intro>0){endIntro();return;}if(state==='play'){
+ if(k===' '){e.preventDefault();toggleBlades();}if(k==='k'||k==='enter')keyTurn();if(k==='e')openShed();if(k==='r')setHeight(1);if(k==='f')setHeight(-1);if(k==='c')cycleView();if(k==='q')toggleDrinks();if(k==='t')toggleTrim();if(k==='m')radioCycle();if(k==='1'||k==='2'||k==='3')drink(DRINKS[+k-1].id);if(k==='escape'||k==='p')pause();if(k.startsWith('arrow'))e.preventDefault();}});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
+const padEl=$('#pad'),joyEl=$('#joy'),knob=$('#knob');
+if(matchMedia('(pointer:coarse)').matches)$('#app').classList.add('touch');
+function joyHome(){const r=padEl.getBoundingClientRect();joyEl.style.left='96px';joyEl.style.top=(r.height-96)+'px';knob.style.transform='';}
+function joyStart(e,el){joy.id=e.pointerId;el.setPointerCapture(e.pointerId);const r=padEl.getBoundingClientRect();joy.cx=e.clientX-r.left;joy.cy=e.clientY-r.top;joyEl.style.left=joy.cx+'px';joyEl.style.top=joy.cy+'px';joyEl.classList.add('live');joy.x=joy.y=0;}
+padEl.addEventListener('pointerdown',e=>{$('#app').classList.add('touch');joyStart(e,padEl);});
+// Mouse or touchpad: press and drag anywhere on the field to drive (the stick appears where you press)
+$('#c').addEventListener('pointerdown',e=>{if(state!=='play'||e.pointerType==='touch')return;joyStart(e,$('#c'));});
+$('#c').addEventListener('pointermove',e=>{if(e.pointerId!==joy.id)return;const r=padEl.getBoundingClientRect();let dx=e.clientX-r.left-joy.cx,dy=e.clientY-r.top-joy.cy;const d=Math.hypot(dx,dy),m=55;if(d>m){dx*=m/d;dy*=m/d;}knob.style.transform=`translate(${dx}px,${dy}px)`;joy.x=dx/m;joy.y=dy/m;});
+['pointerup','pointercancel'].forEach(t=>$('#c').addEventListener(t,e=>{if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;knob.style.transform='';joyEl.classList.remove('live');}));
+// Two-finger swipe on a touchpad: swipe up to drive forward, left/right to steer. Eases off when the fingers stop.
+const wj={x:0,y:0,t:0};let wInv=ls.get('wInv',false);
+addEventListener('wheel',e=>{if(state!=='play')return;e.preventDefault();if(e.ctrlKey)return;const k=e.deltaMode===1?.12:.012,sg=wInv?-1:1;
+ wj.y=Math.max(-1,Math.min(1,wj.y-e.deltaY*k*sg));wj.x=Math.max(-1,Math.min(1,wj.x-e.deltaX*k*sg));wj.t=.18;},{passive:false});
+function wheelTick(dt){if(wj.t>0){wj.t-=dt;return;}const f=Math.exp(-dt*6);wj.x*=f;wj.y*=f;if(Math.abs(wj.x)<.02)wj.x=0;if(Math.abs(wj.y)<.02)wj.y=0;}
+padEl.addEventListener('pointermove',e=>{if(e.pointerId!==joy.id)return;const r=padEl.getBoundingClientRect();let dx=e.clientX-r.left-joy.cx,dy=e.clientY-r.top-joy.cy;const d=Math.hypot(dx,dy),m=55;if(d>m){dx*=m/d;dy*=m/d;}knob.style.transform=`translate(${dx}px,${dy}px)`;joy.x=dx/m;joy.y=dy/m;});
+const joyUp=e=>{joyEl.classList.remove('live');if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;joyHome();};
+padEl.addEventListener('pointerup',joyUp);padEl.addEventListener('pointercancel',joyUp);
+let drag=null;$('#c').addEventListener('pointerdown',e=>{if(state==='phone')drag=e.clientX;});
+addEventListener('pointermove',e=>{if(drag!==null&&state==='phone'){mower.rotation.y+=(e.clientX-drag)*.012;drag=e.clientX;}});addEventListener('pointerup',()=>drag=null);
+function pause(){if(state!=='play')return;state='pause';show('s-pause');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+const blurClick=(id,fn)=>$(id).onclick=e=>{e.currentTarget.blur();fn();};
+function radioCycle(){audioInit();radioSet(MUS.on>=STATIONS.length-1?-1:MUS.on+1);if(MUS.on<0)toast('Radio off');}
+$('#fixme').onclick=e=>{e.currentTarget.blur();openShed();};$('#bubble').onclick=endIntro;padEl.addEventListener('pointerdown',()=>{if(state==='play'&&G.intro>0)endIntro();},true);
+blurClick('#b-key',keyTurn);blurClick('#b-trim',toggleTrim);blurClick('#b-radio',radioCycle);blurClick('#b-drink',toggleDrinks);$('#drinkbar').onclick=e=>{const b=e.target.closest('[data-dr]');if(b&&!b.disabled){b.blur();drink(b.dataset.dr);}};blurClick('#b-blades',toggleBlades);blurClick('#b-shed',openShed);blurClick('#h-up',()=>setHeight(1));blurClick('#h-dn',()=>setHeight(-1));blurClick('#b-view',cycleView);
+$('#b-finish').onclick=()=>finish(false);$('#b-pause').onclick=pause;
+$('#b-resume').onclick=()=>{state='play';show(null);};$('#b-end').onclick=()=>{state='play';finish(false);};$('#b-quit').onclick=()=>{state='play';finish(true);};
+$('#b-mute1').onclick=()=>{audioInit();setMute(!muted);};$('#b-mute2').onclick=()=>setMute(!muted);
+function renderWho(){const p=curPlayer(),W=$('#who'),first=!PLAYERS.length;
+ const sum=id=>{const v=ls.get('career:'+id,null);return v&&v.v===3?`Day ${v.day} · ${money(v.cash)} · rep ${v.rep}`:'new';};
+ W.innerHTML=first?`<div class="who-h">Enter your name to start your own career</div>
+  <form id="who-f"><input id="who-n" maxlength="18" placeholder="Your name" autocomplete="off" enterkeyhint="go"></form>`
+ :`<div class="who-h">Who's playing?</div><div class="who-list">${PLAYERS.map(q=>`<button class="who${q.id===CUR?' on':''}" data-pid="${q.id}"><b>${q.name}</b><small>${sum(q.id)}</small></button>`).join('')}
+  <button class="who add" data-pid="+"><b>+ I'm new</b><small>enter your name</small></button></div>
+  <form id="who-f" hidden><input id="who-n" maxlength="18" placeholder="Your name" autocomplete="off" enterkeyhint="go"><button class="btn sm">Add</button></form>`;
+ const b=$('#b-play'),n=$('#b-new');n.hidden=!SV;delete n.dataset.sure;n.textContent='New career';
+ b.textContent=first||!p?'Start career':SV?`Continue as ${p.name}`:`Start as ${p.name}`;}
+function pickPlayer(id){CUR=id;ls.set('cur',CUR);SV=loadCareer();renderWho();if(state==='title'){buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();}}
+$('#who').onclick=e=>{const t=e.target.closest('[data-pid]');if(!t)return;
+ if(t.dataset.pid==='+'){$('#who-f').hidden=false;$('#who-n').focus();return;}pickPlayer(t.dataset.pid);};
+function nameNeeded(){const f=$('#who-f'),i=$('#who-n');if(f.hidden)f.hidden=false;i.classList.remove('need');void i.offsetWidth;i.classList.add('need');i.focus();}
+function play(){if(!curPlayer()){nameNeeded();return;}audioInit();const first=!SV;if(!SV){SV=fresh();save();}openPhone('jobs');if(first)openHelp();}
+$('#who').onsubmit=e=>{e.preventDefault();const first=!PLAYERS.length,p=addPlayer($('#who-n').value);if(!p){nameNeeded();return;}pickPlayer(p.id);if(first)play();};
+$('#b-play').onclick=()=>{const i=$('#who-n'),f=$('#who-f');if(i&&f&&!f.hidden){if(!cleanName(i.value)){nameNeeded();return;}pickPlayer(addPlayer(i.value).id);}play();};
+$('#b-new').onclick=()=>{if($('#b-new').dataset.sure){SV=fresh();save();audioInit();openPhone('jobs');}else{$('#b-new').dataset.sure=1;$('#b-new').textContent='Tap again to erase this career';}};
+// How to play: opens from the title, the HUD (?), pause and Profile; the game waits while it's open
+let helpBack=null;
+function openHelp(){const scr=$$('.screen').find(x=>x.classList.contains('on'));helpBack={state,scr:scr?scr.id:null};if(state==='play')state='pause';$('#b-winv').textContent=wInv?'Two-finger swipe feels reversed? Now: reversed. Tap to switch':'Two-finger swipe feels reversed? Tap to flip it';show('s-help');}
+function closeHelp(){const b=helpBack||{state:'title',scr:'s-title'};state=b.state;show(b.state==='play'?null:b.scr);helpBack=null;}
+$('#b-helpx').onclick=closeHelp;$('#b-howto').onclick=openHelp;$('#b-help2').onclick=()=>{state='play';show(null);openHelp();};
+blurClick('#b-help',()=>{if(state==='play')openHelp();});
+$('#b-winv').onclick=()=>{wInv=!wInv;ls.set('wInv',wInv);$('#b-winv').textContent=wInv?'Two-finger swipe feels reversed? Now: reversed. Tap to switch':'Two-finger swipe feels reversed? Tap to flip it';};
+renderWho();
+
+// ---------- simulation ----------
+const isLight=()=>Math.abs(Math.cos(G.h))>=Math.abs(Math.sin(G.h))?Math.cos(G.h)>0:Math.sin(G.h)>0;
+const cLow=new THREE.Color('#d6f59c');
+function cutAt(x,z,sharp,R,trim){let n=0;const hv=Math.round(G.hgt*2),i0=Math.max(0,Math.floor((x-x0-R)/C)),i1=Math.min(nx-1,Math.floor((x-x0+R)/C)),k0=Math.max(0,Math.floor((z-z0-R)/C)),k1=Math.min(nz-1,Math.floor((z-z0+R)/C)),light=isLight();
+ for(let iz=k0;iz<=k1;iz++)for(let ix=i0;ix<=i1;ix++){const cx=x0+(ix+.5)*C-x,cz=z0+(iz+.5)*C-z;if(cx*cx+cz*cz>R*R)continue;const j=iz*nx+ix,s=st[j];
+  if(s===255)continue;if(!trim&&edge[j])continue;if(s===1&&hv>=hs[j])continue;if(s===2&&!sharp&&hv>=hs[j])continue;const k=inst[j];
+  if(s===0)cutN++;if(sharp&&s!==1)cleanN++;if(!sharp&&s===1)cleanN--;st[j]=sharp?1:2;hs[j]=hv;
+  const sy=.03+G.hgt*.028+(sharp?0:.07);setTuft(k,sy);tufts.setColorAt(k,!sharp?cRag:G.hgt<=2&&J.logo?cLow:light?cLight:cDark);n++;}
+ if(n){tufts.instanceMatrix.needsUpdate=true;tufts.instanceColor.needsUpdate=true;}return n;}
+function clearLeaves(x,z,R){if(!leafTotal||!leafLeft)return 0;let n=0;const i0=Math.max(0,Math.floor((x-x0-R)/C)),i1=Math.min(nx-1,Math.floor((x-x0+R)/C)),k0=Math.max(0,Math.floor((z-z0-R)/C)),k1=Math.min(nz-1,Math.floor((z-z0+R)/C));
+ for(let iz=k0;iz<=k1;iz++)for(let ix=i0;ix<=i1;ix++){const L=leafCell[iz*nx+ix];if(!L)continue;for(const li of L){leaves.setMatrixAt(li,zeroM);n++;}leafCell[iz*nx+ix]=null;}
+ if(n){leafLeft-=n;leaves.instanceMatrix.needsUpdate=true;}return n;}
+function paintLawn(x,z,px,pz,R){const dx=x-px,dz=z-pz,d=Math.hypot(dx,dz);const a=d>.001?Math.atan2(dz,dx):Math.atan2(Math.cos(G.h),Math.sin(G.h));
+ gx.save();gx.translate((x-x0)*PPM,(z-z0)*PPM);gx.rotate(a);gx.fillStyle=G.sharp>G.dull?(G.hgt<=2&&J.logo?'#c5ea86':isLight()?'#8fcf55':'#5f9e38'):'#9c9a45';gx.fillRect(-(d*PPM)-2,-R*PPM*.96,d*PPM+4,R*2*PPM*.96);gx.restore();gtex.needsUpdate=true;}
+const vF=new THREE.Vector3(),vH=new THREE.Vector3();
+function placeCam(snap,dt=.016){
+ if(G.foot){const f=vF.set(Math.sin(G.fh),0,Math.cos(G.fh));trimCam.visible=view==='fp';if(footFig){footFig.position.set(G.fx,0,G.fz);footFig.rotation.y=G.fh;footFig.visible=view!=='fp';}
+  if(view==='fp'){cam.position.set(G.fx,1.62+Math.sin(uT.value*9)*.01*Math.min(1,Math.abs(G.fv||0)),G.fz);const look=new THREE.Vector3(G.fx,.2,G.fz).addScaledVector(f,4.5);camLook.copy(look);cam.lookAt(look);return;}
+  if(view==='top'){const want=new THREE.Vector3(G.fx,11,G.fz+5),k=snap?1:1-Math.exp(-dt*4);cam.position.lerp(want,k);camLook.lerp(new THREE.Vector3(G.fx,0,G.fz),k);cam.lookAt(camLook);return;}
+  const want=new THREE.Vector3(G.fx,2.6,G.fz).addScaledVector(f,-3.8),look=new THREE.Vector3(G.fx,.6,G.fz).addScaledVector(f,1.5),k=snap?1:1-Math.exp(-dt*4);cam.position.lerp(want,k);camLook.lerp(look,k);cam.lookAt(camLook);return;}
+ trimCam.visible=false;const f=vF.set(Math.sin(G.h),0,Math.cos(G.h));
+ if(view==='top'){const port=innerHeight>innerWidth,want=new THREE.Vector3(G.x,port?16:12,G.z+(port?4:5.5)),look=new THREE.Vector3(G.x,0,G.z),k=snap?1:1-Math.exp(-dt*4);cam.position.lerp(want,k);camLook.lerp(look,k);cam.lookAt(camLook);return;}
+ if(view==='fp'&&state!=='phone'){mower.updateMatrixWorld();vH.copy(mower.userData.head).applyMatrix4(mower.matrixWorld);
+  const vib=G.engine?(Math.sin(uT.value*60)*.006+(G.blades?Math.sin(uT.value*83)*.004:0)+(G.vib&&G.blades?Math.sin(uT.value*47)*.02:0)):0;cam.position.set(vH.x,vH.y+vib,vH.z);
+  const look=new THREE.Vector3(vH.x,vH.y-1.15,vH.z).addScaledVector(f,7);if(G.shake>0){look.x+=(Math.random()-.5)*G.shake*2;look.y+=(Math.random()-.5)*G.shake*2;G.shake=Math.max(0,G.shake-dt*1.6);}
+  camLook.copy(look);cam.lookAt(look);return;}
+ const port=innerHeight>innerWidth,back=(port?9:7.2)+(AM().deck-42)*.05,up=port?7.5:5.4;
+ const want=new THREE.Vector3(G.x,up,G.z).addScaledVector(f,-back),look=new THREE.Vector3(G.x,.6,G.z).addScaledVector(f,2.6),k=snap?1:1-Math.exp(-dt*3.2);
+ cam.position.lerp(want,k);camLook.lerp(look,k);
+ if(G.shake>0){cam.position.x+=(Math.random()-.5)*G.shake;cam.position.y+=(Math.random()-.5)*G.shake;G.shake=Math.max(0,G.shake-dt*1.6);}
+ cam.lookAt(camLook);}
+function fade(dt){const tx_=G.foot?G.fx:G.x,tz_=G.foot?G.fz:G.z,cx=cam.position.x,cz=cam.position.z,vx=tx_-cx,vz=tz_-cz,l2=vx*vx+vz*vz||1;
+ for(const t of fadeTrees){const u=Math.max(0,Math.min(1,((t.x-cx)*vx+(t.z-cz)*vz)/l2)),d=Math.hypot(cx+vx*u-t.x,cz+vz*u-t.z),want=view!=='fp'&&d<2.4&&u>.05&&u<.97?.25:1;
+  if(Math.abs(t.f-want)<.01)continue;t.f+=(want-t.f)*Math.min(1,dt*6);t.parts.forEach(m=>{m.material.opacity=t.f;m.material.depthWrite=t.f>.9;});}}
+const hit=(o,dist)=>(G.x-o.x)**2+(G.z-o.z)**2<dist*dist;
+const SOLID={tree:1,bale:1,bench:1,lamp:1,fountain:1,shrub:1,statue:1};
+function footStep(dt,inp){const sp=inp.th>0?inp.th*1.9:inp.th*.9;G.fv=sp;G.fh-=inp.sr*2.6*dt;const ox=G.fx,oz=G.fz;G.fx+=Math.sin(G.fh)*sp*dt;G.fz+=Math.cos(G.fh)*sp*dt;
+ for(const o of obs){if(SOLID[o.k]||(o.k==='gnome'&&!o.hit)){const dx=G.fx-o.x,dz=G.fz-o.z,d=Math.hypot(dx,dz),r=o.r+.35;if(d<r){G.fx=o.x+dx/(d||1)*r;G.fz=o.z+dz/(d||1)*r;}}}
+ {const dx=G.fx-G.x,dz=G.fz-G.z,d=Math.hypot(dx,dz);if(d<1.1){G.fx=G.x+dx/(d||1)*1.1;G.fz=G.z+dz/(d||1)*1.1;}}
+ G.fx=Math.max(x0-.9,Math.min(x0+J.w+.9,G.fx));G.fz=Math.max(z0-.9,Math.min(z0+J.h+.9,G.fz));
+ const hx=G.fx+Math.sin(G.fh)*.75,hz=G.fz+Math.cos(G.fh)*.75,n=cutAt(hx,hz,true,.42,true);
+ if(n){for(let i=0;i<Math.min(n,2);i++)emit(hx,.15,hz,(Math.random()-.5)*2,.6+Math.random(),(Math.random()-.5)*2,cClip,.5);}
+ for(const o of obs)if(o.k==='bed'&&!o.trimHit&&(hx-o.x)**2+(hz-o.z)**2<(o.r-.15)**2){o.trimHit=true;G.dmg++;sfx('bad');toast('You trimmed the flowers! Careful around the beds.','bad');}
+ if(footFig){const sw=Math.sin(uT.value*9)*Math.min(1,Math.abs(sp));footFig.children[0].rotation.x=sw*.5;footFig.children[1].rotation.x=-sw*.5;}
+ return n;}
+function vanGo(){if(!van)return;van.visible=true;vanDriver.visible=false;van.position.copy(vanA);}
+function vanStep(dt){const V=G.van;if(!V)return;V.t+=dt;const k=Math.min(1,V.t/6),e=1-(1-k)**2;
+ if(V.t<6){van.position.lerpVectors(vanA,vanB,e);van.children.forEach(c=>{if(c.userData.wheel)c.rotation.x+=dt*8;});}
+ else if(V.t<8){vanDriver.visible=true;}
+ else if(!V.done){V.done=true;vanDriver.visible=false;if(V.fits){installPart(V.p);sfx('ding');pop('Parts Runner: '+V.p.pn+' installed');toast('Delivered and installed '+V.p.pn+'. Back to work!','good');}else{sfx('bad');G.time=Math.max(3,G.time-10);toast('Delivered '+V.p.pn+', but it is not listed for your '+mname(AM())+'. Check the part number!','bad');}}
+ else{const k2=Math.min(1,(V.t-8)/5);van.position.lerpVectors(vanB,vanC,k2*k2);if(k2>=1){van.visible=false;G.van=null;}}
+ if(V&&V.t>.1&&V.t<.2&&!V.hint){V.hint=1;}}
+function endIntro(){if(G.intro>0){G.intro=0;$('#bubble').hidden=true;placeCam(true);}}
+function step(dt){
+ const dk=DECKS[AM().deck];updGeese(dt);wheelTick(dt);
+ if(G.intro>0){G.intro-=dt;const c=clientFig.position,t=Math.min(1,(4.5-G.intro)/4.5);cam.position.set(c.x+.6-t*.4,1.55+t*.3,c.z+2.7+t*1.2);cam.lookAt(c.x,1.35,c.z);if(G.intro<=0)endIntro();return;}
+ if(G.crank>0){G.crank-=dt;if(G.crank<=0){G.engine=true;$('#b-key').classList.remove('crank');toast(G.job.tut&&!G.tipK?'Engine running. Set the deck height, then BLADES (Space).':'Engine running.','good');G.tipK=1;hud();}}
+ G.time-=dt;
+ const inp={th:Math.max(-1,Math.min(1,(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y-wj.y)),sr:Math.max(-1,Math.min(1,(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x+wj.x))};
+ G.thirst=Math.min(100,G.thirst+dt*.5*(THIRST[J.theme]||1)*(G.job.season===1?1.5:1)*(G.foot?1.2:G.engine?1:.6));if(G.rush>0)G.rush-=dt;if(G.calm>0)G.calm-=dt;
+ if(G.thirst>70&&!(G.calm>0)&&(G.v>.3||G.foot))inp.sr+=Math.sin(uT.value*1.7)*.4*(G.thirst-70)/30;
+ inp.th=Math.max(-1,Math.min(1,inp.th));inp.sr=Math.max(-1,Math.min(1,inp.sr));
+ if(G.thirst>70&&!G.warnT){G.warnT=true;toast(G.thirst>=95?'Too hot! Slowing down. Have a drink (Q).':'Getting thirsty: the steering wobbles. Grab a drink (Q).','bad');}
+ if(G.sip>0){G.sip-=dt;const t=Math.max(0,1-G.sip/1.3),k=Math.sin(Math.PI*t);bottle.visible=view==='fp';bottleMat.color.set(G.sipCol);bottle.position.set(.16-.1*k,-.34+.2*k,-.42);bottle.rotation.set(0,0,.2+1.1*k);}else bottle.visible=false;
+ vanStep(dt);
+ G.dull=G.tr.mulch?25:35;
+ let cutting=false;
+ if(G.foot){if(footStep(dt,inp))cutting=true;G.v*=.9;}
+ else{
+ if(!G.engine)inp.th=0;
+ let vmax=G.blades?dk.v:dk.v*1.25;if(obs.some(o=>o.k==='bunker'&&hit(o,o.r)))vmax*=.45;if(G.thirst>=95)vmax*=.6;if(G.rush>0)vmax*=1.15;
+ const tgt=inp.th>0?inp.th*vmax:inp.th*vmax*.5;G.v+=(tgt-G.v)*Math.min(1,dt*2.6);
+ if(AM().ztr)G.h-=inp.sr*2.5*dt;else G.h-=inp.sr*dk.t*dt*(G.v<-.05?-1:1)*Math.min(1,.35+Math.abs(G.v)/3);
+ const px=G.x,pz=G.z;G.x+=Math.sin(G.h)*G.v*dt;G.z+=Math.cos(G.h)*G.v*dt;
+ for(const o of obs){
+  if((SOLID[o.k]||(o.k==='gnome'&&!o.hit))&&hit(o,o.r+.75)){
+   if(o.k==='gnome'){o.hit=true;G.dmg++;G.shake=.25;o.mesh.rotation.z=1.45;o.mesh.position.y=.12;toast('Gnome down! The client saw that.','bad');sfx('bad');continue;}
+   const dx=G.x-o.x,dz=G.z-o.z,d=Math.hypot(dx,dz)||1;G.x=o.x+dx/d*(o.r+.75);G.z=o.z+dz/d*(o.r+.75);G.v*=.3;if(!G.bump){G.bump=true;G.shake=.15;}}
+  if((o.k==='bed'||o.k==='bunker'||o.k==='green')&&!o.hit&&hit(o,o.r-.1)){o.hit=true;G.dmg++;G.shake=.2;sfx('bad');
+   toast({bed:'You flattened a flower bed!',bunker:'In the bunker! Not amused.',green:'Off the green! Putting greens are hand mowed.'}[o.k],'bad');
+   if(o.k==='bed'){const m=new THREE.Matrix4(),p=new THREE.Vector3();for(let j=0;j<o.mesh.count;j++){o.mesh.getMatrixAt(j,m);p.setFromMatrixPosition(m);m.makeScale(1.2,.4,1.2).setPosition(p.x,.1,p.z);o.mesh.setMatrixAt(j,m);o.stems.setMatrixAt(j,new THREE.Matrix4().makeScale(1,.01,1).setPosition(p.x,.01,p.z));}o.mesh.instanceMatrix.needsUpdate=o.stems.instanceMatrix.needsUpdate=true;}}
+  if(o.k==='rock'&&!o.hit&&G.blades&&hit(o,DECK*.8)){o.hit=true;G.sharp=Math.max(0,G.sharp-22);G.vib=true;G.shake=.45;o.mesh.position.y=.16;sfx('clang');flash();toast('CLANG! Hit a rock. Something is vibrating now.','bad');for(let i=0;i<30;i++)emit(o.x,.3,o.z,(Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5,cSpark,.6);}
+ }
+ if(!obs.some(o=>SOLID[o.k]&&hit(o,o.r+.9)))G.bump=false;
+ G.x=Math.max(x0-.1,Math.min(x0+J.w+.1,G.x));G.z=Math.max(z0-.1,Math.min(z0+J.h+.1,G.z));
+ if(G.engine){G.fuel-=dt*(.16+.14*Math.abs(G.v)/4+(G.blades?.08:0));if(G.fuel<=0){G.fuel=0;G.engine=false;G.blades=false;sfx('bad');toast('Out of gas! The engine died. Shed has a gas can.','bad');hud();}}
+ if(bin&&G.bag>5&&(G.x-bin.x)**2+(G.z-bin.z)**2<6){G.bag=0;G.bagFull=false;pop('Bagger emptied');sfx('ding');}
+ const rv=new THREE.Vector3(-Math.cos(G.h),0,Math.sin(G.h));
+ if(G.blades){const sf=G.job.season===0?(G.tr.hilift?1.1:1.35):1;G.belt-=dt*.36*sf*(G.tr.aramid?.7:1)*(1+.6*Math.abs(inp.sr));
+  if(G.belt<=0){G.belt=0;G.snap=true;G.blades=false;G.shake=.5;G.streak=0;sfx('snap');flash();toast('SNAP! Deck belt broke. Go to the shed!','bad');for(let i=0;i<16;i++)emit(G.x,.4,G.z,(Math.random()-.5)*4,2+Math.random()*2,(Math.random()-.5)*4,cBelt,.8);hud();}
+  else if(G.sharp>0){const n=cutAt(G.x,G.z,G.sharp>G.dull,DECK,false);paintLawn(G.x,G.z,px,pz,DECK);
+   if(G.tr.mulch||SV.bagger)clearLeaves(G.x,G.z,DECK);
+   if(n){cutting=true;G.sharp=Math.max(0,G.sharp-n*.011*(1+(3-G.hgt)*.25)*(G.vib?1.3:1));
+    if(SV.bagger){G.bag=Math.min(100,G.bag+n*.028);if(G.bag>=100&&!G.bagFull){G.bagFull=true;G.blades=false;sfx('bad');toast('Bagger full! Empty it at the compost bin (brown square on the map).','bad');}}
+    else for(let i=0;i<Math.min(n,3);i++)emit(G.x+rv.x*(DECK+.25),.35,G.z+rv.z*(DECK+.25),rv.x*(2+Math.random()*2)+(Math.random()-.5),1+Math.random()*1.5,rv.z*(2+Math.random()*2)+(Math.random()-.5),G.sharp>G.dull?cClip:cClip2,.9);
+    if(Math.abs(inp.sr)<.15&&G.v>1.2&&G.sharp>G.dull){G.streak+=G.v*dt;if(G.streak>=8){G.streak=0;G.stripes++;pop('Clean stripe '+G.stripes+(G.job.stripes?'/'+G.job.stripes:''));sfx('beep');}}}
+   if(Math.abs(inp.sr)>.5)G.streak=Math.max(0,G.streak-dt*8);}
+  else if(!G.warnZ){G.warnZ=true;toast('Blades too dull to cut. Go to the shed!','bad');}}
+ if(G.sharp>0)G.warnZ=false;
+ if(G.belt<25&&!G.warnB&&!G.snap){G.warnB=true;toast('Belt is squealing. It will snap soon!','bad');}
+ if(G.sharp<=G.dull&&!G.warnD){G.warnD=true;toast('The grass is tearing behind you. Something is wrong: check the shed.','bad');}
+ if(G.engine&&exhaustPt&&Math.random()<.35){const e=exhaustPt.clone().applyMatrix4(mower.matrixWorld);emit(e.x,e.y,e.z,(Math.random()-.5)*.3,.8+Math.random()*.4,(Math.random()-.5)*.3,cSmoke,1.1,-.5);}
+ mower.position.set(G.x,0,G.z);mower.rotation.y=G.h;if(swheel)swheel.rotation.z=-inp.sr*1.2;
+ wheels.forEach(w=>w.rotation.x+=G.v*dt/w.userData.r);}
+ if(fountain&&Math.random()<.6)emit(fountain.x+(Math.random()-.5)*.2,1.6,fountain.z+(Math.random()-.5)*.2,(Math.random()-.5)*1.4,2+Math.random(),(Math.random()-.5)*1.4,cWater,.7);
+ if(clientFig)clientFig.lookAt(G.foot?G.fx:G.x,0,G.foot?G.fz:G.z);
+ placeCam(false,dt);audioTick(cutting);fade(dt);
+ const cov=total?cutN/total*100:0;
+ if(cov>40&&edgeTotal&&!G.tipE&&!G.foot){G.tipE=1;toast('See the tall grass around beds and trees? That is trimmer work: stop and press T.');}
+ if(cov>=99.5||G.time<=0){finish(false);return;}
+ if(++G.tick%4===0)hud(cov);if(G.tick%6===0)mini();
+}
+function meter(el,v){el.style.width=v+'%';el.className=v>60?'':v>30?'mid':'low';}
+function fixNeed(){if(G.foot)return null;if(G.snap)return 'Deck belt snapped';if(G.belt<25)return 'Deck belt is wearing out';if(G.sharp<25)return 'Blades are dull';if(G.fuel<12)return 'Almost out of gas';return null;}
+function hud(cov){if(cov===undefined)cov=total?cutN/total*100:0;{const n=fixNeed(),f=$('#fixme');f.hidden=!n;if(n)f.innerHTML=`<b>${n}</b><span>Tap here or SHED (E) to fix it</span>`;$('#b-shed').classList.toggle('alert',!!n);}$('#h-time').textContent=fmt(G.time);$('#h-time').classList.toggle('low',G.time<20);$('#h-cov').textContent=Math.floor(cov)+'%';$('#h-covbar').style.width=cov+'%';
+ meter($('#m-blade'),G.sharp);meter($('#m-belt'),G.belt);meter($('#m-fuel'),G.fuel);$('#t-fuel').textContent=G.fuel>75?'Full':G.fuel>25?Math.round(G.fuel)+'%':'Low';
+ meter($('#m-q'),100-G.thirst);$('#t-q').textContent=G.thirst<40?'Fresh':G.thirst<70?'OK':G.thirst<95?'Thirsty':'Parched';$('#mq').classList.toggle('warn',G.thirst>=70);$('#heat').style.opacity=Math.max(0,(G.thirst-60)/40).toFixed(2);
+ $('#t-blade').textContent=G.vib?'Vibrating':G.sharp>60?'Sharp':G.sharp>G.dull?'Worn':'Dull';$('#t-belt').textContent=G.snap?'SNAPPED':G.belt>60?'OK':G.belt>25?'Worn':'Squealing';
+ if(SV.bagger){$('#m-bag').style.width=G.bag+'%';$('#m-bag').className=G.bag<70?'y':G.bag<100?'mid':'low';$('#t-bag').textContent=G.bagFull?'FULL':Math.round(G.bag)+'%';$('#mg').classList.toggle('warn',!!G.bagFull);}
+ $('#m-str').style.width=(G.streak/8*100)+'%';$('#t-str').textContent=G.stripes+(G.job&&G.job.stripes?'/'+G.job.stripes:'');
+ $('#mb').classList.toggle('warn',G.sharp<=G.dull||G.vib);$('#mt').classList.toggle('warn',G.snap||G.belt<25);$('#mf').classList.toggle('warn',G.fuel<15);
+ $('#b-key').hidden=G.engine||G.foot;$('#b-blades').hidden=!G.engine||G.foot;$('#b-blades').classList.toggle('on',!!G.blades);$('#bl-s').textContent=G.snap?'BROKEN':G.bagFull?'BAG FULL':G.blades?'ON':'OFF';
+ $('#b-trim').firstChild.textContent=G.foot?'Hop on':'Trimmer';
+ $('#h-val').textContent=G.hgt.toFixed(1)+'"';const ok=G.job&&(Math.abs(G.hgt-G.job.height)<.01||(G.job.logo&&Math.abs(G.hgt-1.5)<.01));$('#lever').className='lever '+(ok?'ok':'bad');
+ if($('#rq-h'))$('#rq-h').classList.toggle('ok',ok);if($('#rq-s'))$('#rq-s').textContent='Stripes '+G.stripes+'/'+G.job.stripes;
+ if($('#rq-e')){let e=0;for(let j=0;j<edge.length;j++)if(edge[j]&&st[j]&&st[j]!==255)e++;$('#rq-e').textContent='Edges '+Math.round(e/edgeTotal*100)+'% (trimmer)';}
+ if($('#rq-l'))$('#rq-l').textContent='Leaves left '+leafLeft;
+ if($('#rq-b'))$('#rq-b').classList.toggle('ok',!!SV.bagger);
+ $('#b-finish').hidden=cov<90;}
+const mctx=$('#mini').getContext('2d');
+function mini(){const W=236,s=Math.min(W/J.w,W/J.h)*.92,ox=(W-J.w*s)/2,oz=(W-J.h*s)/2;mctx.clearRect(0,0,W,W);mctx.drawImage(gcv,ox,oz,J.w*s,J.h*s);
+ for(const o of obs){if(o.k==='rock'&&!o.hit)continue;mctx.fillStyle={tree:'#1f4d22',bale:'#e2c25a',bed:o.hit?'#6b4a2f':'#e5482d',gnome:o.hit?'#666':'#e5482d',rock:'#9aa',bunker:'#e8d49c',green:'#86d860',bench:'#8a5a32',lamp:'#222',fountain:'#7fc3e8',shrub:'#2e6b33',statue:'#ddd'}[o.k];mctx.beginPath();mctx.arc(ox+(o.x-x0)*s,oz+(o.z-z0)*s,Math.max(3,o.r*s),0,7);mctx.fill();}
+ if(bin){mctx.fillStyle='#7a4b2a';mctx.fillRect(ox+(bin.x-x0)*s-6,oz+(bin.z-z0)*s-6,12,12);}
+ const arrow=(x,z,h,c)=>{mctx.save();mctx.translate(ox+(x-x0)*s,oz+(z-z0)*s);mctx.rotate(-h+Math.PI);mctx.fillStyle=c;mctx.strokeStyle='#000';mctx.lineWidth=2;mctx.beginPath();mctx.moveTo(0,-10);mctx.lineTo(7,8);mctx.lineTo(-7,8);mctx.closePath();mctx.fill();mctx.stroke();mctx.restore();};
+ arrow(G.x,G.z,G.h,'#ffc21a');if(G.foot)arrow(G.fx,G.fz,G.fh,'#9fd3ff');}
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uT.value+=dt;musicTick();
+ for(let i=MIX.length-1;i>=0;i--){let p=MIX[i].h,on=false;while(p){if(p===S){on=true;break;}p=p.parent;}if(!on){MIX.splice(i,1);continue;}if(MIX[i].h.visible)MIX[i].mx.update(dt);}
+ if(state==='play')step(dt);
+ else if(state==='phone'){if(drag===null)mower.rotation.y+=dt*.3;const port=innerWidth<=700,mz=z0+J.h+6;cam.fov=port?60:50;cam.updateProjectionMatrix();
+  if(port){cam.position.set(0,3.2,mz+5.8);cam.lookAt(0,-1.4,mz);}else{cam.position.set(2.4,2.5,mz+6.2);cam.lookAt(2.4,.5,mz);}}
+ else if(state==='title'){orbit+=dt*.15;const pz=z0+J.h+6,port=innerWidth<=700;cam.fov=port?62:48;cam.updateProjectionMatrix();cam.position.set(Math.sin(orbit)*2.2,port?3.2:2.3,pz+(port?8.8:6.4));cam.lookAt(Math.sin(orbit)*.8,port?.3:1.05,pz-2);}
+ for(let i=0;i<NP;i++){if(pLife[i]<=0)continue;pLife[i]-=dt;const j=i*3;pVel[j+1]-=pGrav[i]*dt;pPos[j]+=pVel[j]*dt;pPos[j+1]+=pVel[j+1]*dt;pPos[j+2]+=pVel[j+2]*dt;if(pPos[j+1]<.02||pLife[i]<=0){pPos[j+1]=-50;pLife[i]=0;}}
+ pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true;
+ if(flag)flag.rotation.y=Math.sin(uT.value*3)*.35;
+ R.render(S,cam);requestAnimationFrame(frame);}
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=state==='play'&&view==='fp'?72:w<h?66:55;cam.updateProjectionMatrix();joyHome();}
+addEventListener('resize',resize);
+loadWorld(HOME,true);buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();G={x:0,z:0,h:0,v:0};resize();requestAnimationFrame(frame);
+if(!fontsOk)FONTS.then(()=>{if(state==='title'||state==='phone'){loadWorld(HOME,true);buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();}}).catch(()=>{});
+// Offline play on the web: cache the game after the first visit (not inside native app shells)
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.__game={get state(){return state},get G(){return G},get SV(){return SV},get cov(){return total?cutN/total*100:0},finish,openShed,openPhone,startJob,keys};
+}
+</script>
+</body>
+</html>
