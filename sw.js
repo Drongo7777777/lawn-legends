@@ -1,6 +1,6 @@
 // Lawn Legends service worker: cache-first, so the game runs offline after the first visit.
 // Bump VERSION on every release so players get the new files.
-const VERSION='ll-v6';
+const VERSION='ll-v7';
 const SHELL=['./','index.html','manifest.webmanifest','vendor/three.min.js','vendor/GLTFLoader.js','vendor/SkeletonUtils.js',
  'assets/fonts/lilita-one-latin-400-normal.woff2','assets/fonts/rubik-latin-400-normal.woff2','assets/fonts/rubik-latin-500-normal.woff2',
  'assets/fonts/rubik-latin-700-normal.woff2','assets/fonts/rubik-latin-900-normal.woff2','icons/icon-192.png','icons/icon-512.png'];

@@ -92,6 +92,10 @@ p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:13px}
 .news{display:grid;gap:4px;background:rgba(63,174,73,.14);border:1px solid rgba(63,174,73,.45);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:13px}
 .anrow{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
 .antab{display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:4px 8px;font-size:13px;margin-top:6px}.antab b{color:var(--mut);font-size:12px}
+.setup{max-width:640px}@media(min-width:1000px){.setup{transform:translateX(-22%)}}.setup h3{margin-top:14px}.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
+.av{display:grid;text-align:left;background:rgba(223,230,228,.08);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;font-weight:700;font-size:14px}.av.on{border-color:var(--y);background:rgba(255,194,26,.14)}
+#su-co{width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:#0e1d18;color:#fff;padding:10px 12px;font-size:16px}
+.mw.lock{opacity:.5}
 .barbox{display:grid;gap:4px;background:rgba(224,167,42,.12);border:1px solid rgba(224,167,42,.4);border-radius:14px;padding:10px 12px;margin:12px 0}.barbox .row{margin-top:4px}
 .rq{font-size:12px;font-weight:700;background:rgba(223,230,228,.1);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .rq.hot{background:rgba(255,194,26,.18);color:var(--y)}
@@ -308,6 +312,17 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
   </div>
 </section>
 
+<section class="screen" id="s-setup">
+  <div class="card setup">
+    <div class="brand"><span class="badge">LAWN LEGENDS</span> New company</div>
+    <h2>Start your lawn company</h2>
+    <h3>1. Your look</h3><div class="avs" id="su-av"></div>
+    <h3>2. Company name</h3><input id="su-co" maxlength="28" autocomplete="off">
+    <h3>3. Your first mower</h3><p class="small mut">Starting budget <b>$1,200</b>. Whatever you don't spend stays in the bank for parts, gas and flyers. Bigger mowers come later.</p><div id="su-mw"></div>
+    <div class="row"><button class="btn ghost" id="su-back">Back</button></div>
+  </div>
+</section>
+
 <section class="screen" id="s-help">
   <div class="card help">
     <div class="brand"><span class="badge">LAWN LEGENDS</span> How to play</div>
@@ -338,7 +353,9 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
       <li><b>Patterns</b> (golf, estates, some parks) pay 20% more. Lengthwise: drive along the long side. Diagonal: at 45°. Checkerboard: mow everything twice, along and across. The goal pill says "on line" when your heading is right</li>
       <li><b>Thick clover</b> (darker, taller patches with dandelions): slow to half speed or it tears instead of cutting</li>
       <li><b>Evening jobs</b> pay 20% more but need <b>Work lights</b> from the Garage. Upgrades there also include an engine tune-up and a comfort seat</li>
-      <li><b>Business</b> tab: hire a helper to run a spare mower every night, buy flyers, yard signs or a radio ad, and keep regular clients who book you weekly</li>
+      <li><b>Business</b> tab: your HQ (how many mowers and staff fit), job applicants with 1–3 stars and a daily wage, staff who mow overnight on your spare mowers and get better with every lawn, flyers / yard signs / radio ads, and regular clients</li>
+      <li><b>Garage</b>: buy mowers while you have a free bay, sell the ones you no longer need for half price</li>
+      <li>Trees: brush past them at an angle and the mower glides around the trunk. The thin ring right at the trunk is trimmer work</li>
       <li><b>Geese</b> run from a loud mower. You can't hurt them</li>
       <li>Between jobs the phone has <b>Jobs</b>, <b>Parts Shop</b>, <b>Garage</b> (mowers, paint) and <b>Profile</b></li>
     </ul>
@@ -423,10 +440,10 @@ const PRODUCTS=[
 const P={};PRODUCTS.forEach(([pn,t,name,spec,price])=>P[pn]={pn,t,name,spec,price,kind:t==='belt'?'belt':'blades'});
 // fits per mower; stats are game stats by deck size
 const MOWERS=[
- {id:'tb42',brand:'Bramblewood',model:'B42',deck:42,price:650,belt:['BW-965'],blades:['UB-42'],st:{L:1.55,W:.9,rw:.34,fw:.23,hood:'box'}},
- {id:'cr42',brand:'Stonebrook',model:'S42',deck:42,price:650,belt:['SB-954'],blades:['SB-138','MX-42M'],st:{L:1.7,W:.92,rw:.35,fw:.24,hood:'wedge'}},
- {id:'cc42',brand:'Thistlebrook',model:'T42',deck:42,price:750,belt:['TB-5021'],blades:['TB-616','UB-42'],st:{L:1.7,W:.95,rw:.36,fw:.24,hood:'box',fender:true}},
- {id:'jd42',brand:'Meadowline',model:'M42',deck:42,price:0,belt:['ML-104'],blades:['ML-G42'],st:{L:1.75,W:.96,rw:.37,fw:.25,hood:'round'},model3d:{f:'mower-meadowline',s:1.92,ry:Math.PI/2,head:[0,1.74,-.5],hero:[0,.3,-.28]},note:'Used, from a garage sale'},
+ {id:'tb42',brand:'Bramblewood',model:'B42',deck:42,price:650,note:'New, entry level',belt:['BW-965'],blades:['UB-42'],st:{L:1.55,W:.9,rw:.34,fw:.23,hood:'box'}},
+ {id:'cr42',brand:'Stonebrook',model:'S42',deck:42,price:700,note:'New, takes mulching blades',belt:['SB-954'],blades:['SB-138','MX-42M'],st:{L:1.7,W:.92,rw:.35,fw:.24,hood:'wedge'}},
+ {id:'cc42',brand:'Thistlebrook',model:'T42',deck:42,price:800,note:'New, sturdy fenders',belt:['TB-5021'],blades:['TB-616','UB-42'],st:{L:1.7,W:.95,rw:.36,fw:.24,hood:'box',fender:true}},
+ {id:'jd42',brand:'Meadowline',model:'M42',deck:42,price:450,belt:['ML-104'],blades:['ML-G42'],st:{L:1.75,W:.96,rw:.37,fw:.25,hood:'round'},model3d:{f:'mower-meadowline',s:1.92,ry:Math.PI/2,head:[0,1.74,-.5],hero:[0,.3,-.28]},note:'Used, from a garage sale'},
  {id:'hq46',brand:'Oakhaven',model:'OH46',deck:46,price:1600,belt:['OH-4614'],blades:['OH-4638'],st:{L:1.82,W:1,rw:.38,fw:.25,hood:'round',fender:true}},
  {id:'cc54',brand:'Grassmere',model:'GX54',deck:54,price:2400,belt:['GM-5425'],blades:['GM-677','GM-HL54','GM-G54'],st:{L:2.0,W:1.1,rw:.44,fw:.27,hood:'box',fender:true},model3d:{f:'mower-grassmere',s:1.85,ry:-.768,head:[0,1.72,-.45],hero:[0,.3,-.25]}},
  {id:'hqv5',brand:'Stridewell',model:'SV54 stand-on',deck:54,price:4200,belt:['SW-5211'],blades:['HL-54'],st:{L:2.0,W:1.2,rw:.45,fw:.28,hood:'box'},ztr:true,stand:true,model3d:{f:'mower-stridewell',s:1.8,ry:-2.513,head:[0,1.92,-.48],hero:[0,.22,-.5]}},
@@ -473,16 +490,18 @@ const TIERS=[{t:'yard',rep:0,n:'Neighbors'},{t:'farm',rep:6,n:'Farm fields'},{t:
 
 // ---------- save ----------
 const ls={get(k,d){try{const v=localStorage.getItem('lawnleg-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lawnleg-'+k,JSON.stringify(v))}catch(e){}}};
-const fresh=()=>({v:3,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:72,sharp:78,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,ach:{},cleanRun:0,reg:[],crew:[],mkt:{},upg:{},news:[],offers:null,offDay:0,earned:0});
+const START_BUDGET=1200;
+const fresh=(o={})=>({v:3,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:72,sharp:78,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,ach:{},cleanRun:0,hq:0,reg:[],crew:[],mkt:{},upg:{},news:[],offers:null,offDay:0,earned:0,...startWith(o)});
+function startWith(o){if(!o.mid)return {};const m=MW_[o.mid],used=o.mid==='jd42';return {cash:START_BUDGET-m.price,owned:[o.mid],active:o.mid,avatar:o.avatar||'hero',company:o.company||'',cond:{[o.mid]:{belt:used?72:100,sharp:used?78:100,hours:used?312:0,beltPn:m.belt[0],bladePn:m.blades[0]}}};}
 // Player profiles: each tester has a name and a separate career on this device.
 let PLAYERS=ls.get('players',null),CUR=ls.get('cur',null);
 if(!PLAYERS){PLAYERS=[];const old=ls.get('career',null);if(old&&old.v===3){PLAYERS.push({id:'p1',name:'Player 1'});ls.set('career:p1',old);CUR='p1';}ls.set('players',PLAYERS);ls.set('cur',CUR);}
 const cleanName=n=>String(n||'').replace(/[<>&"']/g,'').trim().slice(0,18);
 function curPlayer(){return PLAYERS.find(p=>p.id===CUR)||null;}
-const coName=()=>{const p=curPlayer();return p?p.name+'’s Lawn Co.':'Your Lawn Co.';};
+const coName=()=>{if(SV&&SV.company)return SV.company;const p=curPlayer();return p?p.name+'’s Lawn Co.':'Your Lawn Co.';};
 function addPlayer(name){name=cleanName(name);if(!name)return null;let p=PLAYERS.find(q=>q.name.toLowerCase()===name.toLowerCase());
  if(!p){p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),name};PLAYERS.push(p);ls.set('players',PLAYERS);track('player_created',{player:p.id,players_on_device:PLAYERS.length});}return p;}
-function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};if(!v.ach)v.ach={};if(!v.cleanRun)v.cleanRun=0;for(const k of['reg','crew','news'])if(!v[k])v[k]=[];for(const k of['mkt','upg'])if(!v[k])v[k]={};}return v;}
+function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};if(!v.ach)v.ach={};if(!v.cleanRun)v.cleanRun=0;for(const k of['reg','crew','news'])if(!v[k])v[k]=[];for(const k of['mkt','upg'])if(!v[k])v[k]={};if(v.hq===undefined)v.hq=0;v.crew.forEach((c,i)=>{if(!c.skill){c.skill=1;c.wage=40;c.jobs=0;}if(!c.id)c.id='c'+i+Date.now().toString(36);});}return v;}
 let SV=loadCareer();
 const save=()=>{if(CUR)ls.set('career:'+CUR,SV);};
 function cond(id){if(!SV.cond[id])SV.cond[id]={belt:100,sharp:100,hours:0};const c=SV.cond[id],m=MW_[id];if(!c.beltPn)c.beltPn=m.belt[0];if(!c.bladePn)c.bladePn=m.blades[0];return c;}
@@ -519,12 +538,25 @@ function genOffers(){const r=mkRng(SV.day*7919+SV.rep*31+13),ti=tierIx(),out=[],
  while(out.length<n){const k=Math.max(0,ti-Math.floor(r()*Math.min(ti+1,mk_.radio?2:3)));const j=makeJob(TIERS[k].t,r);if(mk_.signs)j.pay=Math.round(j.pay*1.05/5)*5;out.push(j);}
  SV.offers=out;SV.offDay=SV.day;save();}
 // Overnight: the crew works, regular clients check you showed up
-const CREW_NAMES=['Jake','Priya','Luis','Morgan'];
+const CREW_NAMES=['Jake','Priya','Luis','Morgan','Dana','Theo','Rosa','Kenji','Ava','Malik','Nora','Sam'];
+const HQS=[{n:'Home garage',bays:2,staff:1,price:0,d:'Room for 2 mowers and 1 helper'},{n:'Rented yard',bays:3,staff:2,price:1500,d:'3 mower bays, 2 staff'},{n:'Workshop',bays:5,staff:4,price:4000,d:'5 mower bays, 4 staff'}];
+const HQ=()=>HQS[SV.hq||0];
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const sellPrice=m=>Math.round(m.price*.5/5)*5;
+// Job applicants change every day; better ones show up as your reputation grows
+function applicants(){const r=mkRng(SV.day*31+7),ti=tierIx(),out=[],taken=new Set(SV.crew.map(c=>c.name));
+ for(let i=0;i<3;i++){let n=pick(CREW_NAMES,r),g=0;while(taken.has(n)&&g++<20)n=pick(CREW_NAMES,r);taken.add(n);const x=r()+ti*.06,sk=x<.55?1:x<.9?2:3;out.push({name:n,skill:sk,wage:[0,45,70,100][sk]+Math.round(r()*10)});}return out;}
+function freeMowers(except){return SV.owned.filter(id=>id!==SV.active&&!SV.crew.some(c=>c!==except&&c.mid===id));}
 function crewMowers(){return SV.owned.filter(id=>id!==SV.active&&!SV.crew.some(c=>c.mid===id&&c!==null));}
 function newDay(){const news=[];const ti=tierIx(),T=THEMES[TIERS[Math.max(0,ti-1)].t];
- for(const c of SV.crew){if(!SV.owned.includes(c.mid)||c.mid===SV.active){news.push(`${c.name} had no mower today (yours is in use).`);continue;}
-  const cd=cond(c.mid);if(cd.belt<12||cd.sharp<12){news.push(`${c.name} could not work: the ${mname(MW_[c.mid])} needs ${cd.belt<12?'a belt':'blades'}.`);continue;}
-  const pay=Math.round((T.pay[0]+T.pay[1])/2*.55*(.8+Math.random()*.4));cd.belt=Math.max(0,cd.belt-(12+Math.random()*10));cd.sharp=Math.max(0,cd.sharp-(12+Math.random()*10));cd.hours+=1.2;SV.cash+=pay;SV.earned+=pay;news.push(`${c.name} mowed a lawn (${T.label}): +${money(pay)} after their share.`);track('crew_income',{pay});}
+ for(const c of SV.crew){SV.cash-=c.wage;
+  if(!c.mid||!SV.owned.includes(c.mid)||c.mid===SV.active){c.mid=null;news.push(`${c.name} had no mower to work with (wage −${money(c.wage)}). Assign one in Business.`);continue;}
+  const cd=cond(c.mid);if(cd.belt<12||cd.sharp<12){news.push(`${c.name} could not work: the ${mname(MW_[c.mid])} needs ${cd.belt<12?'a belt':'blades'} (wage −${money(c.wage)}).`);continue;}
+  const pay=Math.round((T.pay[0]+T.pay[1])/2*(.5+.12*c.skill)*(.85+Math.random()*.3)),wear=22-c.skill*5;
+  cd.belt=Math.max(0,cd.belt-wear*(.7+Math.random()*.6));cd.sharp=Math.max(0,cd.sharp-wear*(.7+Math.random()*.6));cd.hours+=1.2;SV.cash+=pay;SV.earned+=pay;c.jobs++;
+  news.push(`${c.name} ${stars(c.skill)} mowed a ${T.label.toLowerCase().replace('front ','')}: +${money(pay)}, wage −${money(c.wage)}.`);track('crew_income',{pay,wage:c.wage,skill:c.skill});
+  if((c.skill===1&&c.jobs>=8)||(c.skill===2&&c.jobs>=20)){c.skill++;c.wage+=20;news.push(`${c.name} got better at the job: now ${stars(c.skill)}, asks ${money(c.wage)} a day.`);}}
+ if(SV.cash<0)news.push('You are in the red. Cheaper staff or more jobs will fix that.');
  SV.reg=SV.reg.filter(g=>{if(SV.day>g.due+1){news.push(`${g.client} hired someone else: you missed the visit.`);track('regular_lost',{});return false;}return true;});
  SV.news=news;track('day_end',{day:SV.day,cash:SV.cash,rep:SV.rep});}
 
@@ -542,12 +574,16 @@ const lam=c=>new THREE.MeshLambertMaterial({color:c});
 // ---------- 3D models (assets/models/*.glb, from Higgsfield) ----------
 const MPATH='assets/models/',MODELS={},MIX=[];
 function loadModel(n){if(!MODELS[n])MODELS[n]=new Promise(res=>{if(!THREE.GLTFLoader)return res(null);try{new THREE.GLTFLoader().load(MPATH+n+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.encoding=THREE.LinearEncoding;if('metalness' in m){m.metalness=0;m.roughness=Math.max(.55,m.roughness||.6);}m.needsUpdate=true;});}});res(g);},undefined,()=>res(null));}catch(e){res(null);}});return MODELS[n];}
-function spawnModel(n,parent,x,y,z,ry,scale=1,upper=false){const h=new THREE.Group();h.position.set(x,y,z);h.rotation.y=ry||0;parent.add(h);
- h.userData.ready=loadModel(n).then(g=>{if(!g||!h.parent)return null;const o=(g.animations.length&&THREE.SkeletonUtils)?THREE.SkeletonUtils.clone(g.scene):g.scene.clone();o.scale.setScalar(scale);h.add(o);
+function spawnModel(n,parent,x,y,z,ry,scale=1,upper=false,clipFrom=null){const h=new THREE.Group();h.position.set(x,y,z);h.rotation.y=ry||0;parent.add(h);
+ h.userData.ready=Promise.all([loadModel(n),clipFrom&&clipFrom!==n?loadModel(clipFrom):null]).then(([g,cg])=>{if(!g||!h.parent)return null;if(cg&&cg.animations.length)g={scene:g.scene,animations:cg.animations};const o=(g.animations.length&&THREE.SkeletonUtils)?THREE.SkeletonUtils.clone(g.scene):g.scene.clone();o.scale.setScalar(scale);h.add(o);
   if(g.animations.length){const mx=new THREE.AnimationMixer(o);let clip=g.animations[0];
    if(upper){clip=clip.clone();clip.tracks=clip.tracks.filter(t=>!/(UpLeg|Leg|Foot|Toe|Hips)\./.test(t.name));} // stand-on: keep the seated arms, standing legs
    mx.clipAction(clip).play();mx.update(Math.random()*3);MIX.push({mx,h});}return o;});return h;}
 const CLIENT_MODEL={yard:['kowalski','neighbor-woman','neighbor-dad'],farm:['hank'],park:['park-manager'],estate:['ashford'],golf:['dale'],stadium:['park-manager']};
+const AVATARS=[['hero','Cap and work shirt'],['neighbor-woman','Ponytail and jacket'],['neighbor-dad','Young and sporty'],['parts-runner','Coveralls'],['rival','Polo and cap'],['hank','Overalls']];
+const AVATAR=()=>SV&&SV.avatar||'hero';
+// Nobody meets their own double: a client or the van driver who shares the player's look is swapped
+const notMe=m=>m!==AVATAR()?m:['kowalski','neighbor-dad','neighbor-woman','hank','dale'].find(x=>x!==AVATAR());
 const BY_NAME={'Mrs. Kowalski':'kowalski','Jess':'neighbor-woman','Mike':'neighbor-dad','Big Hank':'hank','Denise, Parks Dept.':'park-manager','Lady Ashford':'ashford','Dale, head greenskeeper':'dale','Stadium grounds crew':'park-manager'};
 const CAST=[['kowalski','Mrs. Kowalski','neighbor'],['neighbor-woman','Jess','neighbor'],['neighbor-dad','Mike','neighbor'],['hank','Big Hank','farmer'],['park-manager','Denise','parks dept.'],['ashford','Lady Ashford','estate owner'],['dale','Dale','greenskeeper'],['parts-runner','Tasha','Parts Runner'],['rival','Marcus','Turf Kings']];
 function nameTag(t1,t2){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='rgba(0,40,31,.88)';c.beginPath();c.moveTo(24,8);c.arcTo(504,8,504,120,22);c.arcTo(504,120,8,120,22);c.arcTo(8,120,8,8,22);c.arcTo(8,8,504,8,22);c.fill();
@@ -628,9 +664,9 @@ function buildMower(m,paint){
  const proc=mower.children.slice(),tok=(buildMower.tok=(buildMower.tok||0)+1);
  const M3=m.model3d;
  if(m.stand){dr.children.slice(0,2).forEach(l=>{l.rotation.x=0;l.position.set(l.position.x,.4,0);});dr.children.slice(3,5).forEach(a=>{a.rotation.x=-.6;});dr.position.set(0,.25,-L*.48);mower.userData.head.set(0,1.95,-L*.48);
-  const hp=M3&&M3.hero?M3.hero:[0,.25,-L*.48];const hero=spawnModel('hero',mower,hp[0],hp[1],hp[2],0,1,true);hero.visible=false;
+  const hp=M3&&M3.hero?M3.hero:[0,.25,-L*.48];const hero=spawnModel(AVATAR(),mower,hp[0],hp[1],hp[2],0,1,true,'hero');hero.visible=false;
   hero.userData.ready.then(o=>{if(!o||tok!==buildMower.tok)return;const wasVis=dr.visible;dr.visible=false;hero.visible=wasVis;mower.userData.driver=hero;});}
- else{const hp=M3&&M3.hero?M3.hero:[0,by-.2,-.42];const hero=spawnModel('hero',mower,hp[0],hp[1],hp[2],0);hero.visible=false;
+ else{const hp=M3&&M3.hero?M3.hero:[0,by-.2,-.42];const hero=spawnModel(AVATAR(),mower,hp[0],hp[1],hp[2],0,1,false,'hero');hero.visible=false;
   hero.userData.ready.then(o=>{if(!o||tok!==buildMower.tok)return;const wasVis=dr.visible;dr.visible=false;hero.visible=wasVis;mower.userData.driver=hero;});}
  if(M3){const mm=spawnModel(M3.f,mower,0,0,.05,M3.ry,M3.s);mm.userData.ready.then(o=>{if(!o||tok!==buildMower.tok)return;proc.forEach(c=>{if(c!==dr&&!c.userData.keep)c.visible=false;});wheels=[];swheel=null;mower.userData.head.set(...M3.head);});}}
 
@@ -645,7 +681,7 @@ const cClip=new THREE.Color('#8fd14f'),cClip2=new THREE.Color('#c9b55a'),cSpark=
 // ---------- world ----------
 const zeroM=new THREE.Matrix4().makeScale(0,0,0);
 let edge=new Uint8Array(1),edgeTotal=0,leaves=null,leafCell=null,leafTotal=0,leafLeft=0,logoMask=null,bin=null,van=null,vanDriver=null,vanA,vanB,vanC,footFig=null;
-let thick=new Uint8Array(1),dirm=new Uint8Array(1),thickHit=0,missSpots=[],missMarks=[],missT=0,rainPts=null,rainAudio=null,geese=[],gooseHonk=0,fadeTrees=[],world=null,J=null,x0,z0,nx,nz,C=.35,st,hs,tufts,tx,tz,tr,inst,total,gcv,gx,gtex,obs=[],flag=null,fountain=null,clientFig=null;
+let castPos={},thick=new Uint8Array(1),dirm=new Uint8Array(1),thickHit=0,missSpots=[],missMarks=[],missT=0,rainPts=null,rainAudio=null,geese=[],gooseHonk=0,fadeTrees=[],world=null,J=null,x0,z0,nx,nz,C=.35,st,hs,tufts,tx,tz,tr,inst,total,gcv,gx,gtex,obs=[],flag=null,fountain=null,clientFig=null;
 const PPM=20,cLight=new THREE.Color('#ffffff'),cDark=new THREE.Color('#9fbb86'),cRag=new THREE.Color('#e6cf8e');
 function disposeWorld(){if(!world)return;world.traverse(o=>{if(o.geometry&&o.geometry!==tuftGeo)o.geometry.dispose();if(o.material&&o.material!==tuftMat){if(o.material.map)o.material.map.dispose();o.material.dispose();}});S.remove(world);}
 function tree(x,z,s,pine){const before=world.children.length;mk(new THREE.CylinderGeometry(.12*s,.18*s,1.3*s,6),ph('#6b4a2f'),x,.65*s,z);
@@ -760,7 +796,7 @@ function loadWorld(job,home){
  if(job.theme!=='park'&&job.theme!=='golf'&&job.theme!=='stadium'){const pk=new THREE.InstancedMesh(new THREE.BoxGeometry(.1,.85,.1),fm,posts.length),d=new THREE.Object3D();posts.forEach(([a,b],j)=>{d.position.set(a,.42,b);d.updateMatrix();pk.setMatrixAt(j,d.matrix);});pk.castShadow=true;world.add(pk);
   for(const yy of[.3,.65]){mk(new THREE.BoxGeometry(fw,.07,.05),fm,0,yy,z0-m);mk(new THREE.BoxGeometry(fw,.07,.05),fm,0,yy,z0+h+m);mk(new THREE.BoxGeometry(.05,.07,fh),fm,x0-m,yy,0);mk(new THREE.BoxGeometry(.05,.07,fh),fm,x0+w+m,yy,0);}}
  else{const pm=lam('#d8cfba');for(const [a,b,c,d] of [[0,z0-m,fw,1.2],[0,z0+h+m,fw,1.2],[x0-m,0,1.2,fh],[x0+w+m,0,1.2,fh]])mk(new THREE.PlaneGeometry(c,d),pm,a,.02,b,null,false).rotation.x=-Math.PI/2;}
- if(home){const pz=z0+h+6;CAST.forEach(([f,n,r],i)=>{const a=(i-(CAST.length-1)/2)*.27,hx=Math.sin(a)*5.2,hz=pz-Math.cos(a)*3.6;const ch=spawnModel(f,world,hx,0,hz,-a*.6);
+ if(home){const pz=z0+h+6,cast=state==='setup'?[]:CAST.filter(c=>c[0]!==AVATAR());castPos={};cast.forEach(([f,n,r],i)=>{const a=(i-(cast.length-1)/2)*.27,hx=Math.sin(a)*5.2,hz=pz-Math.cos(a)*3.6;castPos[f]=new THREE.Vector3(hx,0,hz);const ch=spawnModel(f,world,hx,0,hz,-a*.6);
    ch.userData.ready.then(o=>{if(!o)return;const t=nameTag(n,r);t.position.set(0,2.05,0);ch.add(t);});});}
  if(home){const pad=mk(new THREE.CylinderGeometry(2.6,2.6,.08,40),lam('#cfd8d5'),0,.04,z0+h+6,null,false);pad.receiveShadow=true;mk(new THREE.CylinderGeometry(2.75,2.75,.05,40),lam(BRAND),0,.025,z0+h+6,null,false).receiveShadow=true;signBoard(3.6,z0+h+3.9).rotation.y=-.3;photoBoard(9.2,z0+h-3.2,-.38,BANNER_AT.home);fenceBanner(0,z0-3.42,0,'legends',3.8,3.42,2.95);}
  const th=job.theme;
@@ -772,8 +808,8 @@ function loadWorld(job,home){
  for(let k=0;k<46;k++){const a=rnd()*6.28,rr=Math.max(w,h)/2+5+rnd()*22,x=Math.cos(a)*rr,z=Math.sin(a)*rr;if(z<z0-2&&Math.abs(x)<16)continue;if(home&&z>z0+h+1&&z<z0+h+11&&Math.abs(x)<8)continue;tree(x,z,.9+rnd()*.7,th==='golf'||th==='estate'||rnd()>.7);}
  // client waiting outside the lawn
  clientFig=null;if(!home&&!job.tut&&!job.practice){const cr=mkRng(job.seed+5),list=CLIENT_MODEL[job.theme]||['kowalski'],cm=BY_NAME[job.client]||pick(list,cr);
-  clientFig=spawnModel(cm,world,x0+w*.3,0,z0-2.4,0);
-  if(job.rival){const rv=spawnModel('rival',world,x0+w*.3+1.6,0,z0-2.9,-.4);}}
+  clientFig=spawnModel(notMe(cm),world,x0+w*.3,0,z0-2.4,0);
+  if(job.rival){const rv=spawnModel(notMe('rival'),world,x0+w*.3+1.6,0,z0-2.9,-.4);}}
  nx=Math.ceil(w/C);nz=Math.ceil(h/C);st=new Uint8Array(nx*nz);hs=new Uint8Array(nx*nz);inst=new Int32Array(nx*nz).fill(-1);total=0;
  const PADS={tree:.25,bale:.15,bed:.1,gnome:.05,bunker:0,green:0,bench:.1,lamp:.1,fountain:.1,shrub:.15,statue:.15};
  const blocked=(x,z)=>obs.some(o=>PADS[o.k]!==undefined&&(x-o.x)**2+(z-o.z)**2<(o.r+PADS[o.k])**2);
@@ -794,7 +830,7 @@ function loadWorld(job,home){
  edge=new Uint8Array(nx*nz);edgeTotal=0;
  if(!home){const EP={tree:.25,bale:.15,bed:.1,gnome:.05,bunker:0,green:0,bench:.1,lamp:.1,fountain:.1,shrub:.15,statue:.15};
   for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(st[j]===255)continue;const cx=x0+(ix+.5)*C,cz=z0+(iz+.5)*C;
-   let e=false;for(const o of obs){if(EP[o.k]===undefined)continue;if(Math.hypot(cx-o.x,cz-o.z)-(o.r+EP[o.k])<.5){e=true;break;}}
+   let e=false;for(const o of obs){if(EP[o.k]===undefined)continue;if(Math.hypot(cx-o.x,cz-o.z)-(o.r+EP[o.k])<.3){e=true;break;}}
    if(e){edge[j]=1;edgeTotal++;}}}
  leafTotal=0;leafLeft=0;leafCell=null;leaves=null;
  if(!home&&job.season===2){const n=Math.min(1400,Math.round(w*h*1.1)),lg=new THREE.PlaneGeometry(.24,.17);lg.rotateX(-Math.PI/2);
@@ -817,8 +853,8 @@ function loadWorld(job,home){
   van.rotation.y=-Math.PI/2;van.visible=false;world.add(van);
   vanA=new THREE.Vector3(x0+w+30,0,z0+h+5.2);vanB=new THREE.Vector3(x0+w+2.5,0,z0+h+5.2);vanC=new THREE.Vector3(x0-30,0,z0+h+5.2);
   mk(new THREE.PlaneGeometry(90,4),lam('#555a5c'),0,.016,z0+h+5.2,null,false).rotation.x=-Math.PI/2;
-  vanDriver=spawnModel('parts-runner',world,x0+w+1.2,0,z0+h+3.3,Math.PI);vanDriver.visible=false;
-  footFig=person(BRAND,'#c2b08a',BRAND,'#8d5a3b');const sh=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.4,6),ph('#e5482d'));sh.position.set(.25,.75,.35);sh.rotation.x=.9;footFig.add(sh);footFig.visible=false;world.add(footFig);
+  vanDriver=spawnModel(notMe('parts-runner'),world,x0+w+1.2,0,z0+h+3.3,Math.PI);vanDriver.visible=false;
+  footFig=new THREE.Group();{const f_=person(BRAND,'#c2b08a',BRAND,'#8d5a3b');footFig.add(f_);const av=spawnModel(AVATAR(),footFig,0,0,0,0);av.userData.ready.then(o=>{if(o)f_.visible=false;});}const sh=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.4,6),ph('#e5482d'));sh.position.set(.25,.75,.35);sh.rotation.x=.9;footFig.add(sh);footFig.visible=false;world.add(footFig);
   spawnGeese(job);
   for(let i=0;i<6;i++){const g=new THREE.Group(),y=new THREE.MeshBasicMaterial({color:'#ffc21a'});const cone=mk(new THREE.ConeGeometry(.28,.6,12),y,0,1.6,0,g,false);cone.rotation.x=Math.PI;
    const ring=mk(new THREE.TorusGeometry(.75,.06,6,28),new THREE.MeshBasicMaterial({color:'#ffc21a',transparent:true,opacity:.85}),0,.12,0,g,false);ring.rotation.x=Math.PI/2;g.visible=false;world.add(g);missMarks.push(g);}
@@ -885,12 +921,15 @@ function renderPhone(){checkAch();save();const ti=tierIx(),nt=TIERS[ti+1],se=SEA
   <h3 style="margin-top:14px">Accessories</h3><div class="mw"><span><b>Rear bagger</b><small>Collects clippings and fall leaves. Empty it at the compost bin.</small></span>${SV.bagger?'<span class="own" style="color:var(--y)">Installed</span>':`<button class="btn sm" data-bag="1" ${SV.cash<180?'disabled':''}>${money(180)}</button>`}</div>
   <h3 style="margin-top:14px">Upgrades for this mower</h3>${UPGS.map(([k,n,pr,d])=>`<div class="mw"><span><b>${n}</b><small>${d}</small></span>${UPG()[k]?'<span class="own" style="color:var(--y)">Installed</span>':`<button class="btn sm" data-upg="${k}" ${SV.cash<pr?'disabled':''}>${money(pr)}</button>`}</div>`).join('')}
   <h3 style="margin-top:14px">Paint</h3><div class="paint">${PAINTS.map(([n,cc])=>`<button class="sw${cc===paintOf(m.id)?' on':''}" style="background:${cc}" data-paint="${cc}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
-  <h3 style="margin-top:14px">Mowers</h3>${MOWERS.map(x=>{const own=SV.owned.includes(x.id);return `<div class="mw"><span><b>${mname(x)}</b><small>${x.deck}" deck · ${x.deck===54?'wide and steady':x.deck===46?'all-rounder':'quick and nimble'}</small></span>${x.id===SV.active?'<span class="own" style="color:var(--y)">Driving</span>':own?`<button class="btn ghost sm" data-use="${x.id}">Use</button>`:`<button class="btn sm" data-bm="${x.id}" ${SV.cash<x.price?'disabled':''}>${money(x.price)}</button>`}</div>`}).join('')}
+  <h3 style="margin-top:14px">Mowers <span class="small mut">· bays ${SV.owned.length}/${HQ().bays}</span></h3>${MOWERS.map(x=>{const own=SV.owned.includes(x.id),st_=SV.crew.find(c=>c.mid===x.id),full=SV.owned.length>=HQ().bays;return `<div class="mw"><span><b>${mname(x)}</b><small>${x.deck}" deck · ${x.deck===54?'wide and steady':x.deck===46?'all-rounder':'quick and nimble'}${st_?' · '+st_.name+' drives it':''}</small></span>${x.id===SV.active?'<span class="own" style="color:var(--y)">Driving</span>':own?`<span class="side"><button class="btn ghost sm" data-use="${x.id}">Use</button><button class="btn ghost sm" data-sell="${x.id}">Sell ${money(sellPrice(x))}</button></span>`:`<button class="btn sm" data-bm="${x.id}" ${SV.cash<x.price||full?'disabled':''}>${full?'No free bay':money(x.price)}</button>`}</div>`}).join('')}
   <p class="small mut">Game stats depend on deck size only. Drag the scene to spin the mower.</p>`;}
- if(tab==='biz'){const free=SV.owned.filter(id=>id!==SV.active&&!SV.crew.some(c=>c.mid===id)),nextName=CREW_NAMES.find(n=>!SV.crew.some(c=>c.name===n)),mk_=SV.mkt;
-  B.innerHTML=`<h3 style="margin-top:6px">Your crew</h3><p class="small mut">A helper takes one of your spare mowers and mows a lawn every night. You keep 55% of the pay. Their mower wears out, so keep spares in the shed.</p>
-  ${SV.crew.length?SV.crew.map((c,i)=>{const cd=cond(c.mid);return `<div class="mw"><span><b>${c.name}</b><small>${mname(MW_[c.mid])} · belt ${Math.round(cd.belt)}% · blades ${Math.round(cd.sharp)}%</small></span><span class="side"><button class="btn ghost sm" data-fix="${i}" ${cd.belt>60&&cd.sharp>60?'disabled':''}>Service ${money(60)}</button><button class="btn ghost sm" data-fire="${i}">Let go</button></span></div>`}).join(''):'<p class="small mut">No crew yet.</p>'}
-  ${SV.crew.length<2&&nextName?(free.length?free.map(id=>`<div class="mw"><span><b>Hire ${nextName}</b><small>Runs your ${mname(MW_[id])}</small></span><button class="btn sm" data-hire="${id}" ${SV.cash<250?'disabled':''}>${money(250)}</button></div>`).join(''):'<p class="small mut">To hire, buy a second mower in the Garage. The one you drive stays with you.</p>'):''}
+ if(tab==='biz'){const mk_=SV.mkt;
+  const hq=HQ(),nx_=HQS[(SV.hq||0)+1],wages=SV.crew.reduce((t,c)=>t+c.wage,0),apps=applicants();
+  B.innerHTML=`<div class="news"><b>${hq.n}</b><span>Mowers ${SV.owned.length}/${hq.bays} bays · staff ${SV.crew.length}/${hq.staff} · wages ${money(wages)} a day</span>${nx_?`<div class="row"><button class="btn sm" data-hq="1" ${SV.cash<nx_.price?'disabled':''}>Move to ${nx_.n} · ${money(nx_.price)}</button><span class="small mut">${nx_.d}</span></div>`:''}</div>
+  <h3 style="margin-top:12px">Your staff</h3><p class="small mut">Each helper needs a spare mower and mows one lawn every night. They earn more and break less as they gain stars, and their wage is paid every day.</p>
+  ${SV.crew.length?SV.crew.map((c,i)=>{const cd=c.mid?cond(c.mid):null;return `<div class="mw"><span><b>${c.name} <span style="color:var(--y)">${stars(c.skill)}</span></b><small>${money(c.wage)}/day · ${c.jobs} lawns · ${c.mid?mname(MW_[c.mid])+' (belt '+Math.round(cd.belt)+'%, blades '+Math.round(cd.sharp)+'%)':'<b style="color:var(--r)">no mower</b>'}</small></span><span class="side"><button class="btn ghost sm" data-asg="${i}">${c.mid?'Swap mower':'Give mower'}</button>${c.mid?`<button class="btn ghost sm" data-fix="${i}" ${cd.belt>60&&cd.sharp>60?'disabled':''}>Service ${money(60)}</button>`:''}<button class="btn ghost sm" data-fire="${i}">Let go</button></span></div>`}).join(''):'<p class="small mut">No staff yet.</p>'}
+  <h3 style="margin-top:12px">Job applicants today</h3>${SV.crew.length>=hq.staff?`<p class="small mut">Staff is full for a ${hq.n.toLowerCase()}. Move to a bigger place to hire more.</p>`:apps.map((a,i)=>`<div class="mw"><span><b>${a.name} <span style="color:var(--y)">${stars(a.skill)}</span></b><small>${money(a.wage)} a day · ${['','new to mowing, wears mowers out','solid, steady work','pro: fast, careful, pricey'][a.skill]}</small></span><button class="btn sm" data-hirec="${i}">Hire</button></div>`).join('')}
+  ${!freeMowers().length?'<p class="small mut">Tip: buy a second mower in the Garage first, so a helper has something to drive.</p>':''}
   <h3 style="margin-top:14px">Marketing</h3>
   <div class="mw"><span><b>Flyers</b><small>One extra job offer a day for 3 days${mk_.flyers>=SV.day?` · running until day ${mk_.flyers}`:''}</small></span><button class="btn sm" data-mkt="flyers" ${SV.cash<40?'disabled':''}>${money(40)}</button></div>
   <div class="mw"><span><b>Yard signs</b><small>"Mowed by ${coName()}": every new offer pays 5% more</small></span>${mk_.signs?'<span class="own" style="color:var(--y)">Up</span>':`<button class="btn sm" data-mkt="signs" ${SV.cash<150?'disabled':''}>${money(150)}</button>`}</div>
@@ -925,18 +964,21 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
  if(d.inst){const p=P[d.inst],m=AM();if(!m[p.kind].includes(p.pn)){sfx('bad');t.closest('.item').querySelector('small').textContent=`Doesn't fit the ${mname(m)}. Check the owner's manual.`;return;}
   SV.inv[p.pn]--;const c=cond(m.id);if(p.kind==='belt'){c.belt=100;c.beltPn=p.pn;}else{c.sharp=100;c.bladePn=p.pn;}save();sfx('ding');renderPhone();return;}
  if(d.upg){const u=UPGS.find(x=>x[0]===d.upg);if(SV.cash<u[2])return;SV.cash-=u[2];SV.upg[SV.active]={...UPG(),[u[0]]:1};save();sfx('ding');track('purchase',{kind:'upgrade',item:u[0],price:u[2]});buildMower(AM(),paintOf(SV.active));parkMower();renderPhone();return;}
- if(d.hire){if(SV.cash<250||SV.crew.length>=2)return;const name=CREW_NAMES.find(n=>!SV.crew.some(c=>c.name===n));SV.cash-=250;SV.crew.push({name,mid:d.hire});save();sfx('ding');track('purchase',{kind:'crew',price:250});toast(name+' joins your crew. They start tonight.','good');renderPhone();return;}
+ if(d.hirec!==undefined){if(SV.crew.length>=HQ().staff)return;const a=applicants()[+d.hirec],mid=freeMowers()[0]||null;SV.crew.push({id:'c'+Date.now().toString(36),name:a.name,skill:a.skill,wage:a.wage,jobs:0,mid});save();sfx('ding');track('staff_hired',{skill:a.skill,wage:a.wage});toast(a.name+(mid?' starts tonight on your '+mname(MW_[mid])+'.':' is hired, but needs a mower.'),'good');renderPhone();return;}
+ if(d.asg!==undefined){const c=SV.crew[+d.asg],opts=[...freeMowers(c),null],i=opts.indexOf(c.mid);c.mid=opts[(i+1)%opts.length];save();renderPhone();return;}
+ if(d.hq){const nx_=HQS[(SV.hq||0)+1];if(!nx_||SV.cash<nx_.price)return;SV.cash-=nx_.price;SV.hq=(SV.hq||0)+1;save();sfx('ding');track('purchase',{kind:'hq',item:nx_.n,price:nx_.price});toast('Moved to the '+nx_.n.toLowerCase()+'.','good');renderPhone();return;}
+ if(d.sell){const x=MW_[d.sell];if(x.id===SV.active)return;SV.owned=SV.owned.filter(id=>id!==x.id);SV.crew.forEach(c=>{if(c.mid===x.id)c.mid=null;});SV.cash+=sellPrice(x);save();sfx('ding');track('mower_sold',{item:x.id,price:sellPrice(x)});toast('Sold the '+mname(x)+' for '+money(sellPrice(x))+'.','good');renderPhone();return;}
  if(d.fire!==undefined){const c=SV.crew.splice(+d.fire,1)[0];save();toast(c.name+' left the crew.');renderPhone();return;}
  if(d.fix!==undefined){const c=SV.crew[+d.fix];if(SV.cash<60)return;SV.cash-=60;const cd=cond(c.mid);cd.belt=100;cd.sharp=100;save();sfx('ding');track('purchase',{kind:'crew_service',price:60});renderPhone();return;}
  if(d.mkt){const pr={flyers:40,signs:150,radio:400}[d.mkt];if(SV.cash<pr)return;SV.cash-=pr;if(d.mkt==='flyers')SV.mkt.flyers=Math.max(SV.mkt.flyers||0,SV.day)+3;else SV.mkt[d.mkt]=true;save();sfx('ding');track('purchase',{kind:'marketing',item:d.mkt,price:pr});toast({flyers:'Flyers are out: more offers from tomorrow.',signs:'Yard signs up. New offers pay 5% more.',radio:'Your ad is on the radio.'}[d.mkt],'good');renderPhone();return;}
  if(d.paint){SV.paint[SV.active]=d.paint;save();buildMower(AM(),d.paint);parkMower();renderPhone();return;}
- if(d.use){SV.active=d.use;save();buildMower(AM(),paintOf(d.use));parkMower();renderPhone();return;}
- if(d.bm){const x=MW_[d.bm];if(SV.cash<x.price)return;SV.cash-=x.price;track('purchase',{kind:'mower',item:x.id,price:x.price});SV.owned.push(x.id);SV.active=x.id;cond(x.id);save();sfx('ding');buildMower(x,paintOf(x.id));parkMower();renderPhone();return;}
+ if(d.use){SV.crew.forEach(c=>{if(c.mid===d.use){c.mid=null;toast(c.name+' gave you the mower back and needs another one.');}});SV.active=d.use;save();buildMower(AM(),paintOf(d.use));parkMower();renderPhone();return;}
+ if(d.bm){const x=MW_[d.bm];if(SV.cash<x.price||SV.owned.length>=HQ().bays)return;SV.cash-=x.price;track('purchase',{kind:'mower',item:x.id,price:x.price});SV.owned.push(x.id);SV.active=x.id;cond(x.id);save();sfx('ding');buildMower(x,paintOf(x.id));parkMower();renderPhone();return;}
  if(t.id==='b-mute3'){audioInit();setMute(!muted);renderPhone();return;}
  if(t.id==='b-help3'){openHelp();return;}
  if(t.id==='b-an'){openAn();return;}
  if(t.id==='b-switch'){state='title';renderWho();show('s-title');return;}
- if(t.id==='b-reset'){if(t.dataset.sure){SV=fresh();save();genOffers();tab='jobs';buildMower(AM(),paintOf(SV.active));parkMower();renderPhone();}else{t.dataset.sure=1;t.textContent='Tap again to erase';}}};
+ if(t.id==='b-reset'){if(t.dataset.sure){SV=null;openSetup();}else{t.dataset.sure=1;t.textContent='Tap again to erase';}}};
 
 // ---------- job ----------
 function startJob(job){audioInit();track('job_started',{theme:job.theme,rain:!!job.rain,pattern:job.pattern||'',evening:!!job.evening,regular:!!job.regular,practice:!!job.practice,weekly:!!job.weekly,tut:!!job.tut,mower:SV.active,day:SV.day});job.season=sIx();loadWorld(job,false);const m=AM(),c=cond(m.id);buildMower(m,paintOf(m.id));cutN=0;cleanN=0;
@@ -1183,10 +1225,19 @@ $('#who').onclick=e=>{const x=e.target.closest('[data-del]');if(x){const id=x.da
  const t=e.target.closest('[data-pid]');if(!t)return;delAsk=null;
  if(t.dataset.pid==='+'){$('#who-f').hidden=false;$('#who-n').focus();return;}pickPlayer(t.dataset.pid);};
 function nameNeeded(){const f=$('#who-f'),i=$('#who-n');if(f.hidden)f.hidden=false;i.classList.remove('need');void i.offsetWidth;i.classList.add('need');i.focus();}
-function play(){if(!curPlayer()){nameNeeded();return;}audioInit();const first=!SV;if(!SV){SV=fresh();save();track('career_started',{});}openPhone('jobs');if(first)openHelp();}
+function play(){if(!curPlayer()){nameNeeded();return;}audioInit();if(!SV){openSetup();return;}openPhone('jobs');}
+let suAv='hero';
+function openSetup(){state='setup';suAv='hero';const p=curPlayer();$('#su-co').value=(p?p.name:'My')+'\u2019s Lawn Co.';loadWorld(HOME,true);buildMower(MW_.jd42,PAINTS[0][1]);parkMower();renderSetup();show('s-setup');}
+let suFig=null;function setupFig(){if(suFig)world.remove(suFig);const pz=z0+J.h+6;suFig=spawnModel(suAv,world,1.7,0,pz+.6,-.5);}
+function renderSetup(){setupFig();$('#su-av').innerHTML=AVATARS.map(([m,n])=>`<button class="av${m===suAv?' on':''}" data-av="${m}">${n}</button>`).join('');
+ $('#su-mw').innerHTML=[...MOWERS].sort((a,b)=>a.price-b.price).map(m=>{const ok=m.price<=START_BUDGET;return `<div class="mw${ok?'':' lock'}"><span><b>${mname(m)}</b><small>${m.deck}" deck${m.note?' · '+m.note:''}${ok?' · leaves '+money(START_BUDGET-m.price):' · later in your career'}</small></span>${ok?`<button class="btn sm" data-first="${m.id}">${money(m.price)}</button>`:`<span class="own">${money(m.price)}</span>`}</div>`;}).join('');}
+$('#su-av').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;suAv=b.dataset.av;renderSetup();};
+$('#su-mw').onclick=e=>{const b=e.target.closest('[data-first]');if(!b)return;const co=$('#su-co').value.replace(/[<>&"]/g,'').trim().slice(0,28)||coName();
+ SV=fresh({mid:b.dataset.first,avatar:suAv,company:co});save();track('career_started',{mower:b.dataset.first,avatar:suAv});state='phone';loadWorld(HOME,true);openPhone('jobs');openHelp();};
+$('#su-back').onclick=()=>{state='title';loadWorld(HOME,true);buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();renderWho();show('s-title');};
 $('#who').onsubmit=e=>{e.preventDefault();const first=!PLAYERS.length,p=addPlayer($('#who-n').value);if(!p){nameNeeded();return;}pickPlayer(p.id);if(first)play();};
 $('#b-play').onclick=()=>{const i=$('#who-n'),f=$('#who-f');if(i&&f&&!f.hidden){if(!cleanName(i.value)){nameNeeded();return;}pickPlayer(addPlayer(i.value).id);}play();};
-$('#b-new').onclick=()=>{if($('#b-new').dataset.sure){SV=fresh();save();audioInit();openPhone('jobs');}else{$('#b-new').dataset.sure=1;$('#b-new').textContent='Tap again to erase this career';}};
+$('#b-new').onclick=()=>{if($('#b-new').dataset.sure){SV=null;audioInit();openSetup();}else{$('#b-new').dataset.sure=1;$('#b-new').textContent='Tap again to erase this career';}};
 // Local analytics dashboard: funnel, jobs by location, breakdowns, spend
 function anReport(){const L=AN.get('log',[]),by=k=>L.filter(e=>e.ev===k),players=new Set(L.filter(e=>e.p).map(e=>e.p)),sess=new Set(L.map(e=>e.s));
  const perP=(ev,f=()=>true)=>{const m={};for(const e of L)if(e.ev===ev&&e.p&&f(e))m[e.p]=(m[e.p]||0)+1;return m;};
@@ -1264,6 +1315,7 @@ function fade(dt){const tx_=G.foot?G.fx:G.x,tz_=G.foot?G.fz:G.z,cx=cam.position.
  for(const t of fadeTrees){const u=Math.max(0,Math.min(1,((t.x-cx)*vx+(t.z-cz)*vz)/l2)),d=Math.hypot(cx+vx*u-t.x,cz+vz*u-t.z),want=view!=='fp'&&d<2.4&&u>.05&&u<.97?.25:1;
   if(Math.abs(t.f-want)<.01)continue;t.f+=(want-t.f)*Math.min(1,dt*6);t.parts.forEach(m=>{m.material.opacity=t.f;m.material.depthWrite=t.f>.9;});}}
 const hit=(o,dist)=>(G.x-o.x)**2+(G.z-o.z)**2<dist*dist;
+const MR=.6; // mower body radius for bumping into trees, benches, bales
 const SOLID={tree:1,bale:1,bench:1,lamp:1,fountain:1,shrub:1,statue:1};
 function footStep(dt,inp){const sp=inp.th>0?inp.th*1.9:inp.th*.9;G.fv=sp;G.fh-=inp.sr*2.6*dt;const ox=G.fx,oz=G.fz;G.fx+=Math.sin(G.fh)*sp*dt;G.fz+=Math.cos(G.fh)*sp*dt;
  for(const o of obs){if(SOLID[o.k]||(o.k==='gnome'&&!o.hit)){const dx=G.fx-o.x,dz=G.fz-o.z,d=Math.hypot(dx,dz),r=o.r+.35;if(d<r){G.fx=o.x+dx/(d||1)*r;G.fz=o.z+dz/(d||1)*r;}}}
@@ -1336,9 +1388,12 @@ function step(dt){
  if(AM().ztr)G.h-=inp.sr*2.5*dt;else G.h-=inp.sr*dk.t*dt*(G.v<-.05?-1:1)*Math.min(1,.35+Math.abs(G.v)/3);
  const px=G.x,pz=G.z;G.x+=Math.sin(G.h)*G.v*dt;G.z+=Math.cos(G.h)*G.v*dt;
  for(const o of obs){
-  if((SOLID[o.k]||(o.k==='gnome'&&!o.hit))&&hit(o,o.r+.75)){
+  if((SOLID[o.k]||(o.k==='gnome'&&!o.hit))&&hit(o,o.r+MR)){
    if(o.k==='gnome'){o.hit=true;G.dmg++;G.shake=.25;o.mesh.rotation.z=1.45;o.mesh.position.y=.12;sfx('bad');moodHit(-20,'My gnome! He was a gift!');continue;}
-   const dx=G.x-o.x,dz=G.z-o.z,d=Math.hypot(dx,dz)||1;G.x=o.x+dx/d*(o.r+.75);G.z=o.z+dz/d*(o.r+.75);G.v*=.3;if(!G.bump){G.bump=true;G.shake=.15;}}
+   const dx=G.x-o.x,dz=G.z-o.z,d=Math.hypot(dx,dz)||1,nx_=dx/d,nz_=dz/d;G.x=o.x+nx_*(o.r+MR);G.z=o.z+nz_*(o.r+MR);
+   // head-on: stop; glancing: keep rolling and ease the nose around the trunk
+   const fx_=Math.sin(G.h)*Math.sign(G.v||1),fz_=Math.cos(G.h)*Math.sign(G.v||1),dot=fx_*nx_+fz_*nz_;
+   if(dot<-.8){G.v*=.3;if(!G.bump){G.bump=true;G.shake=.15;}}else{G.v*=.97;const side=fx_*nz_-fz_*nx_;G.h+=(side>0?-1:1)*(1+dot)*.9*dt*Math.sign(G.v||1);}}
   if((o.k==='bed'||o.k==='bunker'||o.k==='green')&&!o.hit&&hit(o,o.r-.1)){o.hit=true;G.dmg++;G.shake=.2;sfx('bad');
    moodHit(o.k==='bed'?-20:o.k==='green'?-15:-12,{bed:'My flower bed! Those were prize-winning!',bunker:'Out of the bunker, now!',green:'Not the green! Greens are mowed by hand!'}[o.k]);
    if(o.k==='bed'){const m=new THREE.Matrix4(),p=new THREE.Vector3();for(let j=0;j<o.mesh.count;j++){o.mesh.getMatrixAt(j,m);p.setFromMatrixPosition(m);m.makeScale(1.2,.4,1.2).setPosition(p.x,.1,p.z);o.mesh.setMatrixAt(j,m);o.stems.setMatrixAt(j,new THREE.Matrix4().makeScale(1,.01,1).setPosition(p.x,.01,p.z));}o.mesh.instanceMatrix.needsUpdate=o.stems.instanceMatrix.needsUpdate=true;}}
@@ -1419,6 +1474,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uT.value+=dt
  if(state==='play')step(dt);
  else if(state==='phone'){if(drag===null)mower.rotation.y+=dt*.3;const port=innerWidth<=700,mz=z0+J.h+6;cam.fov=port?60:50;cam.updateProjectionMatrix();
   if(port){cam.position.set(0,3.2,mz+5.8);cam.lookAt(0,-1.4,mz);}else{cam.position.set(2.4,2.5,mz+6.2);cam.lookAt(2.4,.5,mz);}}
+ else if(state==='setup'){const pz=z0+J.h+6,port=innerWidth<=700;
+  cam.position.set(port?1.2:-.6,port?2.4:1.7,pz+(port?7.4:4.6));cam.lookAt(port?1.2:-.2,port?.9:1,pz);}
  else if(state==='title'){orbit+=dt*.15;const pz=z0+J.h+6,port=innerWidth<=700;cam.fov=port?62:48;cam.updateProjectionMatrix();cam.position.set(Math.sin(orbit)*2.2,port?3.2:2.3,pz+(port?8.8:6.4));cam.lookAt(Math.sin(orbit)*.8,port?.3:1.05,pz-2);}
  for(let i=0;i<NP;i++){if(pLife[i]<=0)continue;pLife[i]-=dt;const j=i*3;pVel[j+1]-=pGrav[i]*dt;pPos[j]+=pVel[j]*dt;pPos[j+1]+=pVel[j+1]*dt;pPos[j+2]+=pVel[j+2]*dt;if(pPos[j+1]<.02||pLife[i]<=0){pPos[j+1]=-50;pLife[i]=0;}}
  pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true;
