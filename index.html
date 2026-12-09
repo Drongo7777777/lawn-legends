@@ -79,6 +79,7 @@ p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:13px}
 .reqs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .who-h{font-weight:800;font-size:14px;margin:12px 0 6px}
 .who-list{display:flex;gap:8px;flex-wrap:wrap}
+.whow{position:relative;display:inline-flex}.whox{position:absolute;top:-8px;right:-8px;min-width:26px;height:26px;min-height:26px;padding:0 7px;border-radius:13px;background:#33463a;color:#efe9cf;border:1px solid var(--line);font-weight:700;font-size:15px;line-height:1}.whox.ask{background:var(--r);color:#fff;font-size:12px}
 .who{display:grid;text-align:left;background:rgba(223,230,228,.08);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:118px;color:inherit}
 .who b{font-size:14px}.who small{font-size:11px;color:var(--mut)}
 .who.on{border-color:var(--y);background:rgba(255,194,26,.12)}.who.add{border-style:dashed}
@@ -1166,13 +1167,20 @@ function renderWho(){const p=curPlayer(),W=$('#who'),first=!PLAYERS.length;
  const sum=id=>{const v=ls.get('career:'+id,null);return v&&v.v===3?`Day ${v.day} · ${money(v.cash)} · rep ${v.rep}`:'new';};
  W.innerHTML=consentBox()+(first?`<div class="who-h">Enter your name to start your own career</div>
   <form id="who-f"><input id="who-n" maxlength="18" placeholder="Your name" autocomplete="off" enterkeyhint="go"></form>`
- :`<div class="who-h">Who's playing?</div><div class="who-list">${PLAYERS.map(q=>`<button class="who${q.id===CUR?' on':''}" data-pid="${q.id}"><b>${q.name}</b><small>${sum(q.id)}</small></button>`).join('')}
+ :`<div class="who-h">Who's playing?</div><div class="who-list">${PLAYERS.map(q=>`<span class="whow"><button class="who${q.id===CUR?' on':''}" data-pid="${q.id}"><b>${q.name}</b><small>${sum(q.id)}</small></button><button class="whox${delAsk===q.id?' ask':''}" data-del="${q.id}" aria-label="Delete ${q.name}">${delAsk===q.id?'Delete?':'×'}</button></span>`).join('')}
   <button class="who add" data-pid="+"><b>+ I'm new</b><small>enter your name</small></button></div>
   <form id="who-f" hidden><input id="who-n" maxlength="18" placeholder="Your name" autocomplete="off" enterkeyhint="go"><button class="btn sm">Add</button></form>`);
  const b=$('#b-play'),n=$('#b-new');n.hidden=!SV;delete n.dataset.sure;n.textContent='New career';
  b.textContent=first||!p?'Start career':SV?`Continue as ${p.name}`:`Start as ${p.name}`;}
+// Delete a player: tap × once to arm, again to delete (their career on this device is erased)
+let delAsk=null;
+function delPlayer(id){const q=PLAYERS.find(x=>x.id===id);if(!q)return;PLAYERS=PLAYERS.filter(x=>x.id!==id);ls.set('players',PLAYERS);try{localStorage.removeItem('lawnleg-career:'+id);}catch(e){}
+ track('player_deleted',{players_left:PLAYERS.length});toast(q.name+' deleted.');
+ if(CUR===id){CUR=PLAYERS.length?PLAYERS[0].id:null;ls.set('cur',CUR);SV=loadCareer();if(state==='title'){buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();}}
+ delAsk=null;renderWho();}
 function pickPlayer(id){CUR=id;ls.set('cur',CUR);SV=loadCareer();renderWho();if(state==='title'){buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();}}
-$('#who').onclick=e=>{const t=e.target.closest('[data-pid]');if(!t)return;
+$('#who').onclick=e=>{const x=e.target.closest('[data-del]');if(x){const id=x.dataset.del;if(delAsk===id)delPlayer(id);else{delAsk=id;renderWho();clearTimeout(delPlayer.t);delPlayer.t=setTimeout(()=>{if(delAsk===id){delAsk=null;renderWho();}},8000);}return;}
+ const t=e.target.closest('[data-pid]');if(!t)return;delAsk=null;
  if(t.dataset.pid==='+'){$('#who-f').hidden=false;$('#who-n').focus();return;}pickPlayer(t.dataset.pid);};
 function nameNeeded(){const f=$('#who-f'),i=$('#who-n');if(f.hidden)f.hidden=false;i.classList.remove('need');void i.offsetWidth;i.classList.add('need');i.focus();}
 function play(){if(!curPlayer()){nameNeeded();return;}audioInit();const first=!SV;if(!SV){SV=fresh();save();track('career_started',{});}openPhone('jobs');if(first)openHelp();}
