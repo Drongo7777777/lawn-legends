@@ -359,6 +359,8 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
       <li><b>Bank</b>: borrow up to your rank's limit, pay back 115% over 10 nights automatically, or pay it off early</li>
       <li><b>Send staff</b>: under a job offer, tap "Send … tonight" and a helper mows that lawn overnight (not for pattern, crown or stadium jobs). Better helpers get more stars</li>
       <li><b>Logo</b> (Profile tab): pick an icon and color for your company</li>
+      <li><b>Service</b> (Garage): oil, air filter and plugs, battery, tires, spindles and the idler pulley wear a little every job. Each fails in its own way: hot engine, sputtering, no start, pulling to one side, grinding and ragged cut, fast belt wear. Buy spares in the Shop (Service filter) or fix them in the shed mid-job; a dead battery can be jump-started for free</li>
+      <li><b>Zero-turns</b> (Kestrel, Ironbark): steer left/right to spin on the spot; much faster than tractors
       <li>Trees: brush past them at an angle and the mower glides around the trunk. The thin ring right at the trunk is trimmer work</li>
       <li><b>Geese</b> run from a loud mower. You can't hurt them</li>
       <li>Between jobs the phone has <b>Jobs</b>, <b>Parts Shop</b>, <b>Garage</b> (mowers, paint) and <b>Profile</b></li>
@@ -387,6 +389,12 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-blade" viewBox="0 0 120 60"><path d="M4 34 L16 24 H104 L116 30 L114 38 H100 L94 42 H26 L20 38 H6Z" fill="#3fae49" stroke="#1c5e25" stroke-width="2"/><circle cx="60" cy="33" r="6" fill="#fff" stroke="#1c5e25" stroke-width="2"/><circle cx="40" cy="33" r="2.5" fill="#1c5e25"/><circle cx="80" cy="33" r="2.5" fill="#1c5e25"/></symbol>
   <symbol id="i-gator" viewBox="0 0 120 60"><path d="M4 34 L16 24 H104 L116 30 L114 38 H100 L94 42 H26 L20 38 H6Z" fill="#3fae49" stroke="#1c5e25" stroke-width="2"/><path d="M22 24 l4 -6 4 6 4 -6 4 6 M82 24 l4 -6 4 6 4 -6 4 6" fill="none" stroke="#1c5e25" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="33" r="6" fill="#fff" stroke="#1c5e25" stroke-width="2"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 120 60"><rect x="44" y="14" width="34" height="42" rx="6" fill="#d9a521" stroke="#6b4e0c" stroke-width="2"/><rect x="54" y="6" width="14" height="9" rx="2" fill="#333"/><rect x="48" y="28" width="26" height="12" fill="#fff8"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 120 60"><rect x="22" y="16" width="56" height="30" rx="4" fill="#f1efe6" stroke="#6b6b62" stroke-width="2"/><path d="M28 20v22M34 20v22M40 20v22M46 20v22M52 20v22M58 20v22M64 20v22M70 20v22" stroke="#b9b4a2" stroke-width="2"/><rect x="86" y="22" width="8" height="22" rx="2" fill="#ddd" stroke="#777"/><rect x="88" y="12" width="4" height="10" fill="#999"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 120 60"><rect x="30" y="14" width="60" height="38" rx="4" fill="#2b2f2d"/><rect x="38" y="8" width="10" height="7" fill="#c33"/><rect x="72" y="8" width="10" height="7" fill="#555"/><path d="M58 22l-6 12h8l-4 12 12-16h-8l4-8z" fill="#ffc21a"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 120 60"><circle cx="60" cy="30" r="26" fill="#1d1f1e"/><circle cx="60" cy="30" r="12" fill="#9aa09c"/><circle cx="60" cy="30" r="4" fill="#444"/></symbol>
+  <symbol id="i-spindle" viewBox="0 0 120 60"><rect x="56" y="4" width="8" height="52" fill="#8b918d"/><rect x="40" y="20" width="40" height="18" rx="4" fill="#3c4240"/><circle cx="60" cy="29" r="5" fill="#c9cfcb"/></symbol>
+  <symbol id="i-idler" viewBox="0 0 120 60"><circle cx="60" cy="30" r="22" fill="#c9cfcb" stroke="#555" stroke-width="3"/><circle cx="60" cy="30" r="8" fill="#555"/></symbol>
   <symbol id="i-belt" viewBox="0 0 120 60"><rect x="8" y="10" width="104" height="40" rx="20" fill="none" stroke="#1d1f1e" stroke-width="9"/><rect x="8" y="10" width="104" height="40" rx="20" fill="none" stroke="#5b605d" stroke-width="2" stroke-dasharray="4 5"/></symbol>
 </svg>
 </div>
@@ -439,9 +447,40 @@ const PRODUCTS=[
  ['GM-G54','gator','Toothed mulching blades for Grassmere 54", 3 pack','6-point star center hole',32],
  ['GM-143','belt','Deck belt 5/8" x 143"','54 inch decks',25],
  ['GM-138','belt','Deck belt 5/8" x 138"','54 inch decks',23],
- ['SW-5211','belt','Deck belt for Stridewell 54"','Stand-on, 54 inch deck',20]
+ ['SW-5211','belt','Deck belt for Stridewell 54"','Stand-on, 54 inch deck',20],
+ ['PC-30B','belt','Blade belt for Pebblecreek R30','3/8" x 64"',14],
+ ['PC-30','blade','Blade for Pebblecreek R30','30 inch, single blade',16],
+ ['KZ-48B','belt','Deck belt for Kestrel 48"','1/2" x 110"',24],
+ ['KZ-48H','blade','High Lift blades for Kestrel 48", 3 pack','48 inch deck',34],
+ ['KZ-48G','gator','Mulching blades for Kestrel 48", 3 pack','48 inch deck',36],
+ ['KZ-60B','belt','Aramid deck belt for Kestrel 60"','5/8" x 152", aramid cord',29],
+ ['KZ-60H','blade','High Lift blades for Kestrel 60", 3 pack','60 inch deck',39],
+ ['IB-72B','belt','Aramid deck belt for Ironbark 72"','5/8" x 178", aramid cord',38],
+ ['IB-72H','blade','High Lift blades for Ironbark 72", 3 pack','72 inch deck',48],
+ ['OC-48','oil','Oil change kit: 10W-30 + oil filter','Every mower',24],
+ ['TK-10','filter','Tune-up kit: air filter + spark plug','Single-cylinder engines (Pebblecreek R30)',14],
+ ['TK-20','filter','Tune-up kit: air filter + 2 spark plugs','V-twin engines',22],
+ ['BT-U1','battery','12V mower battery, U1 size','Every riding mower',45],
+ ['TR-13','tire','Front tire 13x5.00-6','Pebblecreek R30',26],
+ ['TR-15','tire','Front tire 15x6.00-6','Lawn tractors',34],
+ ['TR-ZT','tire','Flat-free caster wheel 11x4-5','Zero-turn and stand-on mowers',42],
+ ['SP-30','spindle','Spindle assembly for 30" decks','Pebblecreek R30',29],
+ ['SP-42','spindle','Spindle assembly for 42-46" decks','Lawn tractors',38],
+ ['SP-54','spindle','Spindle assembly for 48-60" decks','Heavy-duty, sealed bearings',46],
+ ['SP-72','spindle','Spindle assembly for 72" decks','Commercial, greaseable',58],
+ ['IP-35','idler','Flat idler pulley 3.5" with bearing','Lawn tractors and riders',16],
+ ['IP-45','idler','Heavy-duty idler pulley 4.5"','Zero-turn and stand-on mowers',22]
 ];
-const P={};PRODUCTS.forEach(([pn,t,name,spec,price])=>P[pn]={pn,t,name,spec,price,kind:t==='belt'?'belt':'blades'});
+// Service parts wear a little every job. Each has its own breakdown and symptom.
+const SVC=[['oil','Engine oil','Low, old engine oil','The temperature light is on and it smells like hot oil.'],['filter','Air filter and plugs','Clogged air filter / worn spark plug','The engine sputters and bogs down in tall grass.'],['battery','Battery','Dead battery','Click... click. The engine will not turn over.'],['tire','Tires','Flat or damaged tire','The mower pulls hard to one side.'],['spindle','Spindles','Worn spindle bearing','A grinding rumble under the deck, and the cut looks ragged.'],['idler','Idler pulley','Bad idler pulley','The belt flutters and smells hot.']];
+const SVC_K=SVC.map(x=>x[0]),SVC_N=Object.fromEntries(SVC.map(x=>[x[0],x[1]]));
+const ztrish=m=>!!m.ztr;
+function svcPn(m,k){return {oil:'OC-48',filter:m.deck<=30?'TK-10':'TK-20',battery:'BT-U1',tire:m.deck<=30?'TR-13':ztrish(m)?'TR-ZT':'TR-15',spindle:m.deck<=30?'SP-30':m.deck<=46?'SP-42':m.deck<=60?'SP-54':'SP-72',idler:ztrish(m)?'IP-45':'IP-35'}[k];}
+const fitsK=(m,k)=>k==='belt'||k==='blades'?m[k]:[svcPn(m,k)];
+const fullSvc=v=>Object.fromEntries(SVC_K.map(k=>[k,v]));
+// what is broken right now (during a job)
+function svcIssue(k){const v=G.svc[k];return k==='oil'?v<20:k==='filter'?v<25:k==='battery'?v<15&&!G.jumped&&!G.engine:k==='tire'?G.flat:v<25;}
+const P={};PRODUCTS.forEach(([pn,t,name,spec,price])=>P[pn]={pn,t,name,spec,price,kind:t==='belt'?'belt':t==='blade'||t==='gator'?'blades':t});
 // fits per mower; stats are game stats by deck size
 const MOWERS=[
  {id:'tb42',brand:'Bramblewood',model:'B42',deck:42,price:650,note:'New, entry level',belt:['BW-965'],blades:['UB-42'],st:{L:1.55,W:.9,rw:.34,fw:.23,hood:'box'}},
@@ -451,7 +490,11 @@ const MOWERS=[
  {id:'hq46',brand:'Oakhaven',model:'OH46',deck:46,price:1600,belt:['OH-4614'],blades:['OH-4638'],st:{L:1.82,W:1,rw:.38,fw:.25,hood:'round',fender:true}},
  {id:'cc54',brand:'Grassmere',model:'GX54',deck:54,price:2400,belt:['GM-5425'],blades:['GM-677','GM-HL54','GM-G54'],st:{L:2.0,W:1.1,rw:.44,fw:.27,hood:'box',fender:true},model3d:{f:'mower-grassmere',s:1.85,ry:-.768,head:[0,1.72,-.45],hero:[0,.3,-.25]}},
  {id:'hqv5',brand:'Stridewell',model:'SV54 stand-on',deck:54,price:4200,belt:['SW-5211'],blades:['HL-54'],st:{L:2.0,W:1.2,rw:.45,fw:.28,hood:'box'},ztr:true,stand:true,model3d:{f:'mower-stridewell',s:1.8,ry:-2.513,head:[0,1.92,-.48],hero:[0,.22,-.5]}},
- {id:'hq54',brand:'Oakhaven',model:'OH54',deck:54,price:2800,belt:['OH-5410'],blades:['HL-54'],st:{L:2.02,W:1.1,rw:.45,fw:.28,hood:'wedge',fender:true,exhaust:true}}
+ {id:'hq54',brand:'Oakhaven',model:'OH54',deck:54,price:2800,belt:['OH-5410'],blades:['HL-54'],st:{L:2.02,W:1.1,rw:.45,fw:.28,hood:'wedge',fender:true,exhaust:true}},
+ {id:'re30',brand:'Pebblecreek',model:'R30',deck:30,price:380,note:'New, rear engine, tiny',cls:'Rear-engine rider: cheap and nimble, but a narrow cut',belt:['PC-30B'],blades:['PC-30'],st:{L:1.3,W:.78,rw:.28,fw:.2,hood:'low',rear:true},col:'#c8462b'},
+ {id:'zt48',brand:'Kestrel',model:'Z48',deck:48,price:3200,spd:1.28,cls:'Zero-turn: spins in place, fast, takes practice',belt:['KZ-48B'],blades:['KZ-48H','KZ-48G'],st:{L:1.85,W:1.12,rw:.5,fw:.16,hood:'zt'},ztr:true,col:'#e8a21a'},
+ {id:'zt60',brand:'Kestrel',model:'Z60 Pro',deck:60,price:5600,spd:1.34,cls:'Pro zero-turn: wide, fast, aramid belt',belt:['KZ-60B'],blades:['KZ-60H'],st:{L:1.95,W:1.22,rw:.53,fw:.17,hood:'zt',exhaust:true},ztr:true,col:'#e8a21a'},
+ {id:'zt72',brand:'Ironbark',model:'X72',deck:72,price:8800,spd:1.32,cls:'Commercial wide-area zero-turn for parks and stadiums',belt:['IB-72B'],blades:['IB-72H'],st:{L:2.1,W:1.35,rw:.56,fw:.18,hood:'zt',exhaust:true},ztr:true,col:'#4a5560'}
 ];
 const DRINKS=[{id:'water',name:'Spring water',short:'Water',price:1,q:55,eff:'',col:'#9fd3ff',note:'Biggest thirst fix'},
  {id:'cola',name:'Fizz cola',short:'Cola',price:2,q:35,eff:'rush',col:'#b5432a',note:'Sugar rush: 15% faster for 15 s'},
@@ -467,9 +510,10 @@ const barIcon=d=>d.id==='whiskey'?`<svg viewBox="0 0 56 42" aria-hidden="true"><
  :`<svg viewBox="0 0 56 42" aria-hidden="true"><path d="M18 6h20l-3 32H21z" fill="${d.col}"/><path d="M18 6h20l-.6 6H18.6z" fill="${d.top}"/></svg>`;
 const THIRST={yard:1,farm:1.2,park:1,estate:1.1,golf:1.3,stadium:1.1};
 const MW_={};MOWERS.forEach(m=>MW_[m.id]=m);
-const DECKS={42:{r:.72,v:3.9,t:2.25},46:{r:.8,v:3.7,t:2.05},54:{r:.95,v:3.4,t:1.8}};
+const DECKS={30:{r:.52,v:3.5,t:2.7},48:{r:.85,v:3.6,t:2.0},60:{r:1.06,v:3.4,t:1.9},72:{r:1.26,v:3.3,t:1.8},42:{r:.72,v:3.9,t:2.25},46:{r:.8,v:3.7,t:2.05},54:{r:.95,v:3.4,t:1.8}};
 const PAINTS=[['Meadow green','#2f6b3a'],['Safety yellow','#ffc21a'],['Fire red','#d63a26'],['Pumpkin','#f07b1a'],['Sky blue','#2a62c9'],['Stealth black','#222624'],['Mint','#dfe6e4']];
 const mname=m=>m.brand+' '+m.model;
+const mdesc=m=>m.cls||(m.stand?'Stand-on: you ride standing, zero-turn steering':m.deck===54?'Lawn tractor: wide and steady':m.deck===46?'Lawn tractor: all-rounder':'Lawn tractor: quick and nimble');
 
 const THEMES={
  yard:{label:'Front yard',w:[18,24],h:[14,18],pay:[70,95],hts:[3,3.5],q:0,stripes:0,sky:'#a9d9f2',sun:[-18,32,16,'#fff2d4',.78],hemi:.62,
@@ -496,7 +540,7 @@ const TIERS=[{t:'yard',rep:0,n:'Neighbors'},{t:'farm',rep:6,n:'Farm fields'},{t:
 const ls={get(k,d){try{const v=localStorage.getItem('lawnleg-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lawnleg-'+k,JSON.stringify(v))}catch(e){}}};
 const START_BUDGET=1200;
 const fresh=(o={})=>({v:3,xp:0,loan:null,logo:null,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:72,sharp:78,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,ach:{},cleanRun:0,hq:0,reg:[],crew:[],mkt:{},upg:{},news:[],offers:null,offDay:0,earned:0,...startWith(o)});
-function startWith(o){if(!o.mid)return {};const m=MW_[o.mid],used=o.mid==='jd42';return {cash:START_BUDGET-m.price,owned:[o.mid],active:o.mid,avatar:o.avatar||'hero',company:o.company||'',cond:{[o.mid]:{belt:used?72:100,sharp:used?78:100,hours:used?312:0,beltPn:m.belt[0],bladePn:m.blades[0]}}};}
+function startWith(o){if(!o.mid)return {};const m=MW_[o.mid],used=o.mid==='jd42';return {cash:START_BUDGET-m.price,owned:[o.mid],active:o.mid,avatar:o.avatar||'hero',company:o.company||'',cond:{[o.mid]:{belt:used?72:100,sharp:used?78:100,hours:used?312:0,beltPn:m.belt[0],bladePn:m.blades[0],svc:used?{oil:30,filter:45,battery:40,tire:70,spindle:60,idler:55}:fullSvc(100)}}};}
 // Player profiles: each tester has a name and a separate career on this device.
 let PLAYERS=ls.get('players',null),CUR=ls.get('cur',null);
 if(!PLAYERS){PLAYERS=[];const old=ls.get('career',null);if(old&&old.v===3){PLAYERS.push({id:'p1',name:'Player 1'});ls.set('career:p1',old);CUR='p1';}ls.set('players',PLAYERS);ls.set('cur',CUR);}
@@ -508,7 +552,9 @@ function addPlayer(name){name=cleanName(name);if(!name)return null;let p=PLAYERS
 function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};if(!v.ach)v.ach={};if(!v.cleanRun)v.cleanRun=0;for(const k of['reg','crew','news'])if(!v[k])v[k]=[];for(const k of['mkt','upg'])if(!v[k])v[k]={};if(v.hq===undefined)v.hq=0;if(v.xp===undefined)v.xp=(v.jobs||0)*25+(v.stars||0)*8;v.crew.forEach((c,i)=>{if(!c.skill){c.skill=1;c.wage=40;c.jobs=0;}if(!c.id)c.id='c'+i+Date.now().toString(36);});}return v;}
 let SV=loadCareer();
 const save=()=>{if(CUR)ls.set('career:'+CUR,SV);};
-function cond(id){if(!SV.cond[id])SV.cond[id]={belt:100,sharp:100,hours:0};const c=SV.cond[id],m=MW_[id];if(!c.beltPn)c.beltPn=m.belt[0];if(!c.bladePn)c.bladePn=m.blades[0];return c;}
+function cond(id){if(!SV.cond[id])SV.cond[id]={belt:100,sharp:100,hours:0,svc:fullSvc(100)};const c=SV.cond[id],m=MW_[id];if(!c.beltPn)c.beltPn=m.belt[0];if(!c.bladePn)c.bladePn=m.blades[0];if(!c.svc)c.svc=fullSvc(80);return c;}
+// wear after a job of `min` minutes (also used for staff lawns)
+function svcWear(c,min,vib){const w={oil:2.4,filter:sIx()===1?2.3:1.7,battery:.6,tire:.7,spindle:vib?2.6:1.1,idler:1.1};for(const k of SVC_K)c.svc[k]=Math.max(0,c.svc[k]-w[k]*min*(.8+Math.random()*.4));}
 const SEASONS=[{n:'Spring',note:'Tall, wet grass loads the deck belt. High-lift blades help.'},{n:'Summer',note:'Heat wave: you get thirsty 50% faster. Stock the cooler.'},{n:'Fall',note:'Leaves on every lawn. Mulching blades or a bagger clear them.'}];
 const sIx=()=>Math.floor(((SV?SV.day:1)-1)/5)%3;
 const trait=pn=>{const p=P[pn]||{name:'',spec:'',t:''};return{mulch:p.t==='gator'||/Mulching/i.test(p.name),hilift:/High Lift/i.test(p.name),aramid:/ramid/i.test(p.name+' '+p.spec)};};
@@ -517,8 +563,8 @@ function seasonPicks(si){const a=PRODUCTS.map(x=>P[x[0]]).filter(p=>seasonPick(p
 const tierIx=()=>{let i=0;TIERS.forEach((x,k)=>{if(SV.rep>=x.rep)i=k});return i;};
 const AM=()=>MW_[SV.active];
 const UPG=()=>SV&&SV.upg&&SV.upg[SV.active]||{};
-const UPGS=[['eng','Engine tune-up',250,'12% higher top speed'],['seat','Comfort seat',120,'Thirst builds 25% slower'],['lights','Work lights',180,'Take evening jobs (+20% pay)']];
-const paintOf=id=>SV&&SV.paint[id]||PAINTS[0][1];
+const UPGS=[['eng','Engine tune-up',250,'12% higher top speed'],['stripe','Striping roller',140,'Deeper stripes: pattern jobs pay 10% more'],['wheels','Anti-scalp deck wheels',90,'Thick clover cuts clean at higher speed'],['seat','Comfort seat',120,'Thirst builds 25% slower'],['lights','Work lights',180,'Take evening jobs (+20% pay)']];
+const paintOf=id=>SV&&SV.paint[id]||MW_[id]&&MW_[id].col||PAINTS[0][1];
 
 function mkRng(s){let x=(s%2147483646)+1;return()=>(x=(x*16807)%2147483647)/2147483647;}
 const pick=(a,r)=>a[Math.floor(r()*a.length)];
@@ -582,13 +628,14 @@ function newDay(){const news=[];const ti=tierIx(),T=THEMES[TIERS[Math.max(0,ti-1
  for(const c of SV.crew){SV.cash-=c.wage;
   const aj=c.job;c.job=null;
   if(!c.mid||!SV.owned.includes(c.mid)||c.mid===SV.active){c.mid=null;news.push(`${c.name} had no mower to work with (wage −${money(c.wage)}).${aj?' '+aj.client+'\u2019s lawn did not get mowed.':''} Assign one in Business.`);if(aj)SV.rep=Math.max(0,SV.rep-1);continue;}
-  const cd=cond(c.mid);if(cd.belt<12||cd.sharp<12){news.push(`${c.name} could not work: the ${mname(MW_[c.mid])} needs ${cd.belt<12?'a belt':'blades'} (wage −${money(c.wage)}).`);continue;}
+  const cd=cond(c.mid);if(cd.svc.oil<8||cd.svc.battery<8||cd.svc.tire<=0){news.push(`${c.name} could not work: the ${mname(MW_[c.mid])} needs a full service (wage −${money(c.wage)}).`);if(aj)SV.rep=Math.max(0,SV.rep-1);continue;}
+  if(cd.belt<12||cd.sharp<12){news.push(`${c.name} could not work: the ${mname(MW_[c.mid])} needs ${cd.belt<12?'a belt':'blades'} (wage −${money(c.wage)}).`);continue;}
   if(aj){const cd2=cond(c.mid),st_=Math.max(1,Math.min(5,c.skill+1+(Math.random()<.45?1:0)-(Math.random()<.25?1:0))),pay=Math.round(aj.pay*(.5+.1*st_)),wear=(26-c.skill*5)*aj.w*aj.h/350;
-   cd2.belt=Math.max(0,cd2.belt-wear*(.7+Math.random()*.6));cd2.sharp=Math.max(0,cd2.sharp-wear*(.7+Math.random()*.6));cd2.hours+=aj.w*aj.h/300;SV.cash+=pay;SV.earned+=pay;c.jobs++;SV.rep=Math.max(0,SV.rep+(st_>=4?1:st_<=2?-1:0));addXP(Math.round(5+st_*4));
+   cd2.belt=Math.max(0,cd2.belt-wear*(.7+Math.random()*.6));cd2.sharp=Math.max(0,cd2.sharp-wear*(.7+Math.random()*.6));cd2.hours+=aj.w*aj.h/300;SV.cash+=pay;SV.earned+=pay;c.jobs++;svcWear(cd,4);SV.rep=Math.max(0,SV.rep+(st_>=4?1:st_<=2?-1:0));addXP(Math.round(5+st_*4));
    news.push(`${c.name} ${stars(c.skill)} mowed ${aj.client}\u2019s ${THEMES[aj.theme].label.toLowerCase()}: ${'★'.repeat(st_)}, +${money(pay)}, wage −${money(c.wage)}.`);track('staff_job',{theme:aj.theme,stars:st_,pay,skill:c.skill});}
   else{
   const pay=Math.round((T.pay[0]+T.pay[1])/2*(.5+.12*c.skill)*(.85+Math.random()*.3)),wear=22-c.skill*5;
-  cd.belt=Math.max(0,cd.belt-wear*(.7+Math.random()*.6));cd.sharp=Math.max(0,cd.sharp-wear*(.7+Math.random()*.6));cd.hours+=1.2;SV.cash+=pay;SV.earned+=pay;c.jobs++;
+  cd.belt=Math.max(0,cd.belt-wear*(.7+Math.random()*.6));cd.sharp=Math.max(0,cd.sharp-wear*(.7+Math.random()*.6));cd.hours+=1.2;SV.cash+=pay;SV.earned+=pay;c.jobs++;svcWear(cd,4);
   news.push(`${c.name} ${stars(c.skill)} mowed a ${T.label.toLowerCase().replace('front ','')}: +${money(pay)}, wage −${money(c.wage)}.`);track('crew_income',{pay,wage:c.wage,skill:c.skill});addXP(4);}
   if((c.skill===1&&c.jobs>=8)||(c.skill===2&&c.jobs>=20)){c.skill++;c.wage+=20;news.push(`${c.name} got better at the job: now ${stars(c.skill)}, asks ${money(c.wage)} a day.`);}}
  if(SV.loan){const L=SV.loan,pay=Math.min(L.daily,L.owed);SV.cash-=pay;L.owed-=pay;if(L.owed<=0){SV.loan=null;news.push('Loan paid off. The bank will lend again.');track('loan_paid',{});}else news.push(`Loan payment −${money(pay)} (${money(L.owed)} left).`);}
@@ -672,8 +719,13 @@ function buildMower(m,paint){
  wheels=[];const s=m.st,dw=DECKS[m.deck].r*2.15,L=s.L,W=s.W,rw=s.rw,fw=s.fw;
  const body=ph(paint,{shininess:70,flatShading:false}),k=ph('#1c1e1d',{shininess:30}),gr=ph('#4b504d'),add=(g,mt,x,y,z)=>mk(g,mt,x,y,z,mower);
  add(new THREE.BoxGeometry(dw,.16,1.05),gr,0,.28,.05);add(new THREE.BoxGeometry(.22,.14,.5),gr,-dw/2-.08,.3,.05);
- const by=.62+rw-.36,hz=L*.36;add(new THREE.BoxGeometry(W,.42,L),body,0,by,0);
- if(s.hood==='round'){const hg=new THREE.CylinderGeometry(W*.47,W*.47,L*.46,16,1,false,0,Math.PI);hg.rotateX(Math.PI/2);hg.rotateZ(Math.PI/2);add(hg,body,0,by+.2,hz);}
+ const by=.62+rw-.36,hz=L*.36;
+ if(s.hood==='zt'){add(new THREE.BoxGeometry(W,.46,L*.5),body,0,by,-L*.22);add(new THREE.BoxGeometry(W*.55,.1,L*.55),k,0,by-.14,L*.24);add(new THREE.BoxGeometry(W*.5,.05,.4),gr,0,by-.07,L*.36);
+  for(const sx of[-1,1]){const fk=add(new THREE.BoxGeometry(.05,.3,.05),gr,sx*W*.42,fw+.15,L*.42);fk.userData.keep=0;}}
+ else add(new THREE.BoxGeometry(W,.42,L),body,0,by,0);
+ if(s.hood==='zt'){}
+ else if(s.hood==='low'){const h=add(new THREE.BoxGeometry(W*.8,.3,L*.4),body,0,by+.08,hz);h.rotation.x=-.35;add(new THREE.BoxGeometry(W*.72,.4,.42),k,0,by+.32,-L*.42);}
+ else if(s.hood==='round'){const hg=new THREE.CylinderGeometry(W*.47,W*.47,L*.46,16,1,false,0,Math.PI);hg.rotateX(Math.PI/2);hg.rotateZ(Math.PI/2);add(hg,body,0,by+.2,hz);}
  else{const h=add(new THREE.BoxGeometry(W*.95,.42,L*.46),body,0,by+.17,hz);h.rotation.x=s.hood==='wedge'?-.3:-.16;}
  add(new THREE.BoxGeometry(W*.75,.12,.06),k,0,by+.05,L/2+.01);
  for(const sx of[-.28,.28])add(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:'#fffbe0'}),sx*W,by+.22,L/2+.02);
@@ -683,11 +735,12 @@ function buildMower(m,paint){
  const dash=add(new THREE.BoxGeometry(W*.7,.12,.3),k,0,by+.36,.12);dash.rotation.x=-.35;
  for(const [x,c] of [[-.18,'#f4f4f4'],[.18,'#ffc21a']])add(new THREE.CylinderGeometry(.05,.05,.02,16),new THREE.MeshBasicMaterial({color:c}),x,by+.43,.1).rotation.x=1.22;
  const lev=add(new THREE.BoxGeometry(.04,.3,.04),ph('#e5482d'),W*.42,by+.42,-.1);lev.rotation.z=-.2;
- const col=add(new THREE.CylinderGeometry(.035,.035,.55,8),k,0,by+.42,.32);col.rotation.x=-.5;
+ if(s.hood==='zt'){swheel=null;for(const sx of[-1,1]){const up=add(new THREE.CylinderGeometry(.03,.03,.55,8),k,sx*.38,by+.5,-.12);up.rotation.x=.25;const bar=add(new THREE.CylinderGeometry(.03,.03,.22,8),k,sx*.28,by+.76,-.02);bar.rotation.z=Math.PI/2;}}
+ else{const col=add(new THREE.CylinderGeometry(.035,.035,.55,8),k,0,by+.42,.32);col.rotation.x=-.5;
  swheel=add(new THREE.TorusGeometry(.15,.025,6,18),k,0,by+.64,.22);swheel.rotation.x=-1.1;
- swheel.add(new THREE.Mesh(new THREE.BoxGeometry(.3,.025,.025),k));
+ swheel.add(new THREE.Mesh(new THREE.BoxGeometry(.3,.025,.025),k));}
  const hub=ph(paint);
- for(const [x,z,r,wd] of [[W*.65,-L*.29,rw,.3],[-W*.65,-L*.29,rw,.3],[W*.55,L*.4,fw,.22],[-W*.55,L*.4,fw,.22]]){const w=add(new THREE.CylinderGeometry(r,r,wd,16),k,x,r,z);w.rotation.z=Math.PI/2;w.add(new THREE.Mesh(new THREE.CylinderGeometry(r*.35,r*.35,wd+.02,8),hub));w.userData.r=r;wheels.push(w);}
+ for(const [x,z,r,wd] of s.hood==='zt'?[[W*.6,-L*.3,rw,.38],[-W*.6,-L*.3,rw,.38],[W*.42,L*.42,fw,.12],[-W*.42,L*.42,fw,.12]]:[[W*.65,-L*.29,rw,.3],[-W*.65,-L*.29,rw,.3],[W*.55,L*.4,fw,.22],[-W*.55,L*.4,fw,.22]]){const w=add(new THREE.CylinderGeometry(r,r,wd,16),k,x,r,z);w.rotation.z=Math.PI/2;w.add(new THREE.Mesh(new THREE.CylinderGeometry(r*.35,r*.35,wd+.02,8),hub));w.userData.r=r;wheels.push(w);}
  if(s.fender)for(const sx of[-1,1])add(new THREE.BoxGeometry(.34,.06,rw*1.6),body,sx*W*.65,rw*2+.05,-L*.29);
  if(s.exhaust){add(new THREE.CylinderGeometry(.05,.05,.5,8),k,W*.38,by+.55,L*.3);exhaustPt=new THREE.Vector3(W*.38,by+.82,L*.3);}else exhaustPt=null;
  if(SV&&SV.bagger){for(const sx of[-.27,.27])add(new THREE.BoxGeometry(.5,.62,.5),k,sx,by+.2,-L/2-.32).userData.keep=1;const ch=add(new THREE.CylinderGeometry(.09,.09,1.2,8),k,-W*.56,by-.05,-L*.18);ch.rotation.x=1.25;ch.userData.keep=1;}
@@ -910,7 +963,7 @@ const HOME={theme:'yard',w:20,h:16,seed:424242,home:true};
 let state='title',tab='jobs',G={},keys={},joy={x:0,y:0,id:null},cutN=0,cleanN=0,camLook=new THREE.Vector3(),orbit=0,view=ls.get('view','fp'),storeF='all';
 function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const on=id===null&&state==='play';$('#hud').classList.toggle('on',on);if(on)joyHome();}
 const starTxt=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
-const icon=p=>`<svg aria-hidden="true"><use href="#${p.t==='belt'?'i-belt':p.t==='gator'?'i-gator':'i-blade'}"/></svg>`;
+const icon=p=>`<svg aria-hidden="true"><use href="#${p.t==='belt'?'i-belt':p.t==='gator'?'i-gator':p.t==='blade'?'i-blade':'i-'+p.t}"/></svg>`;
 function partCard(p,mode){const body=`${icon(p)}<span><b>${p.pn}</b><small>${p.name}</small><small>${p.spec}</small></span>`;
  return mode==='pick'?`<button class="pc" data-pn="${p.pn}">${body}</button>`:`<div class="pc">${body}</div>`;}
 function toast(msg,k){const t=$('#toast');t.textContent=msg;t.className='on '+(k||'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2800);}
@@ -940,9 +993,9 @@ function renderPhone(){checkAch();save();const ti=tierIx(),nt=TIERS[ti+1],se=SEA
   `<h3 style="margin-top:14px">Practice</h3>`+jobCard(makeJob('yard',mkRng(SV.day*13+1),'practice'),'data-prac="1"','Mow your own yard')+
   `<div class="row"><button class="btn ghost sm" id="b-sleep">Skip to tomorrow</button><span class="small mut">New offers every day. Seasons change every 5 days.</span></div>`;}
  if(tab==='store'){const m=AM();B.innerHTML=`<div class="manual"><label for="pf"><b>Find my part</b></label><select id="pf"><option value="">Pick a mower…</option>${MOWERS.map(x=>`<option value="${x.id}" ${x.id===SV.pf?'selected':''}>${mname(x)}</option>`).join('')}</select>
-  ${SV.pf?`<div class="small" style="margin-top:6px">Belt <b>${MW_[SV.pf].belt.join(' / ')}</b> · blades <b>${MW_[SV.pf].blades.join(' / ')}</b></div>`:`<div class="small" style="margin-top:6px">Yours: ${mname(m)}, belt <b>${m.belt.join(' / ')}</b>, blades <b>${m.blades.join(' / ')}</b></div>`}</div>
-  <div class="chips">${[['all','All'],['belt','Belts'],['blades','Blades'],['season',se.n+' picks'],['drinks','Cooler'],...(ADULT_DRINKS?[['bar','After work']]:[])].map(([k,l])=>`<button class="chip${storeF===k?' on':''}" data-sf="${k}">${l}</button>`).join('')}</div>`+
-  (storeF==='drinks'||storeF==='bar'?[]:PRODUCTS.map(p=>P[p[0]]).filter(p=>storeF==='all'||p.kind===storeF||(storeF==='season'&&seasonPick(p,sIx())))).map(p=>{const tr=trait(p.pn);return `<div class="item">${icon(p)}<span><b>${p.pn}</b><small>${p.name}</small><small>${p.spec}${tr.mulch?' · mulches leaves':''}${tr.hilift?' · high lift':''}${tr.aramid?' · lasts longer':''}</small></span>
+  ${SV.pf?`<div class="small" style="margin-top:6px">Belt <b>${MW_[SV.pf].belt.join(' / ')}</b> · blades <b>${MW_[SV.pf].blades.join(' / ')}</b> · ${SVC_K.map(k=>SVC_N[k].toLowerCase()+' <b>'+svcPn(MW_[SV.pf],k)+'</b>').join(', ')}</div>`:`<div class="small" style="margin-top:6px">Yours: ${mname(m)}, belt <b>${m.belt.join(' / ')}</b>, blades <b>${m.blades.join(' / ')}</b></div>`}</div>
+  <div class="chips">${[['all','All'],['belt','Belts'],['blades','Blades'],['service','Service'],['season',se.n+' picks'],['drinks','Cooler'],...(ADULT_DRINKS?[['bar','After work']]:[])].map(([k,l])=>`<button class="chip${storeF===k?' on':''}" data-sf="${k}">${l}</button>`).join('')}</div>`+
+  (storeF==='drinks'||storeF==='bar'?[]:PRODUCTS.map(p=>P[p[0]]).filter(p=>storeF==='all'||p.kind===storeF||(storeF==='service'&&SVC_K.includes(p.kind))||(storeF==='season'&&seasonPick(p,sIx())))).map(p=>{const tr=trait(p.pn);return `<div class="item">${icon(p)}<span><b>${p.pn}</b><small>${p.name}</small><small>${p.spec}${tr.mulch?' · mulches leaves':''}${tr.hilift?' · high lift':''}${tr.aramid?' · lasts longer':''}</small></span>
   <span class="side"><span class="price">${money(p.price)}</span>${SV.inv[p.pn]?`<span class="own">In shed: ${SV.inv[p.pn]}</span>`:''}<button class="btn sm" data-buy="${p.pn}" ${SV.cash<p.price?'disabled':''}>Buy</button></span></div>`}).join('')+
   (storeF==='drinks'||storeF==='all'?`<h3 style="margin-top:14px">Cooler</h3><p class="small mut">Hot day? Thirst makes the steering wobble. Drinks work while you drive.</p>`+DRINKS.map(d=>`<div class="item"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="20" y="8" width="16" height="30" rx="5" fill="${d.col}"/><rect x="24" y="3" width="8" height="6" rx="2" fill="#ddd"/></svg><span><b>${d.name}</b><small>${d.note}</small></span><span class="side"><span class="price">${money(d.price)}</span>${SV.drinks[d.id]?`<span class="own">In cooler: ${SV.drinks[d.id]}</span>`:''}<button class="btn sm" data-buyd="${d.id}" ${SV.cash<d.price?'disabled':''}>Buy</button></span></div>`).join(''):'')+
   (ADULT_DRINKS&&(storeF==='bar'||storeF==='all')?`<h3 style="margin-top:14px">After work <span class="rq">21+</span></h3><p class="small mut">For the evening, never on the mower. After a finished job, share one with the client on the results screen. One per evening. Never drink and mow.</p>`+BAR.map(d=>`<div class="item">${barIcon(d)}<span><b>${d.name}</b><small>${d.note}</small></span><span class="side"><span class="price">${money(d.price)}</span>${SV.bar[d.id]?`<span class="own">At home: ${SV.bar[d.id]}</span>`:''}<button class="btn sm" data-buyb="${d.id}" ${SV.cash<d.price?'disabled':''}>Buy</button></span></div>`).join(''):'')+
@@ -952,12 +1005,14 @@ function renderPhone(){checkAch();save();const ti=tierIx(),nt=TIERS[ti+1],se=SEA
   <div class="cond"><span>Deck belt</span><div class="bar"><i class="${c.belt>60?'':c.belt>30?'mid':'low'}" style="width:${c.belt}%"></i></div><span>${Math.round(c.belt)}%</span>
   <span>Blades</span><div class="bar"><i class="${c.sharp>60?'':c.sharp>35?'mid':'low'}" style="width:${c.sharp}%"></i></div><span>${Math.round(c.sharp)}%</span></div>
   <div class="small" style="margin-top:6px">Installed: belt <b>${c.beltPn}</b>${tl.aramid?' (aramid, wears slower)':''} · blades <b>${c.bladePn}</b>${tb.mulch?' (mulching)':''}${tb.hilift?' (high lift)':''}</div>
-  <div class="manual">Owner's manual: belt <b>${m.belt.join(' / ')}</b>, blades <b>${m.blades.join(' / ')}</b></div>
+  <div class="manual">Owner's manual: belt <b>${m.belt.join(' / ')}</b>, blades <b>${m.blades.join(' / ')}</b> · ${SVC_K.map(k=>SVC_N[k].toLowerCase()+' <b>'+svcPn(m,k)+'</b>').join(', ')}</div>
+  <h3 style="margin-top:14px">Service</h3><p class="small mut">These wear a little every job. Let one run down and it breaks mid-job.</p>
+  ${SVC_K.map(k=>{const v=Math.round(c.svc[k]),pn=svcPn(m,k),pp=P[pn],have=SV.inv[pn]>0,bad=k==='tire'?v<=0:v<(k==='battery'?15:25);return `<div class="mw"><span><b>${SVC_N[k]}${bad?' <span style="color:var(--r)">· fix now</span>':v<50?' <span style="color:var(--y)">· due soon</span>':''}</b><small>${pn} · </small><div class="bar"><i class="${v>60?'':v>30?'mid':'low'}" style="width:${v}%"></i></div></span>${v>=95?'<span class="own">OK</span>':`<button class="btn sm${have?'':' ghost'}" data-svcfix="${k}" ${!have&&SV.cash<pp.price?'disabled':''}>${have?'Install spare':'Buy + install '+money(pp.price)}</button>`}</div>`;}).join('')}
   <h3 style="margin-top:14px">Spares in the shed</h3>${spares.length?spares.map(pn=>{const p=P[pn];return `<div class="item">${icon(p)}<span><b>${p.pn}</b><small>${p.name}</small></span><span class="side"><span class="own">×${SV.inv[pn]}</span><button class="btn sm" data-inst="${pn}">Install</button></span></div>`}).join(''):'<p class="small mut">Empty. Buy spares in the Parts Shop.</p>'}
   <h3 style="margin-top:14px">Accessories</h3><div class="mw"><span><b>Rear bagger</b><small>Collects clippings and fall leaves. Empty it at the compost bin.</small></span>${SV.bagger?'<span class="own" style="color:var(--y)">Installed</span>':`<button class="btn sm" data-bag="1" ${SV.cash<180?'disabled':''}>${money(180)}</button>`}</div>
   <h3 style="margin-top:14px">Upgrades for this mower</h3>${UPGS.map(([k,n,pr,d])=>`<div class="mw"><span><b>${n}</b><small>${d}</small></span>${UPG()[k]?'<span class="own" style="color:var(--y)">Installed</span>':`<button class="btn sm" data-upg="${k}" ${SV.cash<pr?'disabled':''}>${money(pr)}</button>`}</div>`).join('')}
   <h3 style="margin-top:14px">Paint</h3><div class="paint">${PAINTS.map(([n,cc])=>`<button class="sw${cc===paintOf(m.id)?' on':''}" style="background:${cc}" data-paint="${cc}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
-  <h3 style="margin-top:14px">Mowers <span class="small mut">· bays ${SV.owned.length}/${HQ().bays}</span></h3>${MOWERS.map(x=>{const own=SV.owned.includes(x.id),st_=SV.crew.find(c=>c.mid===x.id),full=SV.owned.length>=HQ().bays;return `<div class="mw"><span><b>${mname(x)}</b><small>${x.deck}" deck · ${x.deck===54?'wide and steady':x.deck===46?'all-rounder':'quick and nimble'}${st_?' · '+st_.name+' drives it':''}</small></span>${x.id===SV.active?'<span class="own" style="color:var(--y)">Driving</span>':own?`<span class="side"><button class="btn ghost sm" data-use="${x.id}">Use</button><button class="btn ghost sm" data-sell="${x.id}">Sell ${money(sellPrice(x))}</button></span>`:`<button class="btn sm" data-bm="${x.id}" ${SV.cash<x.price||full?'disabled':''}>${full?'No free bay':money(x.price)}</button>`}</div>`}).join('')}
+  <h3 style="margin-top:14px">Mowers <span class="small mut">· bays ${SV.owned.length}/${HQ().bays}</span></h3>${MOWERS.map(x=>{const own=SV.owned.includes(x.id),st_=SV.crew.find(c=>c.mid===x.id),full=SV.owned.length>=HQ().bays;return `<div class="mw"><span><b>${mname(x)}</b><small>${x.deck}" deck · ${mdesc(x)}${st_?' · '+st_.name+' drives it':''}</small></span>${x.id===SV.active?'<span class="own" style="color:var(--y)">Driving</span>':own?`<span class="side"><button class="btn ghost sm" data-use="${x.id}">Use</button><button class="btn ghost sm" data-sell="${x.id}">Sell ${money(sellPrice(x))}</button></span>`:`<button class="btn sm" data-bm="${x.id}" ${SV.cash<x.price||full?'disabled':''}>${full?'No free bay':money(x.price)}</button>`}</div>`}).join('')}
   <p class="small mut">Game stats depend on deck size only. Drag the scene to spin the mower.</p>`;}
  if(tab==='biz'){const mk_=SV.mkt;
   const hq=HQ(),nx_=HQS[(SV.hq||0)+1],wages=SV.crew.reduce((t,c)=>t+c.wage,0),apps=applicants();
@@ -966,7 +1021,7 @@ function renderPhone(){checkAch();save();const ti=tierIx(),nt=TIERS[ti+1],se=SEA
   <h3 style="margin-top:12px">Bank</h3>${SV.loan?`<div class="mw"><span><b>Loan: ${money(SV.loan.owed)} left</b><small>${money(SV.loan.daily)} is paid every night automatically</small></span><button class="btn ghost sm" data-payoff="1" ${SV.cash<SV.loan.owed?'disabled':''}>Pay off</button></div>`:
    `<p class="small mut">Borrow now, pay back ${Math.round((1+LOAN_FEE)*100)}% over ${LOAN_DAYS} nights. Your rank (${RANK().n}) lets you borrow up to ${money(RANK().loan)}.</p><div class="row">${[...new Set([.25,.5,1].map(f=>Math.round(RANK().loan*f/50)*50))].map(a=>`<button class="btn sm" data-loan="${a}">Borrow ${money(a)}</button>`).join('')}</div>`}
   <h3 style="margin-top:12px">Your staff</h3><p class="small mut">Each helper needs a spare mower and mows one lawn every night. They earn more and break less as they gain stars, and their wage is paid every day.</p>
-  ${SV.crew.length?SV.crew.map((c,i)=>{const cd=c.mid?cond(c.mid):null;return `<div class="mw"><span><b>${c.name} <span style="color:var(--y)">${stars(c.skill)}</span></b><small>${money(c.wage)}/day · ${c.jobs} lawns · ${c.mid?mname(MW_[c.mid])+' (belt '+Math.round(cd.belt)+'%, blades '+Math.round(cd.sharp)+'%)':'<b style="color:var(--r)">no mower</b>'}</small></span><span class="side"><button class="btn ghost sm" data-asg="${i}">${c.mid?'Swap mower':'Give mower'}</button>${c.mid?`<button class="btn ghost sm" data-fix="${i}" ${cd.belt>60&&cd.sharp>60?'disabled':''}>Service ${money(60)}</button>`:''}<button class="btn ghost sm" data-fire="${i}">Let go</button></span></div>`}).join(''):'<p class="small mut">No staff yet.</p>'}
+  ${SV.crew.length?SV.crew.map((c,i)=>{const cd=c.mid?cond(c.mid):null;return `<div class="mw"><span><b>${c.name} <span style="color:var(--y)">${stars(c.skill)}</span></b><small>${money(c.wage)}/day · ${c.jobs} lawns · ${c.mid?mname(MW_[c.mid])+' (belt '+Math.round(cd.belt)+'%, blades '+Math.round(cd.sharp)+'%)':'<b style="color:var(--r)">no mower</b>'}</small></span><span class="side"><button class="btn ghost sm" data-asg="${i}">${c.mid?'Swap mower':'Give mower'}</button>${c.mid?`<button class="btn ghost sm" data-fix="${i}" ${cd.belt>60&&cd.sharp>60&&Math.min(...SVC_K.map(k=>cd.svc[k]))>50?'disabled':''}>Full service ${money(90)}</button>`:''}<button class="btn ghost sm" data-fire="${i}">Let go</button></span></div>`}).join(''):'<p class="small mut">No staff yet.</p>'}
   <h3 style="margin-top:12px">Job applicants today</h3>${SV.crew.length>=hq.staff?`<p class="small mut">Staff is full for a ${hq.n.toLowerCase()}. Move to a bigger place to hire more.</p>`:apps.map((a,i)=>`<div class="mw"><span><b>${a.name} <span style="color:var(--y)">${stars(a.skill)}</span></b><small>${money(a.wage)} a day · ${['','new to mowing, wears mowers out','solid, steady work','pro: fast, careful, pricey'][a.skill]}</small></span><button class="btn sm" data-hirec="${i}">Hire</button></div>`).join('')}
   ${!freeMowers().length?'<p class="small mut">Tip: buy a second mower in the Garage first, so a helper has something to drive.</p>':''}
   <h3 style="margin-top:14px">Marketing</h3>
@@ -1004,8 +1059,9 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
  if(d.buyd){const x=DRINKS.find(z=>z.id===d.buyd);if(SV.cash<x.price)return;track('purchase',{kind:'drink',item:x.id,price:x.price});SV.cash-=x.price;SV.drinks[x.id]=(SV.drinks[x.id]||0)+1;save();sfx('sip');renderPhone();return;}
  if(d.buy){const p=P[d.buy];if(SV.cash<p.price)return;SV.cash-=p.price;track('purchase',{kind:'part',item:p.pn,price:p.price});SV.inv[p.pn]=(SV.inv[p.pn]||0)+1;save();sfx('ding');renderPhone();return;}
  if(d.bag){if(SV.cash<180)return;SV.cash-=180;track('purchase',{kind:'bagger',price:180});SV.bagger=true;save();sfx('ding');buildMower(AM(),paintOf(SV.active));parkMower();renderPhone();return;}
- if(d.inst){const p=P[d.inst],m=AM();if(!m[p.kind].includes(p.pn)){sfx('bad');t.closest('.item').querySelector('small').textContent=`Doesn't fit the ${mname(m)}. Check the owner's manual.`;return;}
-  SV.inv[p.pn]--;const c=cond(m.id);if(p.kind==='belt'){c.belt=100;c.beltPn=p.pn;}else{c.sharp=100;c.bladePn=p.pn;}save();sfx('ding');renderPhone();return;}
+ if(d.svcfix){const m=AM(),c=cond(m.id),k=d.svcfix,pn=svcPn(m,k),pp=P[pn];if(SV.inv[pn]>0)SV.inv[pn]--;else{if(SV.cash<pp.price)return;SV.cash-=pp.price;track('purchase',{kind:'part',item:pn,price:pp.price});}c.svc[k]=100;save();sfx('ding');track('part_installed',{pn,kind:k,via:'garage'});renderPhone();return;}
+ if(d.inst){const p=P[d.inst],m=AM();if(!fitsK(m,p.kind).includes(p.pn)){sfx('bad');t.closest('.item').querySelector('small').textContent=`Doesn't fit the ${mname(m)}. Check the owner's manual.`;return;}
+  SV.inv[p.pn]--;const c=cond(m.id);if(SVC_K.includes(p.kind))c.svc[p.kind]=100;else if(p.kind==='belt'){c.belt=100;c.beltPn=p.pn;}else{c.sharp=100;c.bladePn=p.pn;}save();sfx('ding');renderPhone();return;}
  if(d.upg){const u=UPGS.find(x=>x[0]===d.upg);if(SV.cash<u[2])return;SV.cash-=u[2];SV.upg[SV.active]={...UPG(),[u[0]]:1};save();sfx('ding');track('purchase',{kind:'upgrade',item:u[0],price:u[2]});buildMower(AM(),paintOf(SV.active));parkMower();renderPhone();return;}
  if(d.hirec!==undefined){if(SV.crew.length>=HQ().staff)return;const a=applicants()[+d.hirec],mid=freeMowers()[0]||null;SV.crew.push({id:'c'+Date.now().toString(36),name:a.name,skill:a.skill,wage:a.wage,jobs:0,mid});save();sfx('ding');track('staff_hired',{skill:a.skill,wage:a.wage});toast(a.name+(mid?' starts tonight on your '+mname(MW_[mid])+'.':' is hired, but needs a mower.'),'good');renderPhone();return;}
  if(d.asg!==undefined){const c=SV.crew[+d.asg],opts=[...freeMowers(c),null],i=opts.indexOf(c.mid);c.mid=opts[(i+1)%opts.length];save();renderPhone();return;}
@@ -1018,7 +1074,7 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
  if(d.hq){const nx_=HQS[(SV.hq||0)+1];if(!nx_||SV.cash<nx_.price||rankIx()<nx_.rank)return;SV.cash-=nx_.price;SV.hq=(SV.hq||0)+1;save();sfx('ding');track('purchase',{kind:'hq',item:nx_.n,price:nx_.price});toast('Moved to the '+nx_.n.toLowerCase()+'.','good');renderPhone();return;}
  if(d.sell){const x=MW_[d.sell];if(x.id===SV.active)return;SV.owned=SV.owned.filter(id=>id!==x.id);SV.crew.forEach(c=>{if(c.mid===x.id)c.mid=null;});SV.cash+=sellPrice(x);save();sfx('ding');track('mower_sold',{item:x.id,price:sellPrice(x)});toast('Sold the '+mname(x)+' for '+money(sellPrice(x))+'.','good');renderPhone();return;}
  if(d.fire!==undefined){const c=SV.crew.splice(+d.fire,1)[0];save();toast(c.name+' left the crew.');renderPhone();return;}
- if(d.fix!==undefined){const c=SV.crew[+d.fix];if(SV.cash<60)return;SV.cash-=60;const cd=cond(c.mid);cd.belt=100;cd.sharp=100;save();sfx('ding');track('purchase',{kind:'crew_service',price:60});renderPhone();return;}
+ if(d.fix!==undefined){const c=SV.crew[+d.fix];if(SV.cash<90)return;SV.cash-=90;const cd=cond(c.mid);cd.belt=100;cd.sharp=100;cd.svc=fullSvc(100);save();sfx('ding');track('purchase',{kind:'crew_service',price:90});renderPhone();return;}
  if(d.mkt){const pr={flyers:40,signs:150,radio:400}[d.mkt];if(SV.cash<pr)return;SV.cash-=pr;if(d.mkt==='flyers')SV.mkt.flyers=Math.max(SV.mkt.flyers||0,SV.day)+3;else SV.mkt[d.mkt]=true;save();sfx('ding');track('purchase',{kind:'marketing',item:d.mkt,price:pr});toast({flyers:'Flyers are out: more offers from tomorrow.',signs:'Yard signs up. New offers pay 5% more.',radio:'Your ad is on the radio.'}[d.mkt],'good');renderPhone();return;}
  if(d.paint){SV.paint[SV.active]=d.paint;save();buildMower(AM(),d.paint);parkMower();renderPhone();return;}
  if(d.use){SV.crew.forEach(c=>{if(c.mid===d.use){c.mid=null;toast(c.name+' gave you the mower back and needs another one.');}});SV.active=d.use;save();buildMower(AM(),paintOf(d.use));parkMower();renderPhone();return;}
@@ -1032,7 +1088,8 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
 // ---------- job ----------
 function startJob(job){audioInit();track('job_started',{theme:job.theme,rain:!!job.rain,pattern:job.pattern||'',evening:!!job.evening,regular:!!job.regular,practice:!!job.practice,weekly:!!job.weekly,tut:!!job.tut,mower:SV.active,day:SV.day});job.season=sIx();loadWorld(job,false);const m=AM(),c=cond(m.id);buildMower(m,paintOf(m.id));cutN=0;cleanN=0;
  G={job,time:job.time,belt:c.belt,sharp:c.sharp,fuel:100,blades:false,snap:c.belt<=0,engine:false,crank:0,v:0,h:Math.PI,x:x0+1.6,z:z0+job.h-1.6,hgt:3,dmg:0,used:[],q:[],warnB:false,warnD:false,tick:0,streak:0,stripes:0,shake:0,spent:0,startHours:c.hours,thirst:job.season===1?25:15,sip:0,rush:0,calm:0,
-  foot:false,fx:0,fz:0,fh:0,bag:0,dull:35,van:null,diag:{},dg:0,vib:false,roll:0,wet:0,wetSeen:false,rainAt:job.time*(.15+Math.random()*.3),rainLen:job.time*(.35+Math.random()*.2),mood:job.client==='You'?75:70,moodB:-1,moodSpr:null,tr:{...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid}};$('#drinkbar').hidden=true;
+  foot:false,fx:0,fz:0,fh:0,bag:0,dull:35,van:null,diag:{},dg:0,vib:false,roll:0,wet:0,wetSeen:false,rainAt:job.time*(.15+Math.random()*.3),rainLen:job.time*(.35+Math.random()*.2),mood:job.client==='You'?75:70,moodB:-1,moodSpr:null,tr:{...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid},svc:{...c.svc},flat:c.svc.tire<=0,jumped:false,vibAny:false};$('#drinkbar').hidden=true;
+ {const low=SVC_K.filter(k=>k==='tire'?c.svc.tire<=0:c.svc[k]<(k==='battery'?15:25));if(low.length&&!job.practice)setTimeout(()=>toast('Garage note: '+low.map(k=>SVC_N[k].toLowerCase()).join(', ')+' need'+(low.length>1?'':'s')+' attention.','bad'),2500);}
  mower.position.set(G.x,0,G.z);mower.rotation.y=G.h;mower.updateMatrixWorld();placeCam(true);
  $('#h-client').textContent=job.client;
  $('#req').innerHTML=`<span class="rq" id="rq-h">Height ${job.logo?'crown 1.5" · field '+job.height.toFixed(1)+'"':job.height.toFixed(1)+'"'}</span>${job.minQ?`<span class="rq" id="rq-q">Quality ${job.minQ}%+</span>`:''}${job.stripes?`<span class="rq" id="rq-s">Stripes 0/${job.stripes}</span>`:''}${job.pattern?`<span class="rq" id="rq-p">${PATTERNS[job.pattern]}</span>`:''}${job.bag?`<span class="rq" id="rq-b">Bag clippings</span>`:''}${edgeTotal?`<span class="rq" id="rq-e">Edges 0%</span>`:''}${leafTotal?`<span class="rq" id="rq-l">Leaves ${leafTotal}</span>`:''}`;
@@ -1043,7 +1100,7 @@ function startJob(job){audioInit();track('job_started',{theme:job.theme,rain:!!j
  toast(job.tut?'Tutorial: tap KEY (or press K) to start the engine':job.logo?'Big one: mow the crown at 1.5", the rest at 3". Follow the chalk lines.':'Tap KEY to start the engine. Client wants '+job.height.toFixed(1)+'".');}
 function cycleView(){setView(view==='fp'?'tp':view==='tp'?'top':'fp');toast({fp:'Seat view',tp:'Chase view',top:'Top view'}[view]);}
 function setView(v){view=v;$('#b-view').textContent={fp:'Seat',tp:'Chase',top:'Top'}[v]||'Cam';ls.set('view',v);$('#app').classList.toggle('fp',v==='fp');if(mower.userData.driver)mower.userData.driver.visible=v!=='fp'||state!=='play'||G.foot;if(footFig)footFig.visible=!!G.foot&&v!=='fp';cam.fov=v==='fp'?72:(innerWidth<innerHeight?66:55);cam.updateProjectionMatrix();if(state==='play')placeCam(true);}
-function keyTurn(){if(state!=='play'||G.foot)return;if(G.engine){G.engine=false;G.blades=false;hud();return;}if(G.fuel<=0){toast('Out of gas. Get a gas can in the shed.','bad');return;}if(G.crank>0)return;G.crank=.9;sfx('crank');$('#b-key').classList.add('crank');}
+function keyTurn(){if(state!=='play'||G.foot)return;if(G.engine){G.engine=false;G.blades=false;hud();return;}if(G.fuel<=0){toast('Out of gas. Get a gas can in the shed.','bad');return;}if(G.svc.battery<15&&!G.jumped){sfx('bad');G.shake=.05;toast('Click... click. The battery is dead. Open the shed (E): jump start or a new battery.','bad');return;}if(G.crank>0)return;G.crank=.9;sfx('crank');$('#b-key').classList.add('crank');}
 function toggleBlades(){if(G.foot){toast('Hop back on the mower first (T).','bad');return;}if(!G.engine){toast('Start the engine first (KEY).','bad');return;}if(G.snap){toast('The deck belt is broken. Head to the shed.','bad');sfx('bad');return;}if(G.bagFull){toast('Bagger is full. Empty it at the compost bin.','bad');return;}G.blades=!G.blades;if(G.blades&&J.tut&&!G.tipH){G.tipH=1;toast('Mow in long straight passes. Overlap a little.');}hud();}
 function toggleDrinks(){if(state!=='play')return;const b=$('#drinkbar');b.hidden=!b.hidden;if(!b.hidden)renderDrinkbar();}
 function renderDrinkbar(){$('#drinkbar').innerHTML=DRINKS.map((d,i)=>`<button data-dr="${d.id}" style="--dc:${d.col}" ${SV.drinks[d.id]?'':'disabled'}><b>${d.short}</b><small>×${SV.drinks[d.id]||0} · ${i+1}</small></button>`).join('');}
@@ -1058,15 +1115,16 @@ function toggleTrim(){if(state!=='play')return;
  setView(view);hud();}
 
 // shed during a job: diagnose, install spares, rush order by Parts Runner van, gas
-function symptom(){if(G.snap)return null;if(G.vib&&G.sharp<75)return{k:'blades',t:'Heavy vibration through the seat since you hit that rock.'};if(G.belt<60)return{k:'belt',t:'A high-pitched squeal every time the blades engage.'};if(G.sharp<60)return{k:'blades',t:'The grass tips look torn and brown behind you.'};return null;}
+function symptom(){if(G.snap)return null;for(const k of['battery','tire','oil','filter','spindle','idler'])if(svcIssue(k))return{k,t:SVC.find(x=>x[0]===k)[3]};if(G.vib&&G.sharp<75)return{k:'blades',t:'Heavy vibration through the seat since you hit that rock.'};if(G.belt<60)return{k:'belt',t:'A high-pitched squeal every time the blades engage.'};if(G.sharp<60)return{k:'blades',t:'The grass tips look torn and brown behind you.'};return null;}
 function openShed(){if(state!=='play')return;if(G.foot){toast('Hop back on the mower first (T).','bad');return;}state='pit';renderShed();show('s-pit');}
-function renderShed(){const m=AM(),need=[];if(G.snap||G.belt<60)need.push('belt');if(G.sharp<60||G.vib)need.push('blades');const sy=symptom();
+function renderShed(){const m=AM(),need=[];if(G.snap||G.belt<60)need.push('belt');if(G.sharp<60||G.vib)need.push('blades');for(const k of SVC_K)if(svcIssue(k))need.push(k);const sy=symptom();
  if(sy&&!G.diag[sy.k]){$('#pit-title').textContent='Diagnose it';$('#pit-msg').textContent=sy.t+' What is causing it?';
-  $('#pit-body').innerHTML=`<div class="parts">${[['belt','Worn deck belt'],['blades','Bent or dull blades'],['height','Deck set too low'],['gas','Running out of gas']].map(([k,l])=>`<button class="pc dg" data-dg="${k}" data-want="${sy.k}"><span><b>${l}</b></span></button>`).join('')}</div><p class="small mut">Right first time: +$15. A wrong guess costs 5 seconds. Hint: squeal = belt; torn grass or shaking = blades.</p>`;return;}
- $('#pit-title').textContent=need.length?need.map(k=>k==='belt'?(G.snap?'Snapped belt':'Worn belt'):'Blades').join(' + '):'Shed';
+  const ALL=[['belt','Worn deck belt'],['blades','Bent or dull blades'],...SVC.map(x=>[x[0],x[2]]),['height','Deck set too low'],['gas','Running out of gas']],r=mkRng(G.job.seed||7),opts=[ALL.find(x=>x[0]===sy.k),...ALL.filter(x=>x[0]!==sy.k).sort(()=>r()-.5).slice(0,3)].sort(()=>r()-.5);
+  $('#pit-body').innerHTML=`<div class="parts">${opts.map(([k,l])=>`<button class="pc dg" data-dg="${k}" data-want="${sy.k}"><span><b>${l}</b></span></button>`).join('')}</div><p class="small mut">Right first time: +$15. A wrong guess costs 5 seconds. Hints: squeal = belt; torn grass or shaking = blades; hot light = oil; sputtering = air filter; clicking = battery; pulling to one side = tire; grinding = spindle; fluttering belt = idler.</p>`;return;}
+ $('#pit-title').textContent=need.length?need.map(k=>k==='belt'?(G.snap?'Snapped belt':'Worn belt'):k==='blades'?'Blades':SVC_N[k]).join(' + '):'Shed';
  $('#pit-msg').textContent=need.length?'Here is the part that fits your '+mname(m)+'. One tap and you are back to mowing.':'Belt and blades look fine. You can still swap parts or grab gas.';
- let quick='';for(const k of need){const fit=m[k].filter(pn=>P[pn]),sp=fit.find(pn=>SV.inv[pn]>0),p=P[sp||fit[0]];if(!p)continue;
-  quick+=`<div class="fix">${icon(p)}<span><b>${k==='belt'?(G.snap?'Replace the snapped deck belt':'Replace the worn deck belt'):'Put on sharp blades'}</b><small>Fits your mower: <b>${p.pn}</b> ${p.name}</small></span>`+
+ let quick=need.includes('battery')?`<div class="fix">${icon({t:'battery'})}<span><b>Jump start from your truck</b><small>Free, takes 20 seconds. The battery stays weak until you replace it.</small></span><button class="btn" id="b-jump">Jump start<small>free · −20 s</small></button></div>`:'';for(const k of need){const fit=fitsK(m,k).filter(pn=>P[pn]),sp=fit.find(pn=>SV.inv[pn]>0),p=P[sp||fit[0]];if(!p)continue;
+  quick+=`<div class="fix">${icon(p)}<span><b>${k==='belt'?(G.snap?'Replace the snapped deck belt':'Replace the worn deck belt'):k==='blades'?'Put on sharp blades':'Replace: '+SVC_N[k].toLowerCase()}</b><small>Fits your mower: <b>${p.pn}</b> ${p.name}</small></span>`+
    (sp?`<button class="btn" data-pn="${p.pn}" data-src="inv">Install from your shed<small>free · you have ×${SV.inv[p.pn]}</small></button>`
       :`<button class="btn" data-pn="${p.pn}" data-src="rush" ${SV.cash<p.price*2||G.van?'disabled':''}>${G.van?'Van already on its way':'Order by Parts Runner van'}<small>${money(p.price*2)} · arrives in ~8 s</small></button>`)+`</div>`;}
  if(quick)quick+=`<p class="small mut">Tip: buy spares between jobs in the Parts Shop, then a fix here is free and instant.</p>`;
@@ -1076,14 +1134,15 @@ function renderShed(){const m=AM(),need=[];if(G.snap||G.belt<60)need.push('belt'
  if(quick)h+='</details>';
  h+=`<div class="row"><button class="btn ghost" id="b-gas" ${G.fuel>80||SV.cash<8?'disabled':''}>Gas can, $8 (+60% fuel)</button></div>`;
  $('#pit-body').innerHTML=h;}
-function installPart(p,via){track('part_installed',{pn:p.pn,kind:p.kind,via:via||'shed'});const m=AM(),c=cond(m.id);if(p.kind==='belt'){G.belt=100;G.snap=false;G.warnB=false;c.beltPn=p.pn;}else{G.sharp=100;G.warnD=false;G.vib=false;c.bladePn=p.pn;}
+function installPart(p,via){track('part_installed',{pn:p.pn,kind:p.kind,via:via||'shed'});const m=AM(),c=cond(m.id);if(SVC_K.includes(p.kind)){G.svc[p.kind]=100;c.svc[p.kind]=100;if(p.kind==='tire')G.flat=false;}else if(p.kind==='belt'){G.belt=100;G.snap=false;G.warnB=false;c.beltPn=p.pn;}else{G.sharp=100;G.warnD=false;G.vib=false;c.bladePn=p.pn;}
  G.tr={...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid};if(!G.used.includes(p.pn))G.used.push(p.pn);save();}
 $('#pit-body').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.id==='b-jump'){G.jumped=true;G.time-=20;sfx('crank');save();state='play';show(null);toast('Jumped. Turn the key (K). Buy a new battery before the next job.','good');return;}
  if(b.id==='b-gas'){SV.cash-=8;G.spent+=8;G.fuel=Math.min(100,G.fuel+60);save();sfx('ding');renderShed();toast('Tank topped up.','good');return;}
  if(b.classList.contains('no')||b.classList.contains('ok'))return;
  if(b.dataset.dg){if(b.dataset.dg===b.dataset.want){b.classList.add('ok');sfx('ding');if(!G.dgMiss){G.dg++;SV.diag=(SV.diag||0)+1;save();}G.dgMiss=0;G.diag[b.dataset.want]=1;setTimeout(()=>{pop('Good diagnosis');renderShed();},600);}
   else{b.classList.add('no');G.dgMiss=1;G.time-=5;sfx('bad');}return;}
- const p=P[b.dataset.pn],m=AM(),rush=b.dataset.src==='rush',fits=m[p.kind].includes(p.pn);
+ const p=P[b.dataset.pn],m=AM(),rush=b.dataset.src==='rush',fits=fitsK(m,p.kind).includes(p.pn);
  if(rush){track('rush_order',{pn:p.pn,fits,price:p.price*2});SV.cash-=p.price*2;G.spent+=p.price*2;save();G.van={t:0,p,fits};vanGo();state='play';show(null);toast('Rush order placed. The Parts Runner van is on its way.','good');return;}
  if(fits){SV.inv[p.pn]--;b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="tag ok">Fits!</span>');sfx('ding');installPart(p);
   setTimeout(()=>{state='play';show(null);toast(p.kind==='belt'?'New belt on. Back to work!':'Fresh blades. Back to work!','good');},700);}
@@ -1118,7 +1177,7 @@ function barBlock(job,abandon){if(abandon||!ADULT_DRINKS)return '';const have=BA
  const who=job.tut||job.practice||job.weekly?'the neighbors':job.client;
  return `<div id="r-bar" class="barbox"><b>After work</b><span class="small mut">Shift's over, the mower is parked. Open one with ${who}?</span><div class="row">${have.map(d=>`<button class="btn ghost sm" data-bar="${d.id}">${d.name} ×${SV.bar[d.id]}</button>`).join('')}</div></div>`;}
 function finish(abandon){if(state!=='play'&&state!=='pause')return;state='result';stopWeather();const job=G.job,m=AM(),c=cond(m.id);
- if(!job.practice&&!job.weekly){c.belt=G.belt;c.sharp=G.sharp;c.hours=G.startHours+(job.time-G.time)/60*.6+.5;}
+ if(!job.practice&&!job.weekly){c.belt=G.belt;c.sharp=G.sharp;c.hours=G.startHours+(job.time-G.time)/60*.6+.5;c.svc={...G.svc};svcWear(c,Math.max(1,(job.time-G.time)/60),G.vibAny);if(G.jumped)c.svc.battery=Math.min(c.svc.battery,10);}
  const cov=total?cutN/total*100:0,q=cutN?cleanN/cutN*100:0;let hOk=0,eCut=0;for(let j=0;j<st.length;j++){if((st[j]===1||st[j]===2)&&Math.abs(hs[j]/2-reqH(j))<=.26)hOk++;if(edge[j]&&st[j]&&st[j]!==255)eCut++;}
  const need=job.tut?85:90,ot=Math.max(0,-G.time),otMul=ot?Math.max(.6,1-ot/(job.time*.5)*.4):1;
  const hAcc=job.logo?hOk/total*100:(cutN?hOk/cutN*100:0),eAcc=edgeTotal?eCut/edgeTotal*100:100,lLeft=leafTotal?leafLeft/leafTotal*100:0,pass=!abandon&&cov>=need;
@@ -1126,7 +1185,7 @@ function finish(abandon){if(state!=='play'&&state!=='pause')return;state='result
  const ps=patternScore();if(job.pattern&&ps<70)s=Math.max(1,s-1);
  if(job.stripes&&G.stripes<job.stripes)s=Math.max(1,s-1);if(job.minQ&&q<job.minQ)s=Math.min(s,2);if(job.bag&&!SV.bagger)s=Math.max(1,s-1);if(leafTotal&&lLeft>25)s=Math.max(1,s-1);if(edgeTotal&&eAcc<60)s=Math.max(1,s-1);
  if(ot)s=Math.max(1,s-1);if(!pass)s=Math.min(s,1);if(abandon)s=0;
- const pay=pass&&job.pay?Math.round(job.pay*(.5+.1*s)*otMul):0,tip=pass&&s===5&&job.pay?Math.round(job.pay*.2):0,fuel=Math.round((100-G.fuel)*.12),dgPay=G.dg*15;
+ const pay=pass&&job.pay?Math.round(job.pay*(.5+.1*s)*otMul*(job.pattern&&UPG().stripe?1.1:1)):0,tip=pass&&s===5&&job.pay?Math.round(job.pay*.2):0,fuel=Math.round((100-G.fuel)*.12),dgPay=G.dg*15;
  const moodTip=pass&&job.pay&&G.mood>=85?Math.round(job.pay*.1):0;
  let rep=job.practice||job.weekly?0:abandon?-2:pass?(job.tut?Math.max(1,s-2):s-2):-2,rivalMsg='';if(!job.practice&&!job.weekly&&!abandon&&G.mood<25)rep-=1;
  if(job.rival&&!abandon){if(s>=4){rep+=1;rivalMsg='You beat Turf Kings. The client stays with you.';}else{rep-=1;rivalMsg='The client switched to Turf Kings.';}}
@@ -1432,7 +1491,7 @@ function step(dt){
  if(G.foot){if(footStep(dt,inp))cutting=true;G.v*=.9;}
  else{
  if(!G.engine)inp.th=0;
- let vmax=G.blades?dk.v:dk.v*1.25;if(obs.some(o=>o.k==='bunker'&&hit(o,o.r)))vmax*=.45;if(G.thirst>=95)vmax*=.6;if(G.rush>0)vmax*=1.15;vmax*=1-.15*G.wet;if(UPG().eng)vmax*=1.12;
+ let vmax=G.blades?dk.v:dk.v*1.25;if(obs.some(o=>o.k==='bunker'&&hit(o,o.r)))vmax*=.45;if(G.thirst>=95)vmax*=.6;if(G.rush>0)vmax*=1.15;vmax*=1-.15*G.wet;if(UPG().eng)vmax*=1.12;vmax*=AM().spd||1;if(G.svc.oil<20)vmax*=.75;if(G.svc.filter<25)vmax*=.86;if(G.flat)vmax*=.7;
  const tgt=inp.th>0?inp.th*vmax:inp.th*vmax*.5;G.v+=(tgt-G.v)*Math.min(1,dt*2.6);
  if(AM().ztr)G.h-=inp.sr*2.5*dt;else G.h-=inp.sr*dk.t*dt*(G.v<-.05?-1:1)*Math.min(1,.35+Math.abs(G.v)/3);
  const px=G.x,pz=G.z;G.x+=Math.sin(G.h)*G.v*dt;G.z+=Math.cos(G.h)*G.v*dt;
@@ -1446,19 +1505,19 @@ function step(dt){
   if((o.k==='bed'||o.k==='bunker'||o.k==='green')&&!o.hit&&hit(o,o.r-.1)){o.hit=true;G.dmg++;G.shake=.2;sfx('bad');
    moodHit(o.k==='bed'?-20:o.k==='green'?-15:-12,{bed:'My flower bed! Those were prize-winning!',bunker:'Out of the bunker, now!',green:'Not the green! Greens are mowed by hand!'}[o.k]);
    if(o.k==='bed'){const m=new THREE.Matrix4(),p=new THREE.Vector3();for(let j=0;j<o.mesh.count;j++){o.mesh.getMatrixAt(j,m);p.setFromMatrixPosition(m);m.makeScale(1.2,.4,1.2).setPosition(p.x,.1,p.z);o.mesh.setMatrixAt(j,m);o.stems.setMatrixAt(j,new THREE.Matrix4().makeScale(1,.01,1).setPosition(p.x,.01,p.z));}o.mesh.instanceMatrix.needsUpdate=o.stems.instanceMatrix.needsUpdate=true;}}
-  if(o.k==='rock'&&!o.hit&&G.blades&&hit(o,DECK*.8)){o.hit=true;G.sharp=Math.max(0,G.sharp-22);G.vib=true;G.shake=.45;o.mesh.position.y=.16;sfx('clang');flash();toast('CLANG! Hit a rock. Something is vibrating now.','bad');moodHit(-4);for(let i=0;i<30;i++)emit(o.x,.3,o.z,(Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5,cSpark,.6);}
+  if(o.k==='rock'&&!o.hit&&G.blades&&hit(o,DECK*.8)){o.hit=true;G.sharp=Math.max(0,G.sharp-22);G.vib=true;G.vibAny=true;if(!G.flat&&G.svc.tire<45&&Math.random()<.55){G.flat=true;G.svc.tire=0;setTimeout(()=>toast('Pssst... a tire went flat. The mower pulls to one side.','bad'),1500);track('breakdown',{type:'tire'});}G.shake=.45;o.mesh.position.y=.16;sfx('clang');flash();toast('CLANG! Hit a rock. Something is vibrating now.','bad');moodHit(-4);for(let i=0;i<30;i++)emit(o.x,.3,o.z,(Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5,cSpark,.6);}
  }
  if(!obs.some(o=>SOLID[o.k]&&hit(o,o.r+.9)))G.bump=false;
  G.x=Math.max(x0-.1,Math.min(x0+J.w+.1,G.x));G.z=Math.max(z0-.1,Math.min(z0+J.h+.1,G.z));
  if(G.engine){G.fuel-=dt*(.16+.14*Math.abs(G.v)/4+(G.blades?.08:0));if(G.fuel<=0){G.fuel=0;G.engine=false;G.blades=false;sfx('bad');toast('Out of gas! The engine died. Shed has a gas can.','bad');track('breakdown',{type:'gas',theme:J.theme});hud();}}
  if(bin&&G.bag>5&&(G.x-bin.x)**2+(G.z-bin.z)**2<6){G.bag=0;G.bagFull=false;pop('Bagger emptied');sfx('ding');}
  const rv=new THREE.Vector3(-Math.cos(G.h),0,Math.sin(G.h));
- if(G.blades){const sf=G.job.season===0?(G.tr.hilift?1.1:1.35):1;G.belt-=dt*.36*sf*(G.tr.aramid?.7:1)*(1+.6*Math.abs(inp.sr))*(1+.35*G.wet);
+ if(G.blades){const sf=G.job.season===0?(G.tr.hilift?1.1:1.35):1;G.belt-=dt*.36*sf*(G.tr.aramid?.7:1)*(1+.6*Math.abs(inp.sr))*(1+.35*G.wet)*(G.svc.idler<25?1.8:1);
   if(G.belt<=0){G.belt=0;G.snap=true;G.blades=false;G.shake=.5;G.streak=0;sfx('snap');flash();toast('SNAP! Deck belt broke. Go to the shed!','bad');track('breakdown',{type:'belt',theme:J.theme});moodHit(-5);for(let i=0;i<16;i++)emit(G.x,.4,G.z,(Math.random()-.5)*4,2+Math.random()*2,(Math.random()-.5)*4,cBelt,.8);hud();}
-  else if(G.sharp>0){thickHit=0;const fast=G.v>dk.v*.55,n=cutAt(G.x,G.z,G.sharp>G.dull,DECK,false,fast);if(G.v>.5)markDir(G.x,G.z,DECK);
+  else if(G.sharp>0){thickHit=0;const fast=G.v>dk.v*(UPG().wheels?.75:.55),n=cutAt(G.x,G.z,G.sharp>G.dull,DECK,false,fast);if(G.v>.5)markDir(G.x,G.z,DECK);
    if(thickHit){G.belt-=thickHit*.01;if(fast&&!G.warnThick){G.warnThick=true;toast('Thick clover! Ease off to half speed or it tears instead of cutting.','bad');track('thick_tear',{});}}paintLawn(G.x,G.z,px,pz,DECK);
    if(G.tr.mulch||SV.bagger)clearLeaves(G.x,G.z,DECK);
-   if(n){cutting=true;G.sharp=Math.max(0,G.sharp-n*.011*(1+(3-G.hgt)*.25)*(G.vib?1.3:1));
+   if(n){cutting=true;G.sharp=Math.max(0,G.sharp-n*.011*(1+(3-G.hgt)*.25)*(G.vib?1.3:1)*(G.svc.spindle<25?1.8:1));
     if(SV.bagger){G.bag=Math.min(100,G.bag+n*.028);if(G.bag>=100&&!G.bagFull){G.bagFull=true;G.blades=false;sfx('bad');toast('Bagger full! Empty it at the compost bin (brown square on the map).','bad');}}
     else for(let i=0;i<Math.min(n,3);i++)emit(G.x+rv.x*(DECK+.25),.35,G.z+rv.z*(DECK+.25),rv.x*(2+Math.random()*2)+(Math.random()-.5),1+Math.random()*1.5,rv.z*(2+Math.random()*2)+(Math.random()-.5),G.sharp>G.dull?cClip:cClip2,.9);
     if(Math.abs(inp.sr)<.15&&G.v>1.2&&G.sharp>G.dull){G.streak+=G.v*dt;if(G.streak>=8){G.streak=0;G.stripes++;pop('Clean stripe '+G.stripes+(G.job.stripes?'/'+G.job.stripes:''));sfx('beep');moodHit(3,G.stripes===3?'Ooh, look at those stripes!':null);}}}
@@ -1466,6 +1525,11 @@ function step(dt){
   else if(!G.warnZ){G.warnZ=true;toast('Blades too dull to cut. Go to the shed!','bad');}}
  if(G.sharp>0)G.warnZ=false;
  if(G.belt<25&&!G.warnB&&!G.snap){G.warnB=true;toast('Belt is squealing. It will snap soon!','bad');}
+ if(G.engine&&!G.job.practice){if(G.svc.oil<20&&!G.warnO){G.warnO=true;toast('Temperature light is on. The engine runs hot and slow.','bad');track('breakdown',{type:'oil'});}
+  if(G.svc.filter<25&&!G.warnF){G.warnF=true;toast('The engine sputters and bogs down.','bad');track('breakdown',{type:'filter'});}
+  if(G.svc.spindle<25&&G.blades&&!G.warnS){G.warnS=true;toast('Grinding under the deck. A spindle bearing is going.','bad');track('breakdown',{type:'spindle'});}
+  if(G.flat&&Math.abs(G.v)>.3)G.h+=.22*dt*Math.sign(G.v);
+  if(G.svc.spindle<25&&G.blades&&Math.random()<dt*.8)G.shake=Math.max(G.shake,.08);}
  if(G.sharp<=G.dull&&!G.warnD){G.warnD=true;track('breakdown',{type:'blades',theme:J.theme});toast('The grass is tearing behind you. Something is wrong: check the shed.','bad');}
  if(G.engine&&exhaustPt&&Math.random()<.35){const e=exhaustPt.clone().applyMatrix4(mower.matrixWorld);emit(e.x,e.y,e.z,(Math.random()-.5)*.3,.8+Math.random()*.4,(Math.random()-.5)*.3,cSmoke,1.1,-.5);}
  G.roll+=((-inp.sr*Math.min(1,Math.abs(G.v)/3)*.045)-G.roll)*Math.min(1,dt*5);mower.position.set(G.x,0,G.z);mower.rotation.y=G.h;mower.rotation.z=G.roll;if(swheel)swheel.rotation.z=-inp.sr*1.2;
@@ -1482,7 +1546,7 @@ function step(dt){
  if(++G.tick%4===0)hud(cov);if(G.tick%6===0)mini();
 }
 function meter(el,v){el.style.width=v+'%';el.className=v>60?'':v>30?'mid':'low';}
-function fixNeed(){if(G.foot)return null;if(G.snap)return 'Deck belt snapped';if(G.belt<25)return 'Deck belt is wearing out';if(G.sharp<25)return 'Blades are dull';if(G.fuel<12)return 'Almost out of gas';return null;}
+function fixNeed(){if(G.foot)return null;if(G.snap)return 'Deck belt snapped';if(G.svc&&G.svc.battery<15&&!G.jumped&&!G.engine)return 'Dead battery';if(G.flat)return 'Flat tire';if(G.svc&&G.svc.oil<20)return 'Engine running hot';if(G.belt<25)return 'Deck belt is wearing out';if(G.sharp<25)return 'Blades are dull';if(G.fuel<12)return 'Almost out of gas';return null;}
 function hud(cov){if(cov===undefined)cov=total?cutN/total*100:0;{const n=fixNeed(),f=$('#fixme');f.hidden=!n;if(n)f.innerHTML=`<b>${n}</b><span>Tap here or SHED (E) to fix it</span>`;$('#b-shed').classList.toggle('alert',!!n);}$('#h-time').textContent=G.time<0?'+'+fmt(-G.time):fmt(G.time);$('#h-time').classList.toggle('low',G.time<20);$('#h-time').classList.toggle('over',G.time<0);$('#h-cov').textContent=Math.floor(cov)+'%';$('#h-covbar').style.width=cov+'%';
  meter($('#m-blade'),G.sharp);meter($('#m-belt'),G.belt);meter($('#m-fuel'),G.fuel);$('#t-fuel').textContent=G.fuel>75?'Full':G.fuel>25?Math.round(G.fuel)+'%':'Low';
  meter($('#m-q'),100-G.thirst);$('#t-q').textContent=G.thirst<40?'Fresh':G.thirst<70?'OK':G.thirst<95?'Thirsty':'Parched';$('#mq').classList.toggle('warn',G.thirst>=70);$('#heat').style.opacity=Math.max(0,(G.thirst-60)/40).toFixed(2);
