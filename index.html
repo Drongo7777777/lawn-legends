@@ -68,8 +68,8 @@ p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:13px}
 .ph-sub{padding:0 16px 10px;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ph-sub .bar{width:80px}
 .ph-body{flex:1;overflow:auto;padding:4px 14px 14px;touch-action:pan-y}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{background:none;font-weight:700;font-size:12px;color:var(--mut);min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;font-weight:700;font-size:11px;color:var(--mut);min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 .tabs button.on{color:var(--y)}
 .job{background:rgba(223,230,228,.07);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
@@ -93,7 +93,7 @@ p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:13px}
 .anrow{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
 .antab{display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:4px 8px;font-size:13px;margin-top:6px}.antab b{color:var(--mut);font-size:12px}
 .chal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.ch{display:grid;gap:2px;text-align:left;background:rgba(223,230,228,.08);border:1px solid var(--line);border-radius:12px;padding:10px;color:inherit}.ch b{font-size:14px}.ch small{opacity:.75;font-size:12px;line-height:1.25}.ch span{color:var(--y);font-weight:800;font-size:13px}.ch.lock{opacity:.45}.relax{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;margin:6px 0 10px}
-.photo{margin-top:12px}.photo img{width:100%;border-radius:12px;display:block}.setup{max-width:640px}@media(min-width:1000px){.setup{transform:translateX(-22%)}}.setup h3{margin-top:14px}.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
+.photo{margin-top:12px}.photo img{width:100%;border-radius:12px;display:block}.proj .mw{padding:6px 0}.proj .own{color:#cfe3d6;opacity:.85}.proj .bar{width:110px}.ad small{display:block}.setup{max-width:640px}@media(min-width:1000px){.setup{transform:translateX(-22%)}}.setup h3{margin-top:14px}.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
 .av{display:grid;text-align:left;background:rgba(223,230,228,.08);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;font-weight:700;font-size:14px}.av.on{border-color:var(--y);background:rgba(255,194,26,.14)}
 #su-co{width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:#0e1d18;color:#fff;padding:10px 12px;font-size:16px}
 .mw.lock{opacity:.5}
@@ -289,6 +289,7 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
       <button data-tab="jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>Jobs</button>
       <button data-tab="store"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Shop</button>
       <button data-tab="garage"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-6h10v6"/></svg>Garage</button>
+      <button data-tab="flip"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg>Used</button>
       <button data-tab="biz"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Business</button>
       <button data-tab="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</button>
     </nav>
@@ -366,6 +367,7 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
       <li><b>Relaxed mode</b> (Jobs tab): no clock on client jobs, pay 25% lower. <b>Challenges</b>: 12 fixed lawns with a twist (short fuel, a borrowed mower, no damage...); the first 3★ pays the prize</li>
       <li><b>Regular clients</b> keep changing their yards: new flower beds, a trampoline, a kiddie pool, a doghouse</li>
       <li><b>Fall leaves</b>: B switches to the leaf blower. Blow leaves onto the blue tarp by the near edge, or collect them with the bagger</li>
+      <li><b>Used</b> tab: buy broken mowers from today's ads, inspect them (sellers hide things), fix the broken parts, wash them up, then sell for a profit or keep one for your crew. Each project uses a mower bay</li>
       <li>After every job you get a <b>before / after photo</b> with your logo: save it or share it</li>
       <li>Trees: brush past them at an angle and the mower glides around the trunk. The thin ring right at the trunk is trimmer work</li>
       <li><b>Geese</b> run from a loud mower. You can't hurt them</li>
@@ -545,7 +547,7 @@ const TIERS=[{t:'yard',rep:0,n:'Neighbors'},{t:'farm',rep:6,n:'Farm fields'},{t:
 // ---------- save ----------
 const ls={get(k,d){try{const v=localStorage.getItem('lawnleg-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lawnleg-'+k,JSON.stringify(v))}catch(e){}}};
 const START_BUDGET=1200;
-const fresh=(o={})=>({v:3,xp:0,loan:null,logo:null,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:72,sharp:78,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,ach:{},cleanRun:0,hq:0,reg:[],crew:[],mkt:{},upg:{},news:[],offers:null,offDay:0,earned:0,...startWith(o)});
+const fresh=(o={})=>({v:3,proj:[],flipBought:[],flips:0,xp:0,loan:null,logo:null,cash:120,day:1,rep:0,jobs:0,stars:0,bagger:false,diag:0,pf:'',weekly:null,owned:['jd42'],active:'jd42',paint:{},cond:{jd42:{belt:72,sharp:78,hours:312,beltPn:'ML-104',bladePn:'ML-G42'}},inv:{},drinks:{water:2,tea:1},bar:{},barDay:0,ach:{},cleanRun:0,hq:0,reg:[],crew:[],mkt:{},upg:{},news:[],offers:null,offDay:0,earned:0,...startWith(o)});
 function startWith(o){if(!o.mid)return {};const m=MW_[o.mid],used=o.mid==='jd42';return {cash:START_BUDGET-m.price,owned:[o.mid],active:o.mid,avatar:o.avatar||'hero',company:o.company||'',cond:{[o.mid]:{belt:used?72:100,sharp:used?78:100,hours:used?312:0,beltPn:m.belt[0],bladePn:m.blades[0],svc:used?{oil:30,filter:45,battery:40,tire:70,spindle:60,idler:55}:fullSvc(100)}}};}
 // Player profiles: each tester has a name and a separate career on this device.
 let PLAYERS=ls.get('players',null),CUR=ls.get('cur',null);
@@ -555,7 +557,7 @@ function curPlayer(){return PLAYERS.find(p=>p.id===CUR)||null;}
 const coName=()=>{if(SV&&SV.company)return SV.company;const p=curPlayer();return p?p.name+'’s Lawn Co.':'Your Lawn Co.';};
 function addPlayer(name){name=cleanName(name);if(!name)return null;let p=PLAYERS.find(q=>q.name.toLowerCase()===name.toLowerCase());
  if(!p){p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),name};PLAYERS.push(p);ls.set('players',PLAYERS);track('player_created',{player:p.id,players_on_device:PLAYERS.length});}return p;}
-function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};if(!v.ach)v.ach={};if(!v.cleanRun)v.cleanRun=0;for(const k of['reg','crew','news'])if(!v[k])v[k]=[];for(const k of['mkt','upg'])if(!v[k])v[k]={};if(v.hq===undefined)v.hq=0;if(v.xp===undefined)v.xp=(v.jobs||0)*25+(v.stars||0)*8;v.crew.forEach((c,i)=>{if(!c.skill){c.skill=1;c.wage=40;c.jobs=0;}if(!c.id)c.id='c'+i+Date.now().toString(36);});}return v;}
+function loadCareer(){let v=CUR?ls.get('career:'+CUR,null):null;if(!v||v.v!==3)v=null;if(v&&!v.drinks)v.drinks={water:2,tea:1};if(v){if(v.bagger===undefined)v.bagger=false;if(!v.diag)v.diag=0;if(!v.bar)v.bar={};if(!v.ach)v.ach={};if(!v.cleanRun)v.cleanRun=0;for(const k of['reg','crew','news'])if(!v[k])v[k]=[];for(const k of['mkt','upg'])if(!v[k])v[k]={};if(v.hq===undefined)v.hq=0;if(!v.proj)v.proj=[];if(!v.flipBought)v.flipBought=[];if(v.xp===undefined)v.xp=(v.jobs||0)*25+(v.stars||0)*8;v.crew.forEach((c,i)=>{if(!c.skill){c.skill=1;c.wage=40;c.jobs=0;}if(!c.id)c.id='c'+i+Date.now().toString(36);});}return v;}
 let SV=loadCareer();
 const save=()=>{if(CUR)ls.set('career:'+CUR,SV);};
 function cond(id){if(!SV.cond[id])SV.cond[id]={belt:100,sharp:100,hours:0,svc:fullSvc(100)};const c=SV.cond[id],m=MW_[id];if(!c.beltPn)c.beltPn=m.belt[0];if(!c.bladePn)c.bladePn=m.blades[0];if(!c.svc)c.svc=fullSvc(80);return c;}
@@ -650,6 +652,22 @@ function coSign(x,z,ry,big){const W=big?512:384,H=big?256:160,cv=document.create
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;world.add(g);const bw=big?3:1.1,bh=bw*H/W,top=big?2.6:1.05;
  mk(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}),0,top-bh/2,0,g).castShadow=false;
  for(const sx of big?[-1.3,1.3]:[0])mk(new THREE.CylinderGeometry(big?.06:.03,big?.06:.03,top-bh/2+.02,6),ph('#5b605d'),sx,(top-bh)/2,-.02,g);return g;}
+// ---------- Used mower flipping: buy broken mowers, find what is wrong, fix, sell or keep ----------
+const FLIP_K=['belt','blades',...SVC_K],FLIP_N={belt:'Deck belt',blades:'Blades',...SVC_N};
+const FLIP_SYM={belt:['Blades won\u2019t engage','Belt squeals and slips'],blades:['Leaves the grass ragged','Shakes when the blades are on'],oil:['Runs hot, smells like oil','Smokes a bit'],filter:['Sputters and bogs down','Hard to start, then dies'],
+ battery:['Won\u2019t start, just clicks','Sat all winter, battery is dead'],tire:['Has a flat tire','Pulls to one side'],spindle:['Grinding noise under the deck','Deck rumbles'],idler:['Eats belts','Belt flutters and smells hot']};
+const FLIP_WHO=['Retired neighbor','Estate sale','Farm auction','Garage sale','Moving away','Upgraded to a new one'];
+const baysUsed=()=>SV.owned.length+(SV.proj||[]).length;
+const flipFixed=m=>Math.round(m.price*.62/5)*5;
+const flipPart=(m,k)=>k==='belt'?m.belt[0]:k==='blades'?m.blades[0]:svcPn(m,k);
+const flipBad=v=>v<40;
+function flipValue(pj){const m=MW_[pj.mid];let v=flipFixed(m)*(pj.clean?1.1:1);for(const k of FLIP_K)if(flipBad(pj.f[k]))v-=P[flipPart(m,k)].price*2.5+15;return Math.max(Math.round(flipFixed(m)*.15/5)*5,Math.round(v/5)*5);}
+function flipListings(){const r=mkRng(SV.day*53+17),cap=Math.max(1700,RANK().loan*1.1),pool=MOWERS.filter(m=>m.price<=cap),out=[];
+ for(let i=0;i<3;i++){const m=pick(pool,r),f={},keys=[...FLIP_K].sort(()=>r()-.5),nBad=2+Math.floor(r()*3),sym=keys.slice(0,nBad);
+  for(const k of FLIP_K)f[k]=sym.includes(k)?Math.round(r()*30):Math.round(50+r()*45);
+  let lemon=false;if(r()<.3){const k=keys[nBad];f[k]=Math.round(r()*25);lemon=true;}
+  const ask=Math.round(flipFixed(m)*(.4+r()*.22)/5)*5,who=pick(FLIP_WHO,r);out.push({lid:SV.day+'-'+i,mid:m.id,f,sym,ask,who,haul:who==='Garage sale'?0:20,lemon,line:sym.map(k=>pick(FLIP_SYM[k],r)).join('. ')+'.'});}
+ return out.filter(l=>!(SV.flipBought||[]).includes(l.lid));}
 const HQS=[{n:'Home garage',bays:2,staff:1,price:0,rank:0,d:'Room for 2 mowers and 1 helper'},{n:'Rented yard',bays:3,staff:2,price:1500,rank:1,d:'3 mower bays, 2 staff'},{n:'Workshop',bays:5,staff:4,price:4000,rank:2,d:'5 mower bays, 4 staff'}];
 const HQ=()=>HQS[SV.hq||0];
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
@@ -750,7 +768,7 @@ function person(shirt,pants,hat,skin){const g=new THREE.Group(),add=(geo,c,x,y,z
  add(new THREE.SphereGeometry(.15,12,10),skin,0,1.6,0);
  if(hat)add(new THREE.CylinderGeometry(.16,.17,.1,12),hat,0,1.73,0);
  return g;}
-function buildMower(m,paint){
+function buildMower(m,paint){mower.userData.key=null;
  mower.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});
  while(mower.children.length)mower.remove(mower.children[0]);
  wheels=[];const s=m.st,dw=DECKS[m.deck].r*2.15,L=s.L,W=s.W,rw=s.rw,fw=s.fw;
@@ -1030,6 +1048,7 @@ function renderPhone(){checkAch();save();const ti=tierIx(),nt=TIERS[ti+1],se=SEA
  $('#ph-cash').textContent=money(SV.cash);{const L_=$('#ph-logo');if(SV.logo){L_.src=logoURL(SV.logo,60);L_.style.display='block';$('#ph-ll').style.display='none';}else{L_.style.display='none';$('#ph-ll').style.display='';}}$('#ph-co').textContent=curPlayer()?coName():'Lawn Co.';
  $('#ph-sub').innerHTML=`Day ${SV.day} · ${se.n} · ${TIERS[ti].n} · Rep ${SV.rep}${nt?` <div class="bar"><i class="y" style="width:${Math.min(100,(SV.rep-TIERS[ti].rep)/(nt.rep-TIERS[ti].rep)*100)}%"></i></div> next: ${nt.n} at ${nt.rep}`:' · top tier'}`;
  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ if(state==='phone'){const pj=tab==='flip'&&SV.proj[0],want=pj?'p:'+pj.id+':'+pj.clean:null;if(pj&&mower.userData.key!==want){buildMower(MW_[pj.mid],pj.clean?paintOf(pj.mid):'#8b7d63');parkMower();mower.userData.key=want;}else if(!pj&&mower.userData.key){buildMower(AM(),paintOf(SV.active));parkMower();}}
  const B=$('#ph-body');
  if(tab==='jobs'){const wk=weeklyJob(),wb=SV.weekly&&SV.weekly.week===wk.weekly?SV.weekly.best:0,relaxRow=`<div class="mw relax"><span><b>Relaxed mode ${SV.relax?'· ON':''}</b><small>No clock on client jobs. Take your time; pay is 25% lower.</small></span><button class="btn sm${SV.relax?'':' ghost'}" data-relax="1">${SV.relax?'Turn off':'Turn on'}</button></div>`;
   B.innerHTML=`<div class="season"><b>${se.n}</b> · day ${((SV.day-1)%5)+1} of 5<br><span class="small">${se.note}</span></div>
@@ -1059,11 +1078,21 @@ function renderPhone(){checkAch();save();const ti=tierIx(),nt=TIERS[ti+1],se=SEA
   <h3 style="margin-top:14px">Accessories</h3><div class="mw"><span><b>Rear bagger</b><small>Collects clippings and fall leaves. Empty it at the compost bin.</small></span>${SV.bagger?'<span class="own" style="color:var(--y)">Installed</span>':`<button class="btn sm" data-bag="1" ${SV.cash<180?'disabled':''}>${money(180)}</button>`}</div>
   <h3 style="margin-top:14px">Upgrades for this mower</h3>${UPGS.map(([k,n,pr,d])=>`<div class="mw"><span><b>${n}</b><small>${d}</small></span>${UPG()[k]?'<span class="own" style="color:var(--y)">Installed</span>':`<button class="btn sm" data-upg="${k}" ${SV.cash<pr?'disabled':''}>${money(pr)}</button>`}</div>`).join('')}
   <h3 style="margin-top:14px">Paint</h3><div class="paint">${PAINTS.map(([n,cc])=>`<button class="sw${cc===paintOf(m.id)?' on':''}" style="background:${cc}" data-paint="${cc}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
-  <h3 style="margin-top:14px">Mowers <span class="small mut">· bays ${SV.owned.length}/${HQ().bays}</span></h3>${MOWERS.map(x=>{const own=SV.owned.includes(x.id),st_=SV.crew.find(c=>c.mid===x.id),full=SV.owned.length>=HQ().bays;return `<div class="mw"><span><b>${mname(x)}</b><small>${x.deck}" deck · ${mdesc(x)}${st_?' · '+st_.name+' drives it':''}</small></span>${x.id===SV.active?'<span class="own" style="color:var(--y)">Driving</span>':own?`<span class="side"><button class="btn ghost sm" data-use="${x.id}">Use</button><button class="btn ghost sm" data-sell="${x.id}">Sell ${money(sellPrice(x))}</button></span>`:`<button class="btn sm" data-bm="${x.id}" ${SV.cash<x.price||full?'disabled':''}>${full?'No free bay':money(x.price)}</button>`}</div>`}).join('')}
+  <h3 style="margin-top:14px">Mowers <span class="small mut">· bays ${baysUsed()}/${HQ().bays}</span></h3>${MOWERS.map(x=>{const own=SV.owned.includes(x.id),st_=SV.crew.find(c=>c.mid===x.id),full=baysUsed()>=HQ().bays;return `<div class="mw"><span><b>${mname(x)}</b><small>${x.deck}" deck · ${mdesc(x)}${st_?' · '+st_.name+' drives it':''}</small></span>${x.id===SV.active?'<span class="own" style="color:var(--y)">Driving</span>':own?`<span class="side"><button class="btn ghost sm" data-use="${x.id}">Use</button><button class="btn ghost sm" data-sell="${x.id}">Sell ${money(sellPrice(x))}</button></span>`:`<button class="btn sm" data-bm="${x.id}" ${SV.cash<x.price||full?'disabled':''}>${full?'No free bay':money(x.price)}</button>`}</div>`}).join('')}
   <p class="small mut">Game stats depend on deck size only. Drag the scene to spin the mower.</p>`;}
+ if(tab==='flip'){const L=flipListings(),free=HQ().bays-baysUsed();
+  B.innerHTML=`<h3 style="margin-top:6px">Workbench</h3><p class="small mut">Buy broken mowers cheap, find what is wrong, fix them and sell for a profit, or keep one for your crew. Each project takes a mower bay (${baysUsed()}/${HQ().bays} used).</p>
+  ${SV.proj.length?SV.proj.map((pj,i)=>{const m=MW_[pj.mid],seen=pj.seen,bad=FLIP_K.filter(k=>flipBad(pj.f[k])),val=flipValue(pj);
+   return `<div class="news proj"><b>${mname(m)} <span class="small mut">· paid ${money(pj.paid)}</span></b><span class="small">Seller said: ${pj.line}</span>
+   ${seen?FLIP_K.map(k=>{const v=pj.f[k],pn=flipPart(m,k),pp=P[pn],have=SV.inv[pn]>0;return `<div class="mw"><span><b>${FLIP_N[k]}${flipBad(v)?' <span style="color:var(--r)">· broken</span>':''}</b><div class="bar"><i class="${v>60?'':v>30?'mid':'low'}" style="width:${Math.max(3,v)}%"></i></div></span>${v>=95?'<span class="own">OK</span>':flipBad(v)?`<button class="btn sm${have?'':' ghost'}" data-pfix="${i}:${k}" ${!have&&SV.cash<pp.price?'disabled':''}>${have?'Install spare':'Fix '+money(pp.price)}</button>`:'<span class="own">Worn, fine</span>'}</div>`;}).join(''):
+    `<div class="row"><button class="btn sm" data-pinsp="${i}">Inspect everything</button><span class="small mut">Check what is really broken. Sellers do not always tell the whole story.</span></div>`}
+   <div class="row" style="margin-top:8px">${pj.clean?'<span class="own">Cleaned and touched up</span>':`<button class="btn ghost sm" data-pclean="${i}" ${SV.cash<30?'disabled':''}>Wash + touch-up paint ${money(30)} (+10%)</button>`}</div>
+   <div class="row"><button class="btn sm" data-psell="${i}">Sell for ${money(val)}</button>${!SV.owned.includes(pj.mid)&&!bad.length?`<button class="btn ghost sm" data-pkeep="${i}">Keep for my fleet</button>`:''}<span class="small mut">${bad.length?(seen?bad.length+' broken part'+(bad.length>1?'s':'')+' lower the price':'Unknown condition'):'Fully fixed'}</span></div></div>`;}).join(''):'<p class="small mut">Nothing on the bench yet.</p>'}
+  <h3 style="margin-top:14px">For sale nearby today</h3><p class="small mut">New ads every day. Fixed and clean, a ${'mower'} sells for about 62% of its new price.</p>
+  ${L.map(l=>{const m=MW_[l.mid],cost=l.ask+l.haul;return `<div class="mw ad"><span><b>${mname(m)} · ${money(l.ask)}</b><small>${l.who}${l.haul?' · pickup '+money(l.haul):' · you pick it up'} · fixed and clean ≈ ${money(Math.round(flipFixed(m)*1.1/5)*5)}</small><small>“${l.line}”</small></span><button class="btn sm" data-pbuy="${l.lid}" ${SV.cash<cost||free<=0?'disabled':''}>${free<=0?'No free bay':'Buy '+money(cost)}</button></div>`;}).join('')||'<p class="small mut">All gone today. Check back tomorrow.</p>'}`;}
  if(tab==='biz'){const mk_=SV.mkt;
   const hq=HQ(),nx_=HQS[(SV.hq||0)+1],wages=SV.crew.reduce((t,c)=>t+c.wage,0),apps=applicants();
-  B.innerHTML=`<div class="news"><b>${hq.n}</b><span>Mowers ${SV.owned.length}/${hq.bays} bays · staff ${SV.crew.length}/${hq.staff} · wages ${money(wages)} a day</span>${nx_?`<div class="row"><button class="btn sm" data-hq="1" ${SV.cash<nx_.price||rankIx()<nx_.rank?'disabled':''}>Move to ${nx_.n} · ${money(nx_.price)}</button><span class="small mut">${nx_.d}${rankIx()<nx_.rank?' · needs rank '+RANKS[nx_.rank].n:''}</span></div>`:''}</div>
+  B.innerHTML=`<div class="news"><b>${hq.n}</b><span>Mowers ${baysUsed()}/${hq.bays} bays · staff ${SV.crew.length}/${hq.staff} · wages ${money(wages)} a day</span>${nx_?`<div class="row"><button class="btn sm" data-hq="1" ${SV.cash<nx_.price||rankIx()<nx_.rank?'disabled':''}>Move to ${nx_.n} · ${money(nx_.price)}</button><span class="small mut">${nx_.d}${rankIx()<nx_.rank?' · needs rank '+RANKS[nx_.rank].n:''}</span></div>`:''}</div>
   <div class="news"><b>Company rank: ${RANK().n}</b>${(()=>{const i=rankIx(),nr=RANKS[i+1];return nr?`<span>${SV.xp} / ${nr.xp} XP to ${nr.n}</span><div class="bar"><i class="y" style="width:${Math.min(100,(SV.xp-RANKS[i].xp)/(nr.xp-RANKS[i].xp)*100)}%"></i></div>`:'<span>Top rank. The whole town knows your stripes.</span>';})()}<span class="small mut">XP comes from your jobs (more for more stars) and from your staff's lawns.</span></div>
   <h3 style="margin-top:12px">Bank</h3>${SV.loan?`<div class="mw"><span><b>Loan: ${money(SV.loan.owed)} left</b><small>${money(SV.loan.daily)} is paid every night automatically</small></span><button class="btn ghost sm" data-payoff="1" ${SV.cash<SV.loan.owed?'disabled':''}>Pay off</button></div>`:
    `<p class="small mut">Borrow now, pay back ${Math.round((1+LOAN_FEE)*100)}% over ${LOAN_DAYS} nights. Your rank (${RANK().n}) lets you borrow up to ${money(RANK().loan)}.</p><div class="row">${[...new Set([.25,.5,1].map(f=>Math.round(RANK().loan*f/50)*50))].map(a=>`<button class="btn sm" data-loan="${a}">Borrow ${money(a)}</button>`).join('')}</div>`}
@@ -1108,6 +1137,14 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
  if(d.buyd){const x=DRINKS.find(z=>z.id===d.buyd);if(SV.cash<x.price)return;track('purchase',{kind:'drink',item:x.id,price:x.price});SV.cash-=x.price;SV.drinks[x.id]=(SV.drinks[x.id]||0)+1;save();sfx('sip');renderPhone();return;}
  if(d.buy){const p=P[d.buy];if(SV.cash<p.price)return;SV.cash-=p.price;track('purchase',{kind:'part',item:p.pn,price:p.price});SV.inv[p.pn]=(SV.inv[p.pn]||0)+1;save();sfx('ding');renderPhone();return;}
  if(d.bag){if(SV.cash<180)return;SV.cash-=180;track('purchase',{kind:'bagger',price:180});SV.bagger=true;save();sfx('ding');buildMower(AM(),paintOf(SV.active));parkMower();renderPhone();return;}
+ if(d.pbuy){const l=flipListings().find(x=>x.lid===d.pbuy);if(!l||baysUsed()>=HQ().bays)return;const cost=l.ask+l.haul;if(SV.cash<cost)return;SV.cash-=cost;SV.flipBought.push(l.lid);SV.flipBought=SV.flipBought.slice(-12);
+  SV.proj.push({id:'p'+Date.now().toString(36),mid:l.mid,f:{...l.f},line:l.line,paid:cost,seen:false,clean:false,lemon:l.lemon});save();sfx('ding');track('flip_buy',{mower:l.mid,price:cost,lemon:l.lemon});toast('Bought. It is on your workbench.','good');renderPhone();return;}
+ if(d.pinsp!==undefined){const pj=SV.proj[+d.pinsp];pj.seen=true;save();sfx('beep');const bad=FLIP_K.filter(k=>flipBad(pj.f[k])).length;toast(pj.lemon?'Surprise: more broken than the seller said ('+bad+' parts).':'Found '+bad+' broken part'+(bad>1?'s':'')+'.',pj.lemon?'bad':'good');renderPhone();return;}
+ if(d.pfix){const [i,k]=d.pfix.split(':'),pj=SV.proj[+i],m=MW_[pj.mid],pn=flipPart(m,k),pp=P[pn];if(SV.inv[pn]>0)SV.inv[pn]--;else{if(SV.cash<pp.price)return;SV.cash-=pp.price;track('purchase',{kind:'part',item:pn,price:pp.price});}pj.f[k]=100;pj.spent=(pj.spent||0)+pp.price;save();sfx('ding');renderPhone();return;}
+ if(d.pclean!==undefined){const pj=SV.proj[+d.pclean];if(SV.cash<30)return;SV.cash-=30;pj.clean=true;pj.spent=(pj.spent||0)+30;save();sfx('ding');renderPhone();return;}
+ if(d.psell!==undefined){const pj=SV.proj[+d.psell],v=flipValue(pj),profit=v-pj.paid-(pj.spent||0);SV.cash+=v;SV.earned+=Math.max(0,profit);SV.flips=(SV.flips||0)+1;SV.proj.splice(+d.psell,1);addXP(Math.max(5,Math.round(profit/8)));save();sfx('ding');track('flip_sell',{mower:pj.mid,price:v,profit});
+  toast('Sold the '+mname(MW_[pj.mid])+' for '+money(v)+(profit>=0?'. Profit '+money(profit)+'.':'. Loss '+money(-profit)+'.'),profit>=0?'good':'bad');renderPhone();return;}
+ if(d.pkeep!==undefined){const pj=SV.proj[+d.pkeep],m=MW_[pj.mid];if(SV.owned.includes(m.id))return;SV.owned.push(m.id);SV.cond[m.id]={belt:pj.f.belt,sharp:pj.f.blades,hours:Math.round(150+Math.random()*400),beltPn:m.belt[0],bladePn:m.blades[0],svc:Object.fromEntries(SVC_K.map(k=>[k,pj.f[k]]))};SV.proj.splice(+d.pkeep,1);save();sfx('ding');track('flip_keep',{mower:m.id});toast('The '+mname(m)+' joins your fleet. Find it in the Garage.','good');renderPhone();return;}
  if(d.svcfix){const m=AM(),c=cond(m.id),k=d.svcfix,pn=svcPn(m,k),pp=P[pn];if(SV.inv[pn]>0)SV.inv[pn]--;else{if(SV.cash<pp.price)return;SV.cash-=pp.price;track('purchase',{kind:'part',item:pn,price:pp.price});}c.svc[k]=100;save();sfx('ding');track('part_installed',{pn,kind:k,via:'garage'});renderPhone();return;}
  if(d.inst){const p=P[d.inst],m=AM();if(!fitsK(m,p.kind).includes(p.pn)){sfx('bad');t.closest('.item').querySelector('small').textContent=`Doesn't fit the ${mname(m)}. Check the owner's manual.`;return;}
   SV.inv[p.pn]--;const c=cond(m.id);if(SVC_K.includes(p.kind))c.svc[p.kind]=100;else if(p.kind==='belt'){c.belt=100;c.beltPn=p.pn;}else{c.sharp=100;c.bladePn=p.pn;}save();sfx('ding');renderPhone();return;}
@@ -1127,7 +1164,7 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
  if(d.mkt){const pr={flyers:40,signs:150,radio:400}[d.mkt];if(SV.cash<pr)return;SV.cash-=pr;if(d.mkt==='flyers')SV.mkt.flyers=Math.max(SV.mkt.flyers||0,SV.day)+3;else SV.mkt[d.mkt]=true;save();sfx('ding');track('purchase',{kind:'marketing',item:d.mkt,price:pr});toast({flyers:'Flyers are out: more offers from tomorrow.',signs:'Yard signs up. New offers pay 5% more.',radio:'Your ad is on the radio.'}[d.mkt],'good');renderPhone();return;}
  if(d.paint){SV.paint[SV.active]=d.paint;save();buildMower(AM(),d.paint);parkMower();renderPhone();return;}
  if(d.use){SV.crew.forEach(c=>{if(c.mid===d.use){c.mid=null;toast(c.name+' gave you the mower back and needs another one.');}});SV.active=d.use;save();buildMower(AM(),paintOf(d.use));parkMower();renderPhone();return;}
- if(d.bm){const x=MW_[d.bm];if(SV.cash<x.price||SV.owned.length>=HQ().bays)return;SV.cash-=x.price;track('purchase',{kind:'mower',item:x.id,price:x.price});SV.owned.push(x.id);SV.active=x.id;cond(x.id);save();sfx('ding');buildMower(x,paintOf(x.id));parkMower();renderPhone();return;}
+ if(d.bm){const x=MW_[d.bm];if(SV.cash<x.price||baysUsed()>=HQ().bays)return;SV.cash-=x.price;track('purchase',{kind:'mower',item:x.id,price:x.price});SV.owned.push(x.id);SV.active=x.id;cond(x.id);save();sfx('ding');buildMower(x,paintOf(x.id));parkMower();renderPhone();return;}
  if(t.id==='b-mute3'){audioInit();setMute(!muted);renderPhone();return;}
  if(t.id==='b-help3'){openHelp();return;}
  if(t.id==='b-an'){openAn();return;}
@@ -1225,7 +1262,8 @@ const ACH=[['first','First paycheck','Get paid for your first job',25,(v,r)=>r&&
  ['charm','Charmer','Leave a client delighted (mood 90+)',50,(v,r)=>r&&r.pass&&r.mood>=90&&!r.practice],
  ['fleet','Fleet owner','Own 3 mowers',150,(v)=>v.owned.length>=3],
  ['bank','Rainy-day fund','Have $2,000 in the bank',100,(v)=>v.cash>=2000],
- ['stadium','Big game','Finish the stadium job',300,(v,r)=>r&&r.pass&&r.theme==='stadium']];
+ ['stadium','Big game','Finish the stadium job',300,(v,r)=>r&&r.pass&&r.theme==='stadium'],
+ ['flipper','Flipper','Fix up and sell 3 used mowers',120,(v)=>(v.flips||0)>=3]];
 function checkAch(r){const got=[];for(const a of ACH)if(!SV.ach[a[0]]&&a[4](SV,r)){SV.ach[a[0]]=SV.day;SV.cash+=a[3];got.push(a);track('milestone',{id:a[0]});}
  if(got.length&&r===undefined)toast('Milestone: '+got.map(a=>a[1]).join(', ')+' (+'+money(got.reduce((t,a)=>t+a[3],0))+')','good');return got;}
 function barBlock(job,abandon){if(abandon||!ADULT_DRINKS)return '';const have=BAR.filter(d=>SV.bar[d.id]>0);if(!have.length||SV.barDay===SV.day)return '';
