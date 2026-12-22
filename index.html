@@ -167,7 +167,8 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
 #req .rq.ok{color:#8fe39a}#req .rq.ok::before{content:'✓ '}
 #req .rq.miss{background:rgba(255,194,26,.9);color:#1b1404}
 .meters{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);display:grid;gap:6px}
-.m{background:var(--panel);border-radius:12px;padding:5px 10px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.m{background:rgba(14,30,24,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px;padding:6px 10px 7px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.18);min-width:150px}
+.m label img{width:20px;height:20px;border-radius:6px;margin-right:6px;vertical-align:-5px;background:#fff}.m label{align-items:center;justify-content:flex-start}.m label>span{margin-left:auto}
 .m label{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
 .m.warn{animation:blink .6s infinite alternate}
 @keyframes blink{to{border-color:var(--r);box-shadow:0 0 0 3px rgba(229,72,45,.5)}}
@@ -247,12 +248,12 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
   <div id="req"></div>
   <button id="fixme" hidden></button>
   <div class="meters">
-    <div class="m" id="mb"><label>Blades <span id="t-blade">Sharp</span></label><div class="bar"><i id="m-blade"></i></div></div>
-    <div class="m" id="mt"><label>Deck belt <span id="t-belt">OK</span></label><div class="bar"><i id="m-belt"></i></div></div>
-    <div class="m" id="mq"><label>Hydration <span id="t-q">Fresh</span></label><div class="bar"><i id="m-q"></i></div></div>
-    <div class="m" id="mf"><label>Fuel <span id="t-fuel">Full</span></label><div class="bar"><i id="m-fuel"></i></div></div>
-    <div class="m" id="mg" hidden><label>Bagger <span id="t-bag">0%</span></label><div class="bar"><i id="m-bag" class="y"></i></div></div>
-    <div class="m"><label>Stripes <span id="t-str">0</span></label><div class="bar"><i id="m-str" class="y"></i></div></div>
+    <div class="m" id="mb"><label><img src="assets/ui/icons/blades.webp" alt="">Blades <span id="t-blade">Sharp</span></label><div class="bar"><i id="m-blade"></i></div></div>
+    <div class="m" id="mt"><label><img src="assets/ui/icons/belt.webp" alt="">Deck belt <span id="t-belt">OK</span></label><div class="bar"><i id="m-belt"></i></div></div>
+    <div class="m" id="mq"><label><img src="assets/ui/icons/water.webp" alt="">Hydration <span id="t-q">Fresh</span></label><div class="bar"><i id="m-q"></i></div></div>
+    <div class="m" id="mf"><label><img src="assets/ui/icons/gas.webp" alt="">Fuel <span id="t-fuel">Full</span></label><div class="bar"><i id="m-fuel"></i></div></div>
+    <div class="m" id="mg" hidden><label><img src="assets/ui/icons/bagger.webp" alt="">Bagger <span id="t-bag">0%</span></label><div class="bar"><i id="m-bag" class="y"></i></div></div>
+    <div class="m"><label><img src="assets/ui/icons/stripe.webp" alt="">Stripes <span id="t-str">0</span></label><div class="bar"><i id="m-str" class="y"></i></div></div>
   </div>
   <canvas id="mini" width="236" height="236" aria-label="Lawn map"></canvas>
   <div id="toast" role="status"></div>
@@ -606,8 +607,8 @@ function makeJob(theme,r,mode){const T=THEMES[theme],w=Math.round(T.w[0]+(T.w[1]
  j.time=Math.round(j.w*j.h/(2*.72*3.9)*k+60+(theme==='stadium'?90:0));return j;}
 // Top-down snapshot of the lawn, rendered off-screen (works without preserveDrawingBuffer)
 function snapTop(){try{const w=J.w,h=J.h,m=.6,W=480,H=Math.round(W*(h+2*m)/(w+2*m)),rt=new THREE.WebGLRenderTarget(W,H);rt.texture.encoding=R.outputEncoding;
- const oc=new THREE.OrthographicCamera(-w/2-m,w/2+m,h/2+m,-h/2-m,.1,80);oc.position.set(0,40,0);oc.up.set(0,0,-1);oc.lookAt(0,0,0);const fog=S.fog;S.fog=null;
- R.setRenderTarget(rt);R.render(S,oc);R.setRenderTarget(null);S.fog=fog;const buf=new Uint8Array(W*H*4);R.readRenderTargetPixels(rt,0,0,W,H,buf);rt.dispose();
+ const oc=new THREE.OrthographicCamera(-w/2-m,w/2+m,h/2+m,-h/2-m,.1,80);oc.position.set(0,40,0);oc.up.set(0,0,-1);oc.lookAt(0,0,0);const fog=S.fog;S.fog=null;stripeU.uSnap.value=1;sky.visible=false;
+ R.setRenderTarget(rt);R.render(S,oc);R.setRenderTarget(null);S.fog=fog;stripeU.uSnap.value=0;sky.visible=true;const buf=new Uint8Array(W*H*4);R.readRenderTargetPixels(rt,0,0,W,H,buf);rt.dispose();
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),img=c.createImageData(W,H);for(let y=0;y<H;y++)img.data.set(buf.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);c.putImageData(img,0,0);return cv;}catch(e){return null;}}
 // Shareable before/after card with the company logo
 function shareCard(a,b,s,job){const W=1080,pad=40,iw=(W-pad*3)/2,ih=Math.min(640,iw*a.height/a.width),H=ih+330,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),L=LOGO();
@@ -721,10 +722,22 @@ R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shad
 const S=new THREE.Scene();S.background=new THREE.Color('#a9d9f2');S.fog=new THREE.Fog('#a9d9f2',40,110);
 const cam=new THREE.PerspectiveCamera(55,1,.05,250);
 const hemi=new THREE.HemisphereLight('#eef8ff','#41602c',.62);S.add(hemi);
-const sun=new THREE.DirectionalLight('#fff2d4',.78);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:110});S.add(sun);
+// Sky dome: horizon takes the scene's sky/fog colour, the zenith is a deeper blue, with a warm glow towards the sun
+const skyU={uH:{value:new THREE.Color('#a9d9f2')},uZ:{value:new THREE.Color('#4f93d6')},uSun:{value:new THREE.Vector3(.4,.6,.3)}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(160,32,16),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 uH,uZ,uSun;varying vec3 vD;void main(){float t=clamp(vD.y,0.,1.);vec3 c=mix(uH,uZ,pow(t,.55));float g=pow(max(dot(normalize(vD),normalize(uSun)),0.),24.);c+=vec3(1.,.86,.6)*g*.35;c=mix(uH,c,smoothstep(-.02,.08,vD.y));gl_FragColor=vec4(c,1.);}'}));
+sky.renderOrder=-1;sky.frustumCulled=false;S.add(sky);
+function skyTick(){skyU.uH.value.copy(S.background);skyU.uZ.value.copy(S.background).lerp(new THREE.Color('#2f6fc4'),.55).multiplyScalar(.92);skyU.uSun.value.copy(sun.position).normalize();sky.position.copy(cam.position);}
+const sun=new THREE.DirectionalLight('#fff2d4',.78);sun.castShadow=true;sun.shadow.mapSize.set(ls.get('lowq',false)?1024:2048,ls.get('lowq',false)?1024:2048);sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:110});S.add(sun);
 const headL=new THREE.SpotLight('#fff1cf',0,22,.6,.55,1);S.add(headL);S.add(headL.target);
 const ph=(c,o={})=>new THREE.MeshPhongMaterial(Object.assign({color:c,shininess:8,flatShading:true},o));
 const lam=c=>new THREE.MeshLambertMaterial({color:c});
+// soft turf noise for the ground around the lawn (multiplies the ground colour)
+const turfTex=(()=>{const N=256,cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d'),r=mkRng(77);c.fillStyle='#e9e9e9';c.fillRect(0,0,N,N);
+ for(let i=0;i<14;i++){const g=c.createRadialGradient(r()*N,r()*N,0,r()*N,r()*N,30+r()*60);const v=r()<.5?'rgba(255,255,255,.35)':'rgba(150,150,150,.28)';g.addColorStop(0,v);g.addColorStop(1,'rgba(200,200,200,0)');c.fillStyle=g;c.fillRect(0,0,N,N);}
+ for(let i=0;i<9000;i++){const v=150+Math.floor(r()*105);c.fillStyle=`rgb(${v},${v},${v})`;c.fillRect(r()*N,r()*N,1,1+r()*2);}
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(70,70);t.anisotropy=4;return t;})();
 // ---------- 3D models (assets/models/*.glb, from Higgsfield) ----------
 const MPATH='assets/models/',MODELS={},MIX=[];
 function loadModel(n){if(!MODELS[n])MODELS[n]=new Promise(res=>{if(!THREE.GLTFLoader)return res(null);try{new THREE.GLTFLoader().load(MPATH+n+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.encoding=THREE.LinearEncoding;if('metalness' in m){m.metalness=0;m.roughness=Math.max(.55,m.roughness||.6);}m.needsUpdate=true;});}});res(g);},undefined,()=>res(null));}catch(e){res(null);}});return MODELS[n];}
@@ -762,7 +775,7 @@ const tuftGeo=(()=>{const p=[],uv=[],vc=[],hw=.21;
  const n=new Float32Array(p.length);for(let i=1;i<n.length;i+=3)n[i]=1; // normals point up: the lawn is lit like one surface
  g.setAttribute('normal',new THREE.BufferAttribute(n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(vc,3));return g;})();
 const tuftMat=new THREE.MeshLambertMaterial({color:'#ffffff',map:grassTex,alphaTest:.42,vertexColors:true,side:THREE.DoubleSide});
-tuftMat.onBeforeCompile=sh=>{sh.uniforms.uT=uT;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat pz=instanceMatrix[3].x*.6+instanceMatrix[3].z*.45;\nfloat k=position.y*position.y;\ntransformed.x+=sin(uT*1.9+pz)*.07*k+sin(uT*4.3+pz*3.1)*.015*k;transformed.z+=cos(uT*1.4+pz)*.04*k;\n#endif');};
+tuftMat.onBeforeCompile=sh=>{sh.uniforms.uT=uT;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat pz=instanceMatrix[3].x*.6+instanceMatrix[3].z*.45;\nfloat k=position.y*position.y;\nfloat gu=sin(instanceMatrix[3].x*.32+instanceMatrix[3].z*.21-uT*1.7);gu=gu*gu*gu*gu*step(0.,gu);\ntransformed.x+=sin(uT*1.9+pz)*.07*k+sin(uT*4.3+pz*3.1)*.015*k+gu*.16*k;transformed.z+=cos(uT*1.4+pz)*.04*k+gu*.07*k;\n#ifdef USE_COLOR\nvColor*=1.-.13*gu*position.y;\n#endif\n#endif');};
 
 // ---------- mower ----------
 const mower=new THREE.Group();S.add(mower);
@@ -840,9 +853,9 @@ const cClip=new THREE.Color('#8fd14f'),cClip2=new THREE.Color('#c9b55a'),cSpark=
 
 // ---------- world ----------
 const zeroM=new THREE.Matrix4().makeScale(0,0,0);
-let edge=new Uint8Array(1),edgeTotal=0,leaves=null,leafCell=null,leafPos=null,leafRot=null,tarp=null,leafTotal=0,leafLeft=0,logoMask=null,bin=null,van=null,vanDriver=null,vanA,vanB,vanC,footFig=null;
+let edge=new Uint8Array(1),edgeTotal=0,dcv=null,dx_=null,dtex=null,leaves=null,leafCell=null,leafPos=null,leafRot=null,tarp=null,leafTotal=0,leafLeft=0,logoMask=null,bin=null,van=null,vanDriver=null,vanA,vanB,vanC,footFig=null;
 let castPos={},thick=new Uint8Array(1),dirm=new Uint8Array(1),thickHit=0,missSpots=[],missMarks=[],missT=0,rainPts=null,rainAudio=null,geese=[],gooseHonk=0,fadeTrees=[],world=null,J=null,x0,z0,nx,nz,C=.35,st,hs,tufts,tx,tz,tr,inst,total,gcv,gx,gtex,obs=[],flag=null,fountain=null,clientFig=null;
-const PPM=20,cLight=new THREE.Color('#ffffff'),cDark=new THREE.Color('#9fbb86'),cRag=new THREE.Color('#e6cf8e');
+const cStraw=new THREE.Color('#e8e2a0'),PPM=20,cLight=new THREE.Color('#ffffff'),cDark=new THREE.Color('#9fbb86'),cRag=new THREE.Color('#e6cf8e');
 function disposeWorld(){if(!world)return;world.traverse(o=>{if(o.geometry&&o.geometry!==tuftGeo)o.geometry.dispose();if(o.material&&o.material!==tuftMat){if(o.material.map)o.material.map.dispose();o.material.dispose();}});S.remove(world);}
 function tree(x,z,s,pine){const before=world.children.length;mk(new THREE.CylinderGeometry(.12*s,.18*s,1.3*s,6),ph('#6b4a2f'),x,.65*s,z);
  if(pine){for(let i=0;i<3;i++)mk(new THREE.ConeGeometry((1.3-i*.3)*s,1.5*s,7),ph('#2f6f3a'),x,(1.5+i*.75)*s,z);}
@@ -932,12 +945,17 @@ function loadWorld(job,home){
  const T=THEMES[job.theme],{w,h}=job;x0=-w/2;z0=-h/2;
  S.background.set(T.sky);S.fog.color.set(T.sky);S.fog.far=110;stopWeather();sun.position.set(T.sun[0],T.sun[1],T.sun[2]);sun.color.set(T.sun[3]);sun.intensity=T.sun[4];hemi.intensity=T.hemi;hemi.color.set(job.theme==='golf'?'#ffe7c4':'#eef8ff');
  const rough={yard:'#4c8634',farm:'#6c903e',park:'#4a8836',estate:'#4f8e38',golf:'#437c2f',stadium:'#3f7a2d'}[job.theme];
- const g=mk(new THREE.PlaneGeometry(260,260),lam(rough),0,0,0,null,false);g.rotation.x=-Math.PI/2;g.receiveShadow=true;
+ const g=mk(new THREE.PlaneGeometry(260,260),new THREE.MeshLambertMaterial({color:rough,map:turfTex}),0,0,0,null,false);g.rotation.x=-Math.PI/2;g.receiveShadow=true;
  for(let k=0;k<14;k++){const a=k/14*Math.PI*2,rr=85+rnd()*20,hl=mk(new THREE.SphereGeometry(18+rnd()*14,10,6),lam(k%2?'#5b9142':'#4f8738'),Math.cos(a)*rr,-6,Math.sin(a)*rr,null,false);hl.scale.y=.45;}
  gcv=document.createElement('canvas');gcv.width=Math.round(w*PPM);gcv.height=Math.round(h*PPM);gx=gcv.getContext('2d');lawnPatterns();
  gx.fillStyle='#4a8030';gx.fillRect(0,0,gcv.width,gcv.height);for(let k=0;k<gcv.width*gcv.height/9;k++){const r_=rnd();gx.fillStyle=r_<.4?'#30601f':r_<.8?'#467f2f':r_<.93?'#5a7d34':'#6b6a3a';gx.fillRect(rnd()*gcv.width,rnd()*gcv.height,1+rnd()*2,1+rnd()*2);}
- gtex=new THREE.CanvasTexture(gcv);
- const lawn=mk(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:gtex}),0,.012,0,null,false);lawn.rotation.x=-Math.PI/2;lawn.receiveShadow=true;
+ gtex=new THREE.CanvasTexture(gcv);gtex.anisotropy=8;
+ // direction map: RG = mowing direction, B = how much sheen the cut shows (sharp 255, torn 110, uncut 0)
+ dcv=document.createElement('canvas');dcv.width=gcv.width;dcv.height=gcv.height;dx_=dcv.getContext('2d');dx_.fillStyle='#000';dx_.fillRect(0,0,dcv.width,dcv.height);dtex=new THREE.CanvasTexture(dcv);
+ const lawnMat=new THREE.MeshLambertMaterial({map:gtex});lawnMat.onBeforeCompile=sh=>{sh.uniforms.dirMap={value:dtex};sh.uniforms.uStr=stripeU.uStr;sh.uniforms.uSnap=stripeU.uSnap;
+  sh.vertexShader='varying vec3 vWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(position,1.)).xyz;');
+  sh.fragmentShader='uniform sampler2D dirMap;uniform float uStr,uSnap;varying vec3 vWP;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nvec4 dm=texture2D(dirMap,vUv);if(dm.b>.15){vec2 d=normalize(dm.rg*2.-1.+1e-4);vec2 v=uSnap>.5?vec2(0.,1.):normalize(vWP.xz-cameraPosition.xz+1e-4);float s=dot(d,v);diffuseColor.rgb*=1.+uStr*smoothstep(.15,1.,dm.b)*s;}');};
+ const lawn=mk(new THREE.PlaneGeometry(w,h),lawnMat,0,.012,0,null,false);lawn.rotation.x=-Math.PI/2;lawn.receiveShadow=true;
  for(const [k,x,z,r] of genObs(job.theme,w,h,mkRng((job.layout??job.seed)+1),job.extras)){const o={k,x,z,r:r||.35,hit:false};obs.push(o);
   if(k==='tree')tree(x,z,1.05,job.theme==='golf');
   if(k==='bale'){const b=mk(new THREE.CylinderGeometry(.75,.75,1.3,14),ph('#e2c25a'),x,.75,z);b.rotation.z=Math.PI/2;b.rotation.y=rnd()*3;}
@@ -984,7 +1002,7 @@ function loadWorld(job,home){
  for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(blocked(x0+(ix+.5)*C,z0+(iz+.5)*C))st[j]=255;else inst[j]=total++;}
  tufts=new THREE.InstancedMesh(tuftGeo,tuftMat,total);tx=new Float32Array(total);tz=new Float32Array(total);tr=new Float32Array(total);
  const col=new THREE.Color(),a=new THREE.Color('#dce9cc'),b=new THREE.Color('#ffffff');
- for(let j=0;j<nx*nz;j++){const k=inst[j];if(k<0)continue;tx[k]=x0+(j%nx+.5)*C+(rnd()-.5)*.2;tz[k]=z0+(Math.floor(j/nx)+.5)*C+(rnd()-.5)*.14;tr[k]=rnd()*6.28;setTuft(k,(.3+rnd()*.09)*(job.season===0&&!home?1.25:1));tufts.setColorAt(k,col.copy(a).lerp(b,rnd()));}
+ for(let j=0;j<nx*nz;j++){const k=inst[j];if(k<0)continue;tx[k]=x0+(j%nx+.5)*C+(rnd()-.5)*.2;tz[k]=z0+(Math.floor(j/nx)+.5)*C+(rnd()-.5)*.14;tr[k]=rnd()*6.28;const nv=.5+.25*Math.sin(tx[k]*.31+1.3)*Math.cos(tz[k]*.27-.4)+.25*Math.sin((tx[k]+tz[k])*.13+2.1);setTuft(k,(.27+rnd()*.12+nv*.05)*(job.season===0&&!home?1.25:1));col.copy(a).lerp(b,rnd()).multiplyScalar(.88+.24*nv);if(nv>.62)col.lerp(cStraw,(nv-.62)*.8);tufts.setColorAt(k,col);}
  tufts.frustumCulled=false;tufts.receiveShadow=!LOWQ;world.add(tufts);
  // thick clover / dandelion patches: taller, darker; cut them slowly or they tear
  thick=new Uint8Array(nx*nz);dirm=new Uint8Array(nx*nz);
@@ -1539,11 +1557,21 @@ function clearLeaves(x,z,R){if(!leafTotal||!leafLeft)return 0;let n=0;const i0=M
  for(let iz=k0;iz<=k1;iz++)for(let ix=i0;ix<=i1;ix++){const L=leafCell[iz*nx+ix];if(!L)continue;for(const li of L){leaves.setMatrixAt(li,zeroM);n++;}leafCell[iz*nx+ix]=null;}
  if(n){leafLeft-=n;leaves.instanceMatrix.needsUpdate=true;}return n;}
 // Mown-lawn patterns: short strokes laid along the mowing direction (the canvas is rotated to the heading when painting)
-const PAT={};function patCanvas(col){const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d'),R_=mkRng(col.length*977+col.charCodeAt(1)),base=new THREE.Color(col),t=new THREE.Color();
- c.fillStyle=col;c.fillRect(0,0,64,64);for(let i=0;i<420;i++){t.copy(base).offsetHSL((R_()-.5)*.03,(R_()-.5)*.1,(R_()-.5)*.14);c.strokeStyle='#'+t.getHexString();c.lineWidth=.6+R_()*.9;const x=R_()*64,y=R_()*64,l=2+R_()*4,a=(R_()-.5)*.5;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();}return cv;}
-function lawnPatterns(){PAT.light=gx.createPattern(patCanvas('#93cf5a'),'repeat');PAT.dark=gx.createPattern(patCanvas('#5c9a3a'),'repeat');PAT.low=gx.createPattern(patCanvas('#c5ea86'),'repeat');PAT.rag=gx.createPattern(patCanvas('#9c9a45'),'repeat');}
+const stripeU={uStr:{value:.22},uSnap:{value:0}};
+const PAT={};function patCanvas(col){const N=128,cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d'),R_=mkRng(col.length*977+col.charCodeAt(1)),base=new THREE.Color(col),t=new THREE.Color();
+ c.fillStyle=col;c.fillRect(0,0,N,N);
+ // soft blotches so the tile does not read as a grid
+ for(let i=0;i<10;i++){t.copy(base).offsetHSL((R_()-.5)*.03,(R_()-.5)*.08,(R_()-.5)*.08);const g=c.createRadialGradient(R_()*N,R_()*N,0,R_()*N,R_()*N,20+R_()*30);g.addColorStop(0,'#'+t.getHexString()+'88');g.addColorStop(1,'#'+t.getHexString()+'00');c.fillStyle=g;c.fillRect(0,0,N,N);}
+ // short blade strokes, then a few clippings
+ for(let i=0;i<1700;i++){t.copy(base).offsetHSL((R_()-.5)*.04,(R_()-.5)*.12,(R_()-.5)*.16);c.strokeStyle='#'+t.getHexString();c.lineWidth=.5+R_()*.8;const x=R_()*N,y=R_()*N,l=1.5+R_()*3.5,a=(R_()-.5)*.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();}
+ for(let i=0;i<70;i++){t.copy(base).offsetHSL(.02,-.1,.12);c.fillStyle='#'+t.getHexString();c.fillRect(R_()*N,R_()*N,1+R_()*1.5,1);}
+ return cv;}
+function lawnPatterns(){PAT.light=PAT.dark=gx.createPattern(patCanvas('#6b9f43'),'repeat');PAT.low=gx.createPattern(patCanvas('#c5ea86'),'repeat');PAT.rag=gx.createPattern(patCanvas('#9c9a45'),'repeat');}
 function paintLawn(x,z,px,pz,R){const dx=x-px,dz=z-pz,d=Math.hypot(dx,dz);const a=d>.001?Math.atan2(dz,dx):Math.atan2(Math.cos(G.h),Math.sin(G.h));
- gx.save();gx.translate((x-x0)*PPM,(z-z0)*PPM);gx.rotate(a);gx.fillStyle=G.sharp>G.dull?(G.hgt<=2&&J.logo?PAT.low:isLight()?PAT.light:PAT.dark):PAT.rag;gx.fillRect(-(d*PPM)-2,-R*PPM*.96,d*PPM+4,R*2*PPM*.96);gx.restore();gtex.needsUpdate=true;}
+ const sharp=G.sharp>G.dull,low=G.hgt<=2&&J.logo;
+ // fill the swept strip as a path in canvas space, so the grass texture stays anchored to the lawn (no seams between frames)
+ {const ca=Math.cos(a),sa=Math.sin(a),cx=(x-x0)*PPM,cz=(z-z0)*PPM,L=d*PPM+2,Wd=R*PPM*.96,pts=[[2,-Wd],[2,Wd],[-L,Wd],[-L,-Wd]];gx.beginPath();pts.forEach(([u,v],i)=>{const X=cx+u*ca-v*sa,Y=cz+u*sa+v*ca;i?gx.lineTo(X,Y):gx.moveTo(X,Y);});gx.closePath();gx.fillStyle=sharp?(low?PAT.low:PAT.light):PAT.rag;gx.fill();}gtex.needsUpdate=true;
+ if(dx_){const ca=Math.cos(a),sa=Math.sin(a);dx_.save();dx_.translate((x-x0)*PPM,(z-z0)*PPM);dx_.rotate(a);dx_.fillStyle=`rgb(${Math.round(ca*127+128)},${Math.round(sa*127+128)},${sharp?(low?150:255):110})`;dx_.fillRect(-(d*PPM)-2,-R*PPM*.96,d*PPM+4,R*2*PPM*.96);dx_.restore();dtex.needsUpdate=true;}}
 const vF=new THREE.Vector3(),vH=new THREE.Vector3();
 function placeCam(snap,dt=.016){
  if(G.foot){const f=vF.set(Math.sin(G.fh),0,Math.cos(G.fh));trimCam.visible=view==='fp';if(footFig){footFig.position.set(G.fx,0,G.fz);footFig.rotation.y=G.fh;footFig.visible=view!=='fp';}
@@ -1727,7 +1755,7 @@ function mini(){const W=236,s=Math.min(W/J.w,W/J.h)*.92,ox=(W-J.w*s)/2,oz=(W-J.h
  arrow(G.x,G.z,G.h,'#ffc21a');if(G.foot)arrow(G.fx,G.fz,G.fh,'#9fd3ff');}
 
 let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uT.value+=dt;musicTick();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uT.value+=dt;skyTick();musicTick();
  for(let i=MIX.length-1;i>=0;i--){let p=MIX[i].h,on=false;while(p){if(p===S){on=true;break;}p=p.parent;}if(!on){MIX.splice(i,1);continue;}if(MIX[i].h.visible)MIX[i].mx.update(dt);}
  if(state==='play')step(dt);
  else if(state==='phone'){if(drag===null)mower.rotation.y+=dt*.3;const port=innerWidth<=700,mz=z0+J.h+6;cam.fov=port?60:50;cam.updateProjectionMatrix();
