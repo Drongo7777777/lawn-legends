@@ -1199,7 +1199,7 @@ $('#ph-body').onclick=e=>{const t=e.target.closest('button');if(!t)return;const 
  if(t.id==='b-reset'){if(t.dataset.sure){SV=null;openSetup();}else{t.dataset.sure=1;t.textContent='Tap again to erase';}}};
 
 // ---------- job ----------
-function startJob(job0){if(!job0.tut&&!job0.practice)veil(job0.theme==='golf'?'load-golf':job0.theme==='stadium'?'load-stadium':sIx()===2?'load-fall':'load-golf');return startJob_(job0);}
+function startJob(job0){if(!job0.tut&&!job0.practice)veil(job0.theme==='golf'?'load-golf':job0.theme==='stadium'?'load-stadium':sIx()===2?'load-fall':'title');return startJob_(job0);}
 function startJob_(job){audioInit();track('job_started',{theme:job.theme,rain:!!job.rain,pattern:job.pattern||'',evening:!!job.evening,regular:!!job.regular,practice:!!job.practice,weekly:!!job.weekly,tut:!!job.tut,mower:SV.active,day:SV.day});job.season=sIx();loadWorld(job,false);const m=AM(),c=cond(m.id);buildMower(m,paintOf(m.id));cutN=0;cleanN=0;
  G={job,time:job.time,belt:c.belt,sharp:c.sharp,fuel:100,blades:false,snap:c.belt<=0,engine:false,crank:0,v:0,h:Math.PI,x:x0+1.6,z:z0+job.h-1.6,hgt:3,dmg:0,used:[],q:[],warnB:false,warnD:false,tick:0,streak:0,stripes:0,shake:0,spent:0,startHours:c.hours,thirst:job.season===1?25:15,sip:0,rush:0,calm:0,
   foot:false,fx:0,fz:0,fh:0,bag:0,dull:35,tool:'trim',el:0,tarp:0,van:null,diag:{},dg:0,vib:false,roll:0,wet:0,wetSeen:false,rainAt:job.time*(.15+Math.random()*.3),rainLen:job.time*(.35+Math.random()*.2),mood:job.client==='You'?75:70,moodB:-1,moodSpr:null,tr:{...trait(c.beltPn),...trait(c.bladePn),aramid:trait(c.beltPn).aramid},svc:{...c.svc},flat:c.svc.tire<=0,jumped:false,vibAny:false};$('#drinkbar').hidden=true;
@@ -1746,7 +1746,7 @@ function perfWatch(){if(LOWQ||state!=='play'){pf.last=0;return;}const now=perfor
  if(pf.t>4000){const fps=pf.n/(pf.t/1000);pf.t=0;pf.n=0;if(fps<35){LOWQ=true;ls.set('lowq',true);R.setPixelRatio(1);resize();if(tufts){tufts.receiveShadow=false;tuftMat.needsUpdate=true;}track('low_quality',{fps:Math.round(fps)});}}}
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=state==='play'&&view==='fp'?72:w<h?66:55;cam.updateProjectionMatrix();joyHome();}
 addEventListener('resize',resize);
-loadWorld(HOME,true);buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();G={x:0,z:0,h:0,v:0};resize();requestAnimationFrame(frame);veil(sIx()===2?'load-fall':'load-golf',1800);
+loadWorld(HOME,true);buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();G={x:0,z:0,h:0,v:0};resize();requestAnimationFrame(frame);veil(sIx()===2?'load-fall':'title',1800);
 if(!fontsOk)FONTS.then(()=>{if(state==='title'||state==='phone'){loadWorld(HOME,true);buildMower(SV?AM():MW_.jd42,SV?paintOf(SV.active):PAINTS[0][1]);parkMower();}}).catch(()=>{});
 track('session_start',{device:devType(),w:innerWidth,h:innerHeight,standalone:matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches});
 addEventListener('pagehide',()=>track('session_end',{state}));
