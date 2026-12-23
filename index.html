@@ -395,7 +395,7 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
       <li><b>Fall leaves</b>: B switches to the leaf blower. Blow leaves onto the blue tarp by the near edge, or collect them with the bagger</li>
       <li><b>Used</b> tab: buy broken mowers from today's ads, inspect them (sellers hide things), fix the broken parts, wash them up, then sell for a profit or keep one for your crew. Each project uses a mower bay</li>
       <li>After every job you get a <b>before / after photo</b> with your logo: save it or share it</li>
-      <li>Trees: brush past them at an angle and the mower glides around the trunk. The thin ring right at the trunk is trimmer work</li>
+      <li>Trees: you can mow right up to the trunk, under the branches. Brush past at an angle and the mower glides around it. Only the thin ring at the trunk is trimmer work</li>
       <li><b>Geese</b> run from a loud mower. You can't hurt them</li>
       <li><b>Daily bonus</b>: open the game every day for cash. Day 7 in a row pays the jackpot</li>
       <li><b>Workshop</b> (Garage): change the belt or blades yourself, step by step. The right order earns XP, three mistakes cost a mechanic's fee</li>
@@ -919,7 +919,7 @@ let castPos={},thick=new Uint8Array(1),dirm=new Uint8Array(1),thickHit=0,missSpo
 const cStraw=new THREE.Color('#e8e2a0'),PPM=20,cLight=new THREE.Color('#ffffff'),cDark=new THREE.Color('#9fbb86'),cRag=new THREE.Color('#e6cf8e');
 function disposeWorld(){if(!world)return;try{crewClear();}catch(e){}world.traverse(o=>{if(o.geometry&&o.geometry!==tuftGeo)o.geometry.dispose();if(o.material&&o.material!==tuftMat){if(o.material.map)o.material.map.dispose();o.material.dispose();}});S.remove(world);}
 function tree(x,z,s,pine){const before=world.children.length;mk(new THREE.CylinderGeometry(.12*s,.18*s,1.3*s,6),ph('#6b4a2f'),x,.65*s,z);
- if(pine){for(let i=0;i<3;i++)mk(new THREE.ConeGeometry((1.3-i*.3)*s,1.5*s,7),ph('#2f6f3a'),x,(1.5+i*.75)*s,z);}
+ if(pine){for(let i=0;i<3;i++)mk(new THREE.ConeGeometry((1.3-i*.3)*s,1.5*s,7),ph('#2f6f3a'),x,(2.1+i*.75)*s,z);}
  else{mk(new THREE.IcosahedronGeometry(1.15*s,0),ph(rnd()>.5?'#3f8a3a':'#4f9a3c'),x,2*s,z);mk(new THREE.IcosahedronGeometry(.8*s,0),ph('#5aa845'),x+.3*s,2.75*s,z-.2*s);}
  const parts=world.children.slice(before);parts.forEach(m=>{m.material.transparent=true;});fadeTrees.push({x,z,parts,f:1});}
 function building(x,z,w,h,d,wall,roof){mk(new THREE.BoxGeometry(w,h,d),ph(wall,{map:surf('siding',Math.max(1,w/2.4),h/1.6)}),x,h/2,z);mk(new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-w/2-.4,0),new THREE.Vector2(w/2+.4,0),new THREE.Vector2(0,h*.55)]),{depth:d+.6,bevelEnabled:false}),ph(roof,{map:surf('shingle',.5,.5)}),x,h,z-d/2-.3);
@@ -1018,7 +1018,7 @@ function loadWorld(job,home){
   sh.fragmentShader='uniform sampler2D dirMap;uniform float uStr,uSnap;varying vec3 vWP;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nvec4 dm=texture2D(dirMap,vUv);if(dm.b>.15){vec2 d=normalize(dm.rg*2.-1.+1e-4);vec2 v=uSnap>.5?vec2(0.,1.):normalize(vWP.xz-cameraPosition.xz+1e-4);float s=dot(d,v);diffuseColor.rgb*=1.+uStr*smoothstep(.15,1.,dm.b)*s;}');};
  const lawn=mk(new THREE.PlaneGeometry(w,h),lawnMat,0,.012,0,null,false);lawn.rotation.x=-Math.PI/2;lawn.receiveShadow=true;
  for(const [k,x,z,r] of genObs(job.theme,w,h,mkRng((job.layout??job.seed)+1),job.extras)){const o={k,x,z,r:r||.35,hit:false};obs.push(o);
-  if(k==='tree')tree(x,z,1.05,job.theme==='golf');
+  if(k==='tree'){tree(x,z,1.05,job.theme==='golf');o.cr=job.theme==='golf'?.7:.42;}
   if(k==='bale'){const b=mk(new THREE.CylinderGeometry(.75,.75,1.3,14),ph('#e2c25a'),x,.75,z);b.rotation.z=Math.PI/2;b.rotation.y=rnd()*3;}
   if(k==='bed'){mk(new THREE.CylinderGeometry(r,r+.05,.14,26),ph('#7a5538',{map:surf('mulch',r*1.4,r*1.4)}),x,.07,z,null,false).receiveShadow=true;const n=Math.round(r*r*16),fl=new THREE.InstancedMesh(new THREE.SphereGeometry(.1,6,4),lam('#fff'),n),d=new THREE.Object3D(),pal=['#e5482d','#ffcf33','#ff7fb0','#f4f4f4'];
    for(let j=0;j<n;j++){const a=rnd()*6.28,rr=Math.sqrt(rnd())*(r-.15);d.position.set(x+Math.cos(a)*rr,.32+rnd()*.1,z+Math.sin(a)*rr);d.updateMatrix();fl.setMatrixAt(j,d.matrix);fl.setColorAt(j,new THREE.Color(pal[j%4]));}
@@ -1058,8 +1058,8 @@ function loadWorld(job,home){
   clientFig=spawnModel(notMe(cm),world,x0+w*.3,0,z0-2.4,0);if(SV&&!job.tut&&!job.weekly&&!job.practice)coSign(x0+w*.3+1.6,z0-2.2,-.2,false);
   if(job.rival){const rv=spawnModel(notMe('rival'),world,x0+w*.3+1.6,0,z0-2.9,-.4);}}
  nx=Math.ceil(w/C);nz=Math.ceil(h/C);st=new Uint8Array(nx*nz);hs=new Uint8Array(nx*nz);inst=new Int32Array(nx*nz).fill(-1);total=0;
- const PADS={tree:.25,bale:.15,bed:.1,gnome:.05,bunker:0,green:0,bench:.1,lamp:.1,fountain:.1,shrub:.15,statue:.15,tramp:.1,pool:.1,doghouse:.15};
- const blocked=(x,z)=>obs.some(o=>PADS[o.k]!==undefined&&(x-o.x)**2+(z-o.z)**2<(o.r+PADS[o.k])**2);
+ const PADS={tree:0,bale:.15,bed:.1,gnome:.05,bunker:0,green:0,bench:.1,lamp:.1,fountain:.1,shrub:.15,statue:.15,tramp:.1,pool:.1,doghouse:.15};
+ const blocked=(x,z)=>obs.some(o=>PADS[o.k]!==undefined&&(x-o.x)**2+(z-o.z)**2<((o.k==='tree'?(o.cr||o.r)-.15:o.r)+PADS[o.k])**2);
  for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(blocked(x0+(ix+.5)*C,z0+(iz+.5)*C))st[j]=255;else inst[j]=total++;}
  tufts=new THREE.InstancedMesh(tuftGeo,tuftMat,total);tufts.userData.liveC=1;{const tc=new THREE.Color(),base=THREE.InstancedMesh.prototype.setColorAt;tufts.setColorAt=(i,c)=>base.call(tufts,i,tc.copy(c).convertSRGBToLinear());}tx=new Float32Array(total);tz=new Float32Array(total);tr=new Float32Array(total);
  const col=new THREE.Color(),a=new THREE.Color('#dce9cc'),b=new THREE.Color('#ffffff');
@@ -1077,7 +1077,7 @@ function loadWorld(job,home){
  edge=new Uint8Array(nx*nz);edgeTotal=0;
  if(!home){const EP={tree:.25,bale:.15,bed:.1,gnome:.05,bunker:0,green:0,bench:.1,lamp:.1,fountain:.1,shrub:.15,statue:.15,tramp:.1,pool:.1,doghouse:.15};
   for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){const j=iz*nx+ix;if(st[j]===255)continue;const cx=x0+(ix+.5)*C,cz=z0+(iz+.5)*C;
-   let e=false;for(const o of obs){if(EP[o.k]===undefined)continue;if(Math.hypot(cx-o.x,cz-o.z)-(o.r+EP[o.k])<.3){e=true;break;}}
+   let e=false;for(const o of obs){if(EP[o.k]===undefined)continue;const d=Math.hypot(cx-o.x,cz-o.z);if(o.k==='tree'?d<(o.cr||o.r)+.08:d-(o.r+EP[o.k])<.2){e=true;break;}}
    if(e){edge[j]=1;edgeTotal++;}}}
  leafTotal=0;leafLeft=0;leafCell=null;leaves=null;
  if(!home&&job.season===2){const n=Math.min(1400,Math.round(w*h*1.1)),lg=new THREE.PlaneGeometry(.24,.17);lg.rotateX(-Math.PI/2);
@@ -1658,7 +1658,7 @@ const hit=(o,dist)=>(G.x-o.x)**2+(G.z-o.z)**2<dist*dist;
 const MR=.6; // mower body radius for bumping into trees, benches, bales
 const SOLID={tree:1,bale:1,bench:1,lamp:1,fountain:1,shrub:1,statue:1,tramp:1,pool:1,doghouse:1};
 function footStep(dt,inp){const sp=inp.th>0?inp.th*1.9:inp.th*.9;G.fv=sp;G.fh-=inp.sr*2.6*dt;const ox=G.fx,oz=G.fz;G.fx+=Math.sin(G.fh)*sp*dt;G.fz+=Math.cos(G.fh)*sp*dt;
- for(const o of obs){if(SOLID[o.k]||(o.k==='gnome'&&!o.hit)){const dx=G.fx-o.x,dz=G.fz-o.z,d=Math.hypot(dx,dz),r=o.r+.35;if(d<r){G.fx=o.x+dx/(d||1)*r;G.fz=o.z+dz/(d||1)*r;}}}
+ for(const o of obs){if(SOLID[o.k]||(o.k==='gnome'&&!o.hit)){const dx=G.fx-o.x,dz=G.fz-o.z,d=Math.hypot(dx,dz),r=(o.cr||o.r)+.25;if(d<r){G.fx=o.x+dx/(d||1)*r;G.fz=o.z+dz/(d||1)*r;}}}
  {const dx=G.fx-G.x,dz=G.fz-G.z,d=Math.hypot(dx,dz);if(d<1.1){G.fx=G.x+dx/(d||1)*1.1;G.fz=G.z+dz/(d||1)*1.1;}}
  G.fx=Math.max(x0-.9,Math.min(x0+J.w+.9,G.fx));G.fz=Math.max(z0-.9,Math.min(z0+J.h+.9,G.fz));
  if(G.tool==='blow'){blowLeaves(G.fx,G.fz,G.fh,dt);if(Math.random()<dt*20)emit(G.fx+Math.sin(G.fh)*1.2,.2,G.fz+Math.cos(G.fh)*1.2,Math.sin(G.fh)*4,.3,Math.cos(G.fh)*4,new THREE.Color('#c9b48a'),.35);if(footFig){const sw=Math.sin(uT.value*9)*Math.min(1,Math.abs(sp));footFig.children[0].rotation.x=sw*.5;footFig.children[1].rotation.x=-sw*.5;}return 0;}
@@ -1731,9 +1731,9 @@ function step(dt){
  if(AM().ztr)G.h-=inp.sr*2.5*dt;else G.h-=inp.sr*dk.t*dt*(G.v<-.05?-1:1)*Math.min(1,.35+Math.abs(G.v)/3);
  const px=G.x,pz=G.z;G.x+=Math.sin(G.h)*G.v*dt;G.z+=Math.cos(G.h)*G.v*dt;
  for(const o of obs){
-  if((SOLID[o.k]||(o.k==='gnome'&&!o.hit))&&hit(o,o.r+MR)){
+  if((SOLID[o.k]||(o.k==='gnome'&&!o.hit))&&hit(o,(o.cr||o.r)+MR)){
    if(o.k==='gnome'){o.hit=true;G.dmg++;G.shake=.25;o.mesh.rotation.z=1.45;o.mesh.position.y=.12;sfx('bad');moodHit(-20,'My gnome! He was a gift!');continue;}
-   const dx=G.x-o.x,dz=G.z-o.z,d=Math.hypot(dx,dz)||1,nx_=dx/d,nz_=dz/d;G.x=o.x+nx_*(o.r+MR);G.z=o.z+nz_*(o.r+MR);
+   const dx=G.x-o.x,dz=G.z-o.z,d=Math.hypot(dx,dz)||1,nx_=dx/d,nz_=dz/d;G.x=o.x+nx_*((o.cr||o.r)+MR);G.z=o.z+nz_*((o.cr||o.r)+MR);
    // head-on: stop; glancing: keep rolling and ease the nose around the trunk
    const fx_=Math.sin(G.h)*Math.sign(G.v||1),fz_=Math.cos(G.h)*Math.sign(G.v||1),dot=fx_*nx_+fz_*nz_;
    if(dot<-.8){G.v*=.3;if(!G.bump){G.bump=true;G.shake=.15;}}else{G.v*=.97;const side=fx_*nz_-fz_*nx_;G.h+=(side>0?-1:1)*(1+dot)*.9*dt*Math.sign(G.v||1);}}
@@ -1742,7 +1742,7 @@ function step(dt){
    if(o.k==='bed'){const m=new THREE.Matrix4(),p=new THREE.Vector3();for(let j=0;j<o.mesh.count;j++){o.mesh.getMatrixAt(j,m);p.setFromMatrixPosition(m);m.makeScale(1.2,.4,1.2).setPosition(p.x,.1,p.z);o.mesh.setMatrixAt(j,m);o.stems.setMatrixAt(j,new THREE.Matrix4().makeScale(1,.01,1).setPosition(p.x,.01,p.z));}o.mesh.instanceMatrix.needsUpdate=o.stems.instanceMatrix.needsUpdate=true;}}
   if(o.k==='rock'&&!o.hit&&G.blades&&hit(o,DECK*.8)){o.hit=true;G.sharp=Math.max(0,G.sharp-22);G.vib=true;G.vibAny=true;if(!G.flat&&G.svc.tire<45&&Math.random()<.55){G.flat=true;G.svc.tire=0;setTimeout(()=>toast('Pssst... a tire went flat. The mower pulls to one side.','bad'),1500);track('breakdown',{type:'tire'});}G.shake=.45;o.mesh.position.y=.16;sfx('clang');flash();toast('CLANG! Hit a rock. Something is vibrating now.','bad');moodHit(-4);for(let i=0;i<30;i++)emit(o.x,.3,o.z,(Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5,cSpark,.6);}
  }
- if(!obs.some(o=>SOLID[o.k]&&hit(o,o.r+.9)))G.bump=false;
+ if(!obs.some(o=>SOLID[o.k]&&hit(o,(o.cr||o.r)+.9)))G.bump=false;
  G.x=Math.max(x0-.1,Math.min(x0+J.w+.1,G.x));G.z=Math.max(z0-.1,Math.min(z0+J.h+.1,G.z));
  if(G.engine){G.fuel-=dt*(.16+.14*Math.abs(G.v)/4+(G.blades?.08:0));if(G.fuel<=0){G.fuel=0;G.engine=false;G.blades=false;sfx('bad');toast('Out of gas! The engine died. Shed has a gas can.','bad');track('breakdown',{type:'gas',theme:J.theme});hud();}}
  if(bin&&G.bag>5&&(G.x-bin.x)**2+(G.z-bin.z)**2<6){G.bag=0;G.bagFull=false;pop('Bagger emptied');sfx('ding');}
@@ -2056,7 +2056,7 @@ function crewFinish(job,abandon){if(!job.crew)return;if(SV.crewJob)SV.crewJob.do
  if(!abandon)for(const id of job.crew){const c=SV.crew.find(x=>x.id===id);if(!c)continue;c.jobs++;if(c.mid){const cd=cond(c.mid);cd.belt=Math.max(5,cd.belt-(12-c.skill*2));cd.sharp=Math.max(5,cd.sharp-(14-c.skill*2));}}
  track('crew_job_done',{helpers:job.crew.length,abandon:!!abandon});crewClear();}
 
-window.__ll={get WS(){return WS},get WSS(){return WSS},get CREW(){return CREW},sIx,genOffers,ls,get PLAYERS(){return PLAYERS},refCode,addPlayer:n=>addPlayer(n),dKey}; // test hook
+window.__ll={get obs(){return obs},cutAt:(...a)=>cutAt(...a),grid:()=>({st,edge,nx,nz,C,x0,z0}),get DECK(){return DECK},MR,get WS(){return WS},get WSS(){return WSS},get CREW(){return CREW},sIx,genOffers,ls,get PLAYERS(){return PLAYERS},refCode,addPlayer:n=>addPlayer(n),dKey}; // test hook
 // ---------- phone clicks for the new features ----------
 $('#ph-body').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
  if(d.ws){wsStart(d.ws);return;}
