@@ -113,7 +113,7 @@ p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:13px}
 .mwimg{width:96px;height:72px;object-fit:cover;border-radius:10px;flex:none;background:#e8ecea}
 .mw.withimg{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
 .av img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:6px}
-#bubble[hidden],#veil[hidden]{display:none!important}#bubble{display:grid;grid-template-columns:auto 1fr;column-gap:12px}#bubble .ava{grid-row:span 3;width:64px;height:64px}
+#bubble[hidden],#veil[hidden]{display:none!important}#bubble{display:grid;grid-template-columns:auto 1fr;column-gap:12px}#bubble .ava{grid-row:span 3;width:48px;height:48px}
 #veil{position:fixed;inset:0;z-index:60;background:#10211b center/cover no-repeat;display:grid;align-items:end;justify-items:start;padding:28px;transition:opacity .5s;pointer-events:none}
 #veil.off{opacity:0}#veil div{background:rgba(16,33,27,.78);color:#fff;border-radius:14px;padding:12px 16px;max-width:520px;font-size:15px}#veil b{display:block;font-family:'Lilita One',Rubik,sans-serif;font-size:22px;color:var(--y);font-weight:400}
 .setup{max-width:640px}@media(min-width:1000px){.setup{transform:translateX(-22%)}}.setup h3{margin-top:14px}.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
@@ -187,7 +187,7 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
 #pop{position:absolute;left:50%;top:56%;transform:translateX(-50%);font-weight:900;font-size:22px;color:var(--y);text-shadow:0 2px 8px rgba(0,0,0,.6);opacity:0;white-space:nowrap}
 #pop.on{animation:rise 1.1s ease-out}
 @keyframes rise{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
-#bubble{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);width:min(92vw,520px);background:#fff;color:#17201a;border-radius:18px;padding:14px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:auto;font-size:17px;line-height:1.35}
+#bubble{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:min(88vw,430px);background:#fff;color:#17201a;border-radius:18px;padding:14px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:auto;font-size:15px;line-height:1.3}
 #bubble b{display:block;color:var(--brand);font-size:14px;margin-bottom:4px}#bubble span{display:block}#bubble small{display:block;margin-top:8px;color:#56645a;font-size:12px}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.35));display:none}
@@ -359,7 +359,7 @@ formform.mail input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px
     <p class="mut">Mow the client's lawn before the timer runs out. Good, even work at the right height earns stars, cash and reputation. Reputation unlocks bigger jobs: farms, parks, estates, the golf club and the stadium. Ran out of time? Keep mowing: the job goes into overtime and the client docks some pay.</p>
     <h3>Start a job in 3 taps</h3>
     <ol class="steps"><li><b>Key</b> starts the engine</li><li><b>▲ ▼</b> set the deck to the height the client wants (shown under the timer)</li><li><b>Blades</b> on, then drive in long straight lines that overlap a little</li></ol>
-    <p class="small mut">Done? Tap <b>Finish job</b>. Fences and flower beds leave edges the mower can't reach: hop off with <b>Trimmer</b> and walk them.</p>
+    <p class="small mut">Done? Tap <b>Finish job</b>. You can mow right up to flower beds and tree trunks. Spots the mower can't reach (around gnomes, benches, the fountain) are <b>Trimmer</b> work: hop off and walk them.</p>
     <h3>Driving</h3>
     <div class="ctl">
       <b>Keyboard</b><span>W A S D or arrows</span>
@@ -1589,7 +1589,7 @@ const isLight=()=>Math.abs(Math.cos(G.h))>=Math.abs(Math.sin(G.h))?Math.cos(G.h)
 const cLow=new THREE.Color('#fbffe6');
 function cutAt(x,z,sharp0,R,trim,fast){let n=0;const hv=Math.round(G.hgt*2),i0=Math.max(0,Math.floor((x-x0-R)/C)),i1=Math.min(nx-1,Math.floor((x-x0+R)/C)),k0=Math.max(0,Math.floor((z-z0-R)/C)),k1=Math.min(nz-1,Math.floor((z-z0+R)/C)),light=isLight();
  for(let iz=k0;iz<=k1;iz++)for(let ix=i0;ix<=i1;ix++){const cx=x0+(ix+.5)*C-x,cz=z0+(iz+.5)*C-z;if(cx*cx+cz*cz>R*R)continue;const j=iz*nx+ix,s=st[j];
-  if(s===255)continue;if(!trim&&edge[j])continue;const sharp=sharp0&&!(thick[j]&&fast);if(s===1&&hv>=hs[j])continue;if(s===2&&!sharp&&hv>=hs[j])continue;const k=inst[j];if(thick[j])thickHit++;
+  if(s===255)continue;const sharp=sharp0&&!(thick[j]&&fast);if(s===1&&hv>=hs[j])continue;if(s===2&&!sharp&&hv>=hs[j])continue;const k=inst[j];if(thick[j])thickHit++;
   if(s===0)cutN++;if(sharp&&s!==1)cleanN++;if(!sharp&&s===1)cleanN--;st[j]=sharp?1:2;hs[j]=hv;
   const sy=sharp?.002:.12;/* clean cut: tuft hidden, the mown stripe on the ground shows; torn: ragged tufts stay up */setTuft(k,sy);tufts.setColorAt(k,!sharp?cRag:G.hgt<=2&&J.logo?cLow:light?cLight:cDark);n++;}
  if(n){tufts.instanceMatrix.needsUpdate=true;tufts.instanceColor.needsUpdate=true;}return n;}
@@ -1708,10 +1708,10 @@ function moodHit(d,line){G.mood=Math.max(0,Math.min(100,G.mood+d));const b=Math.
  if(line&&G.job.client!=='You')toast(G.job.client.split(',')[0]+': “'+line+'”',d<0?'bad':'good');}
 const TIPS=['Overlap your passes a little: missed strips cost stars.','Brush past trees at an angle and the mower glides around them.','A squealing belt will snap soon. Fix it in the shed (E).','Relaxed mode in the Jobs tab turns off the clock.','Hot engine light? Change the oil in the Garage.','Regular clients change their yards between visits.','Fall jobs: B switches to the leaf blower. Aim for the blue tarp.','Buy broken mowers in the Used tab, fix them and sell for a profit.'];
 function veil(art,ms=1100){const v=$('#veil');v.style.backgroundImage=`url(${UI}art/${art}.jpg)`;$('#veil-t').textContent=pick(TIPS,Math.random);v.classList.remove('off');v.hidden=false;clearTimeout(veil.t);veil.t=setTimeout(()=>{v.classList.add('off');setTimeout(()=>{if(v.classList.contains('off'))v.hidden=true;},600);},ms);}
-function endIntro(){if(G.intro>0){G.intro=0;$('#bubble').hidden=true;placeCam(true);}}
+function endIntro(){const was=G.intro>0;G.intro=0;$('#bubble').hidden=true;if(was)placeCam(true);}
 function step(dt){
  const dk=DECKS[AM().deck];updGeese(dt);wheelTick(dt);updSky(dt);
- if(G.intro>0){G.intro-=dt;const c=clientFig.position,t=Math.min(1,(4.5-G.intro)/4.5);cam.position.set(c.x+.6-t*.4,1.55+t*.3,c.z+2.7+t*1.2);cam.lookAt(c.x,1.35,c.z);if(G.intro<=0)endIntro();return;}
+ if(G.intro>0){G.intro-=dt;const c=clientFig.position,t=Math.min(1,(4.5-G.intro)/4.5);cam.position.set(c.x+.6-t*.4,1.55+t*.3,c.z+2.7+t*1.2);cam.lookAt(c.x,1.35,c.z);if(G.intro<=0){G.intro=0;$('#bubble').hidden=true;placeCam(true);}return;}
  if(G.crank>0){G.crank-=dt;if(G.crank<=0){G.engine=true;$('#b-key').classList.remove('crank');toast(G.job.tut&&!G.tipK?'Engine running. Set the deck height, then BLADES (Space).':'Engine running.','good');G.tipK=1;hud();}}
  if(G.job.relax)G.el+=dt;else G.time-=dt;
  const inp={th:Math.max(-1,Math.min(1,(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y-wj.y)),sr:Math.max(-1,Math.min(1,(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x+wj.x))};
@@ -1774,7 +1774,7 @@ function step(dt){
  placeCam(false,dt);audioTick(cutting);fade(dt);
  const cov=total?cutN/total*100:0;updMissed(dt,cov);
  if(G.time<G.job.time*.2&&cov<75)G.mood=Math.max(0,G.mood-dt*.8);if(G.time<G.job.time*.2&&cov<75&&!G.lateMsg){G.lateMsg=true;moodHit(-5,'Are you going to finish today?');}
- if(cov>40&&edgeTotal&&!G.tipE&&!G.foot){G.tipE=1;toast('See the tall grass around beds and trees? That is trimmer work: stop and press T.');}
+ if(cov>40&&edgeTotal&&!G.tipE&&!G.foot){G.tipE=1;toast('Mow right up to beds and trunks. Tall grass the mower can\'t reach (around the gnome, benches, fountain) is trimmer work: press T.');}
  if(G.time<=0&&!G.over){G.over=true;sfx('bad');toast('Time is up! Keep going: the client docks pay for every second over.','bad');moodHit(-10,'You are late. I am taking that off the bill.');}
  if(G.over)G.mood=Math.max(0,G.mood-dt*.4);
  if(cov>=99.5||G.time<=-G.job.time*.5){finish(false);return;}
