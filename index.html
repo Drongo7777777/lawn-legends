@@ -1274,7 +1274,7 @@ function loadWorld(job,home){
   vanA=new THREE.Vector3(x0+w+30,0,z0+h+5.2);vanB=new THREE.Vector3(x0+w+2.5,0,z0+h+5.2);vanC=new THREE.Vector3(x0-30,0,z0+h+5.2);
   mk(new THREE.PlaneGeometry(90,4),lam('#555a5c'),0,.016,z0+h+5.2,null,false).rotation.x=-Math.PI/2;
   vanDriver=spawnModel(notMe('parts-runner'),world,x0+w+1.2,0,z0+h+3.3,Math.PI);vanDriver.visible=false;
-  footFig=new THREE.Group();{const f_=person(BRAND,'#c2b08a',BRAND,'#8d5a3b');footFig.add(f_);const av=spawnModel(AVATAR(),footFig,0,0,0,0);av.userData.ready.then(o=>{if(o)f_.visible=false;});}const sh=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.4,6),ph('#e5482d'));sh.position.set(.25,.75,.35);sh.rotation.x=.9;footFig.add(sh);footFig.visible=false;world.add(footFig);
+  footFig=new THREE.Group();{const f_=person(BRAND,'#c2b08a',BRAND,'#8d5a3b');footFig.add(f_);const av=spawnModel(AVATAR(),footFig,0,0,0,0);const ff=footFig;av.userData.ready.then(o=>{if(o){f_.visible=false;ff.userData.rig=footRig(o,av,AVATAR());}});}footFig.userData.tool=trimmerTool();footFig.add(footFig.userData.tool.g);footFig.visible=false;world.add(footFig);
   spawnGeese(job);
   for(let i=0;i<6;i++){const g=new THREE.Group(),y=new THREE.MeshBasicMaterial({color:'#ffc21a'});const cone=mk(new THREE.ConeGeometry(.28,.6,12),y,0,1.6,0,g,false);cone.rotation.x=Math.PI;
    const ring=mk(new THREE.TorusGeometry(.75,.06,6,28),new THREE.MeshBasicMaterial({color:'#ffc21a',transparent:true,opacity:.85}),0,.12,0,g,false);ring.rotation.x=Math.PI/2;g.visible=false;world.add(g);missMarks.push(g);}
@@ -1464,7 +1464,7 @@ function startJob_(job){audioInit();track('job_started',{theme:job.theme,rain:!!
  if(clientFig){G.intro=4.5;{const u=portraitOf(job.client);$('#bb-av').hidden=!u;if(u)$('#bb-av').src=u;}$('#bb-n').textContent=job.client+(job.rival?' · Marcus from Turf Kings is watching':'');$('#bb-q').textContent='“'+job.quote+'”'+(job.rival?' Marcus: “Bet you can’t get four stars.”':'');$('#bubble').hidden=false;}
  toast(job.tut?'Tutorial: tap KEY (or press K) to start the engine':job.logo?'Big one: mow the crown at 1.5", the rest at 3". Follow the chalk lines.':'Tap KEY to start the engine. Client wants '+job.height.toFixed(1)+'".');}
 function cycleView(){setView(view==='fp'?'tp':view==='tp'?'top':'fp');toast({fp:'Seat view',tp:'Chase view',top:'Top view'}[view]);}
-function setView(v){view=v;$('#b-view').textContent={fp:'Seat',tp:'Chase',top:'Top'}[v]||'Cam';ls.set('view',v);$('#app').classList.toggle('fp',v==='fp');if(mower.userData.driver)mower.userData.driver.visible=v!=='fp'||state!=='play'||G.foot;if(footFig)footFig.visible=!!G.foot&&v!=='fp';cam.fov=v==='fp'?72:(innerWidth<innerHeight?66:55);cam.updateProjectionMatrix();if(state==='play')placeCam(true);}
+function setView(v){view=v;$('#b-view').textContent={fp:'Seat',tp:'Chase',top:'Top'}[v]||'Cam';ls.set('view',v);$('#app').classList.toggle('fp',v==='fp');if(mower.userData.driver)mower.userData.driver.visible=(v!=='fp'||state!=='play')&&!(state==='play'&&G.foot);if(footFig)footFig.visible=!!G.foot&&v!=='fp';cam.fov=v==='fp'?72:(innerWidth<innerHeight?66:55);cam.updateProjectionMatrix();if(state==='play')placeCam(true);}
 function keyTurn(){if(state!=='play'||G.foot)return;if(G.engine){G.engine=false;G.blades=false;hud();return;}if(G.fuel<=0){toast(G.noGas?'Out of gas. Tap Finish job to end the challenge.':'Out of gas. Get a gas can in the shed.','bad');return;}if(G.svc.battery<15&&!G.jumped){sfx('bad');G.shake=.05;toast('Click... click. The battery is dead. Open the shed (E): jump start or a new battery.','bad');return;}if(G.crank>0)return;G.crank=.9;sfx('crank');$('#b-key').classList.add('crank');}
 function toggleBlades(){if(G.foot){toast('Hop back on the mower first (T).','bad');return;}if(!G.engine){toast('Start the engine first (KEY).','bad');return;}if(G.snap){toast('The deck belt is broken. Head to the shed.','bad');sfx('bad');return;}if(G.bagFull){toast('Bagger is full. Empty it at the compost bin.','bad');return;}G.blades=!G.blades;if(G.blades&&J.tut&&!G.tipH){G.tipH=1;toast('Mow in long straight passes. Overlap a little.');}hud();}
 function toggleDrinks(){if(state!=='play')return;const b=$('#drinkbar');b.hidden=!b.hidden;if(!b.hidden)renderDrinkbar();}
@@ -1825,15 +1825,63 @@ function fade(dt){const tx_=G.foot?G.fx:G.x,tz_=G.foot?G.fz:G.z,cx=cam.position.
 const hit=(o,dist)=>(G.x-o.x)**2+(G.z-o.z)**2<dist*dist;
 const MR=.6; // mower body radius for bumping into trees, benches, bales
 const SOLID={tree:1,bale:1,bench:1,lamp:1,fountain:1,shrub:1,statue:1,tramp:1,pool:1,doghouse:1};
-function footStep(dt,inp){const sp=inp.th>0?inp.th*1.9:inp.th*.9;G.fv=sp;G.fh-=inp.sr*2.6*dt;const ox=G.fx,oz=G.fz;G.fx+=Math.sin(G.fh)*sp*dt;G.fz+=Math.cos(G.fh)*sp*dt;
+// ---------- on foot: procedural walk on the avatar's skeleton, two-handed trimmer / blower ----------
+// The character models ship with an Idle clip only, so the walk is layered on top each frame:
+// thighs swing, knees bend in the swing phase, the hips bob, arms hold the tool. No more rocking the whole body.
+const _pq=new THREE.Quaternion(),_dq=new THREE.Quaternion(),_ax=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0);
+function boneTurn(b,axis,ang){if(!b||!ang)return;b.parent.getWorldQuaternion(_pq);_dq.setFromAxisAngle(axis,ang);const inv=_pq.clone().invert();b.quaternion.premultiply(inv.multiply(_dq).multiply(_pq));b.updateMatrixWorld(true);}
+function trimmerTool(){const g=new THREE.Group(),org=toon('#e8742a'),blk=toon('#2b2f2d'),gry=toon('#c3c8cd');
+ const tr=new THREE.Group();g.add(tr);const sh=new THREE.Group();sh.rotation.x=-.8;tr.add(sh);
+ mk(new THREE.CylinderGeometry(.018,.02,1.2,8),gry,0,-.6,0,sh);mk(new THREE.BoxGeometry(.15,.14,.2),org,0,.06,-.04,sh);mk(new THREE.CylinderGeometry(.045,.045,.08,10),blk,0,-.04,.08,sh);
+ const bar=mk(new THREE.BoxGeometry(.34,.024,.024),blk,0,-.3,0,sh);mk(new THREE.CylinderGeometry(.018,.018,.14,6),blk,0,-.24,0,sh);
+ const head=new THREE.Group();head.position.set(0,-1.2,0);head.rotation.x=.8;sh.add(head);mk(new THREE.CylinderGeometry(.05,.055,.07,12),blk,0,0,0,head);
+ mk(new THREE.CylinderGeometry(.17,.17,.02,18,1,false,Math.PI*.5,Math.PI),org,0,.06,0,head);
+ const spin=new THREE.Group();spin.position.y=-.04;head.add(spin);for(const r of[0,Math.PI/2])mk(new THREE.BoxGeometry(.36,.006,.01),toon('#f4d23a'),0,0,0,spin).rotation.y=r;
+ const bl=new THREE.Group();g.add(bl);bl.visible=false;mk(new THREE.BoxGeometry(.22,.24,.3),org,0,0,0,bl);mk(new THREE.CylinderGeometry(.05,.06,.9,10),gry,0,-.18,.48,bl).rotation.x=-1.15;mk(new THREE.BoxGeometry(.05,.1,.2),blk,0,.16,0,bl);
+ g.position.set(-.08,.88,.04);return {g,tr,bl,spin};}
+// Walker: no Idle clip (it has arm gestures); bones start from the model's rest pose each frame and get the walk layered on top
+function footRig(o,av,name){for(let i=MIX.length-1;i>=0;i--)if(MIX[i].h===av)MIX.splice(i,1);const R={};loadModel(name).then(g=>{if(!g)return;const rest={};g.scene.traverse(b=>{if(b.isBone)rest[b.name]=b.quaternion.clone();});o.traverse(b=>{if(b.isBone&&rest[b.name])b.quaternion.copy(rest[b.name]);});R.rest=rest;});
+ const n=k=>o.getObjectByName(k);return Object.assign(R,{o,hips:n('Hips'),spine:n('Spine01')||n('Spine'),uL:n('LeftUpLeg'),uR:n('RightUpLeg'),kL:n('LeftLeg'),kR:n('RightLeg'),fL:n('LeftFoot'),fR:n('RightFoot'),aL:n('LeftArm'),aR:n('RightArm'),eL:n('LeftForeArm'),eR:n('RightForeArm'),sL:n('LeftShoulder'),sR:n('RightShoulder'),hL:n('LeftHand'),hR:n('RightHand'),y0:o.position.y});}
+// two-bone IK helpers (world space): aim a bone so its child lands on a point
+const _a=new THREE.Vector3(),_b=new THREE.Vector3(),_c=new THREE.Vector3(),_d=new THREE.Vector3(),_e=new THREE.Vector3(),_q=new THREE.Quaternion();
+function aimBone(b,child,target){b.getWorldPosition(_a);child.getWorldPosition(_b);_c.subVectors(_b,_a).normalize();_d.subVectors(target,_a).normalize();if(_c.dot(_d)>.99999)return;
+ _q.setFromUnitVectors(_c,_d);b.parent.getWorldQuaternion(_pq);const inv=_pq.clone().invert();b.quaternion.premultiply(inv.multiply(_q).multiply(_pq));b.updateMatrixWorld(true);}
+function ik2(up,mid,end,target,pole){const S=up.getWorldPosition(new THREE.Vector3()),E=mid.getWorldPosition(new THREE.Vector3()),H=end.getWorldPosition(new THREE.Vector3());
+ const la=S.distanceTo(E),lb=E.distanceTo(H),T=target.clone(),st=T.clone().sub(S);let d=st.length();const mx=(la+lb)*.995;if(d>mx){st.setLength(mx);T.copy(S).add(st);d=mx;}d=Math.max(d,Math.abs(la-lb)+.01);
+ const u=st.clone().normalize(),x=(la*la-lb*lb+d*d)/(2*d),h=Math.sqrt(Math.max(0,la*la-x*x)),p=pole.clone().sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
+ const Ep=S.clone().addScaledVector(u,x).addScaledVector(p,h);aimBone(up,mid,Ep);aimBone(mid,end,T);}
+function walkPose(dt){const U=footFig.userData,sp=Math.abs(G.fv||0),turn=Math.abs(G.fturn||0),go=Math.min(1,Math.max(sp/1.5,turn*.5));
+ U.go=(U.go||0)+(go-(U.go||0))*Math.min(1,dt*7);const a=U.go;U.ph=(U.ph||0)+dt*(a>.03?(3.2+sp*3.2):0);const ph=U.ph,trim=G.tool!=='blow';
+ if(U.tool){U.tool.tr.visible=trim;U.tool.bl.visible=!trim;U.sw=(U.sw||0)+dt*(trim?3:1.4);U.tool.g.rotation.y=Math.sin(U.sw)*(trim?.3:.1);U.tool.spin.rotation.y+=dt*45;}
+ const R=U.rig;if(!R){const p=footFig.children[0];if(p&&p.visible)p.position.y=Math.abs(Math.sin(ph))*.04*a;return;}
+ if(R.rest)for(const k of['hips','spine','uL','uR','kL','kR','fL','fR','aL','aR','eL','eR']){const b=R[k];if(b&&R.rest[b.name])b.quaternion.copy(R.rest[b.name]);}
+ const fw=new THREE.Vector3(Math.sin(G.fh),0,Math.cos(G.fh)),lf=new THREE.Vector3(Math.cos(G.fh),0,-Math.sin(G.fh)); // forward, character's left
+ // body: small bob twice per stride, slight forward lean and hip sway
+ R.o.position.y=R.y0-(.025*a)*(1-Math.abs(Math.cos(ph)));R.o.updateMatrixWorld(true);
+ boneTurn(R.spine,lf,-.1-.06*a);boneTurn(R.hips,_up,Math.sin(ph)*.07*a);
+ if(!R.rest)return;if(!R.ank){R.ank={};for(const s_ of['L','R']){const f=R['f'+s_].getWorldPosition(new THREE.Vector3()),o=R.o.getWorldPosition(new THREE.Vector3());R.ank[s_]={y:f.y-o.y+R.o.position.y,side:new THREE.Vector3().subVectors(f,o).dot(lf)};}
+  R.footQ={};const rq=R.o.getWorldQuaternion(new THREE.Quaternion()).invert();for(const s_ of['L','R'])R.footQ[s_]=rq.clone().multiply(R['f'+s_].getWorldQuaternion(new THREE.Quaternion()));}
+ // legs: each foot follows a stride arc (back on the ground, forward in the air); knees point forward
+ const base=footFig.position,L=.62*a,lift=.13*a;
+ for(const [s_,off] of[['L',0],['R',Math.PI]]){const f=ph+off,c=Math.cos(f),sn=Math.sin(f),A=R.ank[s_];
+  const tgt=base.clone().addScaledVector(lf,A.side*.85).addScaledVector(fw,-L/2*c+.04).add(new THREE.Vector3(0,A.y+lift*Math.max(0,sn),0));
+  ik2(R['u'+s_],R['k'+s_],R['f'+s_],tgt,fw.clone().add(new THREE.Vector3(0,.2,0)));
+  // keep the foot level-ish: rest orientation relative to the body, toe up a touch in the swing
+  const wq=R.o.getWorldQuaternion(new THREE.Quaternion()).multiply(R.footQ[s_]),b=R['f'+s_];b.parent.getWorldQuaternion(_pq);b.quaternion.copy(_pq.invert().multiply(wq));b.updateMatrixWorld(true);boneTurn(b,lf,-.25*Math.max(0,sn)*a);}
+ // arms: both hands on the trimmer (they follow its sweep); with the blower one hand holds it, the other swings
+ footFig.updateMatrixWorld(true);const down=new THREE.Vector3(0,-1,0);
+ if(trim){const sh=U.tool.tr.children[0],rH=sh.localToWorld(new THREE.Vector3(0,-.06,.02)),lH=sh.localToWorld(new THREE.Vector3(.15,-.3,0));
+  ik2(R.aR,R.eR,R.hR,rH,down.clone().addScaledVector(lf,-1));ik2(R.aL,R.eL,R.hL,lH,down.clone().addScaledVector(lf,1));}
+ else{const hd=U.tool.bl.localToWorld(new THREE.Vector3(0,.2,0));ik2(R.aR,R.eR,R.hR,hd,down.clone().addScaledVector(lf,-1));
+  const sw=Math.sin(ph)*.25*a;const sL=R.aL.getWorldPosition(new THREE.Vector3()),t=sL.clone().add(new THREE.Vector3(0,-.55,0)).addScaledVector(fw,sw).addScaledVector(lf,.12);ik2(R.aL,R.eL,R.hL,t,fw.clone());}}
+function footStep(dt,inp){const sp=inp.th>0?inp.th*1.9:inp.th*.9;G.fv=sp;G.fturn=inp.sr;G.fh-=inp.sr*2.6*dt;const ox=G.fx,oz=G.fz;G.fx+=Math.sin(G.fh)*sp*dt;G.fz+=Math.cos(G.fh)*sp*dt;
  for(const o of obs){if(SOLID[o.k]||(o.k==='gnome'&&!o.hit)){const dx=G.fx-o.x,dz=G.fz-o.z,d=Math.hypot(dx,dz),r=(o.cr||o.r)+.25;if(d<r){G.fx=o.x+dx/(d||1)*r;G.fz=o.z+dz/(d||1)*r;}}}
  {const dx=G.fx-G.x,dz=G.fz-G.z,d=Math.hypot(dx,dz);if(d<1.1){G.fx=G.x+dx/(d||1)*1.1;G.fz=G.z+dz/(d||1)*1.1;}}
  G.fx=Math.max(x0-.9,Math.min(x0+J.w+.9,G.fx));G.fz=Math.max(z0-.9,Math.min(z0+J.h+.9,G.fz));
- if(G.tool==='blow'){blowLeaves(G.fx,G.fz,G.fh,dt);if(Math.random()<dt*20)emit(G.fx+Math.sin(G.fh)*1.2,.2,G.fz+Math.cos(G.fh)*1.2,Math.sin(G.fh)*4,.3,Math.cos(G.fh)*4,new THREE.Color('#c9b48a'),.35);if(footFig){const sw=Math.sin(uT.value*9)*Math.min(1,Math.abs(sp));footFig.children[0].rotation.x=sw*.5;footFig.children[1].rotation.x=-sw*.5;}return 0;}
+ if(G.tool==='blow'){blowLeaves(G.fx,G.fz,G.fh,dt);if(Math.random()<dt*20)emit(G.fx+Math.sin(G.fh)*1.2,.2,G.fz+Math.cos(G.fh)*1.2,Math.sin(G.fh)*4,.3,Math.cos(G.fh)*4,new THREE.Color('#c9b48a'),.35);return 0;}
  const hx=G.fx+Math.sin(G.fh)*.75,hz=G.fz+Math.cos(G.fh)*.75,n=cutAt(hx,hz,true,.42,true);
  if(n){for(let i=0;i<Math.min(n,2);i++)emit(hx,.15,hz,(Math.random()-.5)*2,.6+Math.random(),(Math.random()-.5)*2,cClip,.5);}
  for(const o of obs)if(o.k==='bed'&&!o.trimHit&&(hx-o.x)**2+(hz-o.z)**2<(o.r-.15)**2){o.trimHit=true;G.dmg++;sfx('bad');toast('You trimmed the flowers! Careful around the beds.','bad');}
- if(footFig){const sw=Math.sin(uT.value*9)*Math.min(1,Math.abs(sp));footFig.children[0].rotation.x=sw*.5;footFig.children[1].rotation.x=-sw*.5;}
  return n;}
 function vanGo(){if(!van)return;van.visible=true;vanDriver.visible=false;van.position.copy(vanA);}
 function vanStep(dt){const V=G.van;if(!V)return;V.t+=dt;const k=Math.min(1,V.t/6),e=1-(1-k)**2;
@@ -1988,6 +2036,7 @@ function mini(){const W=236,s=Math.min(W/J.w,W/J.h)*.92,ox=(W-J.w*s)/2,oz=(W-J.h
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uT.value+=dt;skyTick();musicTick();
  for(let i=MIX.length-1;i>=0;i--){let p=MIX[i].h,on=false;while(p){if(p===S){on=true;break;}p=p.parent;}if(!on){MIX.splice(i,1);continue;}if(MIX[i].h.visible)MIX[i].mx.update(dt);}
+ if(footFig&&footFig.visible&&G.foot&&state==='play')walkPose(dt);
  if(state==='play'){step(dt);if(CREW.length)crewTick(dt);}
  else if(state==='phone'){if(drag===null)mower.rotation.y+=dt*.3;const port=innerWidth<=700,mz=z0+J.h+6;cam.fov=port?60:50;cam.updateProjectionMatrix();
   if(port){cam.position.set(0,3.2,mz+5.8);cam.lookAt(0,-1.4,mz);}else{cam.position.set(2.4,2.5,mz+6.2);cam.lookAt(2.4,.5,mz);}}
@@ -2225,7 +2274,7 @@ function crewFinish(job,abandon){if(!job.crew)return;if(SV.crewJob)SV.crewJob.do
  if(!abandon)for(const id of job.crew){const c=SV.crew.find(x=>x.id===id);if(!c)continue;c.jobs++;if(c.mid){const cd=cond(c.mid);cd.belt=Math.max(5,cd.belt-(12-c.skill*2));cd.sharp=Math.max(5,cd.sharp-(14-c.skill*2));}}
  track('crew_job_done',{helpers:job.crew.length,abandon:!!abandon});crewClear();}
 
-window.__ll={get obs(){return obs},cutAt:(...a)=>cutAt(...a),paint:(...a)=>{paintLawn(...a);gtex.needsUpdate=true;dtex.needsUpdate=true;},grid:()=>({st,edge,nx,nz,C,x0,z0}),get DECK(){return DECK},MR,get WS(){return WS},get WSS(){return WSS},get CREW(){return CREW},sIx,genOffers,ls,get PLAYERS(){return PLAYERS},refCode,addPlayer:n=>addPlayer(n),dKey}; // test hook
+window.__ll={walk:()=>({footFig,MIX,walkPose,R,S,cam}),toggleTrim:()=>toggleTrim(),get obs(){return obs},cutAt:(...a)=>cutAt(...a),paint:(...a)=>{paintLawn(...a);gtex.needsUpdate=true;dtex.needsUpdate=true;},grid:()=>({st,edge,nx,nz,C,x0,z0}),get DECK(){return DECK},MR,get WS(){return WS},get WSS(){return WSS},get CREW(){return CREW},sIx,genOffers,ls,get PLAYERS(){return PLAYERS},refCode,addPlayer:n=>addPlayer(n),dKey}; // test hook
 // ---------- phone clicks for the new features ----------
 $('#ph-body').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
  if(d.ws){wsStart(d.ws);return;}
